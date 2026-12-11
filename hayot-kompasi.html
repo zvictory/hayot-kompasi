@@ -176,7 +176,12 @@ input[data-money]{text-align:right;font-variant-numeric:tabular-nums}
 .gi .calday small{font-size:7px;padding:1px 0}
 .gi .calday b{font-size:11px}
 .gi svg{width:16px;height:16px;flex:none}
-.gl .chev{color:var(--mute);flex:none}
+.gdl{flex:none;display:grid;justify-items:center;gap:4px;min-width:4.6em;padding-left:12px;border-left:1px solid var(--line)}
+.gdl .calday{width:38px;height:42px;border-radius:8px;color:var(--ink)}
+.gdl .calday small{font-size:10px;padding:2px 0}
+.gdl .calday b{font-size:18px}
+.gdl>small{font-size:12px;font-weight:700;color:var(--mute);white-space:nowrap}
+.gl .chev{color:var(--mute);flex:none;margin-left:-6px}
 .gl .chev svg{width:20px;height:20px}
 .gdh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px}
 .back{display:inline-flex;align-items:center;gap:4px;border:0;background:transparent;font-weight:700;padding:8px 4px;color:var(--ink)}
@@ -807,8 +812,8 @@ function viewGoals() {
   ${S.goals.length ? `<div class="panel gsum">${ring(avg)}<div><b>Umumiy bajarilish</b><span class="note">${S.goals.length} ta maqsad · ${S.goals.filter(g => +g.progress >= 100).length} tasi bajarildi</span></div></div>` : '<div class="panel"><p>Hali maqsad yoʻq. “Hayot gʻildiragi”da farqi eng katta sohadan boshlang.</p></div>'}
   <div class="glist">${S.goals.map((g, i) => `<button type="button" class="gl" data-act="goalOpen" data-i="${i}">${ring(g.progress)}
     <span class="gm"><b>${esc(g.title) || '<i>Nomsiz maqsad</i>'}</b>
-      <span class="gi"><span title="Soha"><i class="ad" style="background:${AREA_C[g.area] || 'var(--mute)'}"></i>${esc(areaName(g.area))}</span>${g.deadline ? `<span title="Muddat">${calFace(g.deadline)}${daysLeft(g.deadline)}</span>` : ''}${g.measure ? `<span title="Oʻlchov">${svg('maqsadlar')}${esc(g.measure)}</span>` : ''}</span></span>
-    <span class="chev" aria-hidden="true">${CHEV('M9 6l6 6-6 6')}</span></button>`).join('')}</div>`;
+      <span class="gi"><span title="Soha"><i class="ad" style="background:${AREA_C[g.area] || 'var(--mute)'}"></i>${esc(areaName(g.area))}</span>${g.measure ? `<span title="Oʻlchov">${svg('maqsadlar')}${esc(g.measure)}</span>` : ''}</span></span>
+    ${g.deadline ? `<span class="gdl" title="Muddat: ${esc(g.deadline)}">${calFace(g.deadline)}<small>${daysLeft(g.deadline)}</small></span>` : ''}<span class="chev" aria-hidden="true">${CHEV('M9 6l6 6-6 6')}</span></button>`).join('')}</div>`;
 }
 function goalDetail(i) {
   const g = S.goals[i], opts = id => AREAS.map(([v, n]) => `<option value="${v}"${v === id ? ' selected' : ''}>${esc(n)}</option>`).join('');
