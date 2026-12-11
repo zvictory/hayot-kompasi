@@ -1,5 +1,5 @@
 // Offline cache for Goal OS. Bump VERSION when files change.
-const VERSION = 'hk-v14';
+const VERSION = 'hk-v15';
 const CORE = ['hayot-kompasi.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'hayot-kompasi-daftar.pdf'];
 
 self.addEventListener('install', e => {

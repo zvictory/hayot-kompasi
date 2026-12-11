@@ -1779,7 +1779,11 @@ function book() {
     sec(13, 'Qarzlarni yopish rejasi', po.order.length ? `<p class="bk-n">Usul: <b>${S.fin.method === 'aval' ? 'Avval qimmat qarz' : 'Avval kichik qarz'}</b>, qoʻshimcha toʻlov oyiga ${fmt(S.fin.extra)} soʻm. Hammasi yopiladi: <b>${po.months ? inMonths(po.months) : '—'}</b>, foizlar ${fmt(po.interest)} soʻm.</p>` +
       tbl(['#', 'Qarz', 'Yopiladi'], po.order.map((id, i) => [i + 1, esc(S.fin.debts.find(d => d.id === id)?.name || ''), po.close[id] ? inMonths(po.close[id]) : 'yopilmaydi'])) : '<p class="bk-e">Qarz yoʻq.</p>'),
     sec(14, 'Moliyaviy erkinlik hisobi', tbl(['Koʻrsatkich', 'Qiymat'], [['Oylik xarajat', `${fmt(n.exp)} soʻm`], ['Favqulodda fond', `${n.months.toFixed(1).replace('.', ',')} oy`], ['Investitsiya kapitali', `${fmt(n.cap)} soʻm`], ['Erkinlik raqami', `${fmt(n.fi)} soʻm`], ['Erkinlikkacha', n.years === null ? '—' : n.years === 0 ? 'Yetdingiz' : `${n.years.toFixed(1).replace('.', ',')} yil`], ['Passiv daromad xarajatni qoplaydi', `${Math.round(n.cover)}%`]])),
-    sec(15, 'Haftalik tahlil', [...S.reviews].sort((a, c) => c.date.localeCompare(a.date)).map(r => `<div class="bk-g"><h3>${dayLabel(r.date)} <small>baho ${N(r.score)} / 10</small></h3><dl>${QS.map(([k, q]) => `<dt>${q}</dt><dd>${v(r[k])}</dd>`).join('')}</dl></div>`).join('') || '<p class="bk-e">Hali yozilmagan.</p>')
+    sec(15, 'Haftalik tahlil', [...S.reviews].sort((a, c) => c.date.localeCompare(a.date)).map(r => `<div class="bk-g"><h3>${dayLabel(r.date)} <small>baho ${N(r.score)} / 10</small></h3><dl>${QS.map(([k, q]) => `<dt>${q}</dt><dd>${v(r[k])}</dd>`).join('')}</dl></div>`).join('') || '<p class="bk-e">Hali yozilmagan.</p>'),
+    sec(16, 'Rejalashtirish qoʻllanmasi', `<p class="bk-n">${esc($('#qollanmaView > p').textContent)}</p>` + [...document.querySelectorAll('#qollanmaView .wk')].map(w => {
+      const c = w.cloneNode(true); c.querySelectorAll('a').forEach(a => a.replaceWith(a.textContent));
+      return `<div class="bk-g"><h3>${c.querySelector('h3').innerHTML}</h3>${c.querySelector('dl').outerHTML}</div>`;
+    }).join(''))
   ];
   return `<header class="bk-c"><img src="icon-192.png" alt=""><h1>Goal OS daftari</h1><p>${dayLabel(today())} holatiga</p></header>${out.join('')}`;
 }
