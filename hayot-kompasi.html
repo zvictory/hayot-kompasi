@@ -113,6 +113,7 @@ input[data-money]{text-align:right;font-variant-numeric:tabular-nums}
 .rv dt{color:var(--mute);font-size:14px}.rv dd{margin:0}
 .week{display:grid;gap:14px}
 .wk{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;padding:14px 0;border-top:1px solid var(--line)}
+.wk[id]{scroll-margin-top:12px}
 .wk .no{font-size:40px;font-weight:800;line-height:1;color:var(--brown);grid-row:span 4}
 .wk dl{display:grid;grid-template-columns:minmax(0,7em) minmax(0,1fr);gap:2px 12px;margin:6px 0 0}
 .wk dt{color:var(--mute);font-size:14px}.wk dd{margin:0}
@@ -573,52 +574,63 @@ input[data-money]{text-align:right;font-variant-numeric:tabular-nums}
       <h2>10 haftalik dastur</h2>
       <p>Har hafta bitta mavzu. Dars 90 daqiqa: 30 daqiqa tushuntirish, 40 daqiqa shu sahifada amaliyot, 20 daqiqa juftlikda muhokama. Har ishtirokchiga bir hamkor biriktiriladi; ular har hafta bir-birining rejasini soʻraydi.</p>
       <div class="week">
-        <div class="wk"><span class="no">1</span><h3>Hozirgi holat: A nuqta</h3>
+        <div class="wk" id="d1"><span class="no">1</span><h3>Hozirgi holat: A nuqta</h3>
           <dl><dt>Mavzu</dt><dd>Hayot 8 sohadan iborat. Bitta sohadagi yutuq boshqasining hisobiga boʻlsa, muvozanat buziladi.</dd>
           <dt>Amaliyot</dt><dd>“Hayot gʻildiragi”da har sohaga 1–10 ball qoʻying. Har ballga bir jumla izoh: nega aynan shu ball?</dd>
-          <dt>Natija</dt><dd>Toʻldirilgan gʻildirak va eng zaif 3 soha.</dd></dl></div>
-        <div class="wk"><span class="no">2</span><h3>Qadriyatlar va 5 yillik yoʻnalish</h3>
+          <dt>Natija</dt><dd>Toʻldirilgan gʻildirak va eng zaif 3 soha.</dd>
+          <dt>Qoʻllanma</dt><dd><a href="#qollanma" data-to="q7">Birinchi hafta</a></dd></dl></div>
+        <div class="wk" id="d2"><span class="no">2</span><h3>Qadriyatlar va 5 yillik yoʻnalish</h3>
           <dl><dt>Mavzu</dt><dd>Qadriyatlar qarorlarni boshqaradi. Kelajak bitta emas: uch xil yoʻlni yozib koʻrgan odam oʻzinikini ongli tanlaydi.</dd>
           <dt>Amaliyot</dt><dd>Oʻtmishda sizni gʻururlantirgan 5 ishni va 5 ta qadriyatni yozing. “1-3-5 reja”da 5 yillik uch yoʻlni tasvirlang, bittasini tanlang. Orzular roʻyxatini tuzing: har biriga narx va yil.</dd>
-          <dt>Natija</dt><dd>Qadriyatlar, uch ssenariy va tanlangan yoʻl.</dd></dl></div>
-        <div class="wk"><span class="no">3</span><h3>1-3-5 zanjiri</h3>
+          <dt>Natija</dt><dd>Qadriyatlar, uch ssenariy va tanlangan yoʻl.</dd>
+          <dt>Qoʻllanma</dt><dd><a href="#qollanma" data-to="q1">Kaskad</a></dd></dl></div>
+        <div class="wk" id="d3"><span class="no">3</span><h3>1-3-5 zanjiri</h3>
           <dl><dt>Mavzu</dt><dd>Uzoqdan yaqinga rejalash: 5 yillik natija 3 yillik oraliq bekatni, u esa shu yilning ishini belgilaydi.</dd>
           <dt>Amaliyot</dt><dd>“Oila va umr”da oila aʼzolarining tugʻilgan yilini va oldindagi katta xarajatlarni yozing. Keyin “1-3-5 reja”da har ufq uchun natija, daromad, jamgʻarma ulushi va kapital: orzular va oila xarajatlari shu kapitalga sigʻsin.</dd>
-          <dt>Natija</dt><dd>Toʻldirilgan 5 → 3 → 1 zanjiri.</dd></dl></div>
-        <div class="wk"><span class="no">4</span><h3>Yillik maqsadlar</h3>
+          <dt>Natija</dt><dd>Toʻldirilgan 5 → 3 → 1 zanjiri.</dd>
+          <dt>Qoʻllanma</dt><dd><a href="#qollanma" data-to="q1">Kaskad</a></dd></dl></div>
+        <div class="wk" id="d4"><span class="no">4</span><h3>Yillik maqsadlar</h3>
           <dl><dt>Mavzu</dt><dd>SMART: aniq, oʻlchanadigan, erishsa boʻladigan, muhim, muddatli. Har maqsadga oldindan toʻsiq rejasi: “agar X boʻlsa, Y qilaman”.</dd>
           <dt>Amaliyot</dt><dd>1 yillik natijadan 3–5 ta maqsad chiqaring. Har biriga oʻlchov, muddat, “nega muhim”, birinchi qadam va toʻsiq rejasi.</dd>
-          <dt>Natija</dt><dd>3–5 ta yozma maqsad.</dd></dl></div>
-        <div class="wk"><span class="no">5</span><h3>12 hafta va haftalik reja</h3>
+          <dt>Natija</dt><dd>3–5 ta yozma maqsad.</dd>
+          <dt>Qoʻllanma</dt><dd><a href="#qollanma" data-to="q2">OKR</a>, <a href="#qollanma" data-to="q5">Premortem</a></dd></dl></div>
+        <div class="wk" id="d5"><span class="no">5</span><h3>12 hafta va haftalik reja</h3>
           <dl><dt>Mavzu</dt><dd>Yil uzoq, 12 hafta yaqin. Natijani emas, har hafta takrorlanadigan harakatni boshqarasiz.</dd>
           <dt>Amaliyot</dt><dd>Har maqsadga shu chorak uchun 1–3 “tosh” va haftalik harakat yozing. Yakshanba kuni haftani rejalang va har ishga A, B, C yoki D qoʻying: D larni oʻchiring, B larga vaqt ajrating.</dd>
-          <dt>Natija</dt><dd>Chorak toshlari va birinchi haftalik reja.</dd></dl></div>
-        <div class="wk"><span class="no">6</span><h3>Odatlar</h3>
+          <dt>Natija</dt><dd>Chorak toshlari va birinchi haftalik reja.</dd>
+          <dt>Qoʻllanma</dt><dd><a href="#qollanma" data-to="q1">Kaskad</a>, <a href="#qollanma" data-to="q3">Ustuvorlik</a></dd></dl></div>
+        <div class="wk" id="d6"><span class="no">6</span><h3>Odatlar</h3>
           <dl><dt>Mavzu</dt><dd>Maqsadga kundalik odat orqali yetiladi. Kichik boshlang: 2 daqiqada bajariladigan versiyadan.</dd>
           <dt>Amaliyot</dt><dd>Har asosiy maqsadga bitta odat tanlang va “Odatlar” jadvalida 7 kun belgilang.</dd>
-          <dt>Natija</dt><dd>3–4 odat va birinchi haftaning natijasi.</dd></dl></div>
-        <div class="wk"><span class="no">7</span><h3>Pul 1: byudjet</h3>
+          <dt>Natija</dt><dd>3–4 odat va birinchi haftaning natijasi.</dd>
+          <dt>Qoʻllanma</dt><dd><a href="#qollanma" data-to="q1">Kaskad</a>, <a href="#qollanma" data-to="q2">OKR</a></dd></dl></div>
+        <div class="wk" id="d7"><span class="no">7</span><h3>Pul 1: byudjet</h3>
           <dl><dt>Mavzu</dt><dd>Avval oʻzingizga toʻlang: daromad kelishi bilan bir qismini jamgʻarmaga ajrating. Reja va haqiqat farqi pul qayerga ketayotganini koʻrsatadi.</dd>
           <dt>Amaliyot</dt><dd>“Byudjet”ni bir oy uchun toʻldiring, har xarajatga ABC qoʻying, taʼlim fondini ajrating. Oldindan jamgʻarish summasini koʻring. Biznesingiz boʻlsa, oʻzingizga belgilangan oylikni yozing.</dd>
-          <dt>Natija</dt><dd>Oylik byudjet va jamgʻarma ulushi.</dd></dl></div>
-        <div class="wk"><span class="no">8</span><h3>Pul 2: sof boylik, qarz va fond</h3>
+          <dt>Natija</dt><dd>Oylik byudjet va jamgʻarma ulushi.</dd>
+          <dt>Qoʻllanma</dt><dd><a href="#qollanma" data-to="q4">Resurslar</a></dd></dl></div>
+        <div class="wk" id="d8"><span class="no">8</span><h3>Pul 2: sof boylik, qarz va fond</h3>
           <dl><dt>Mavzu</dt><dd>Aktiv choʻntakka pul olib keladi, majburiyat olib chiqadi. Avval favqulodda fond va qimmat qarzlar, keyin investitsiya.</dd>
           <dt>Amaliyot</dt><dd>“Moliyaviy erkinlik”da aktivlarni, “Qarzlar”da hamma qarzni yozing. Yopish tartibini va qoʻshimcha toʻlovni tanlang, qarzsiz boʻlish sanasini koʻring. Har toʻlovni “Toʻladim” bilan yozib boring.</dd>
-          <dt>Natija</dt><dd>Sof boylik, qarz rejasi va fond maqsadi.</dd></dl></div>
-        <div class="wk"><span class="no">9</span><h3>Pul 3: erkinlik raqami</h3>
+          <dt>Natija</dt><dd>Sof boylik, qarz rejasi va fond maqsadi.</dd>
+          <dt>Qoʻllanma</dt><dd><a href="#qollanma" data-to="q4">Resurslar</a></dd></dl></div>
+        <div class="wk" id="d9"><span class="no">9</span><h3>Pul 3: erkinlik raqami</h3>
           <dl><dt>Mavzu</dt><dd>Erkinlik raqami: kapital daromadi xarajatni qoplaydigan nuqta. Jamgʻarma ulushi daromaddan muhimroq. Murakkab foiz vaqtni yaxshi koʻradi.</dd>
           <dt>Amaliyot</dt><dd>Erkinlik raqamini va unga necha yil qolganini hisoblang. 1, 3, 5 yillik kapital maqsadini prognoz bilan solishtiring.</dd>
-          <dt>Natija</dt><dd>Erkinlik raqami va 1-3-5 moliyaviy bekatlar.</dd></dl></div>
-        <div class="wk"><span class="no">10</span><h3>Tizim va ritm</h3>
+          <dt>Natija</dt><dd>Erkinlik raqami va 1-3-5 moliyaviy bekatlar.</dd>
+          <dt>Qoʻllanma</dt><dd><a href="#qollanma" data-to="q4">Resurslar</a></dd></dl></div>
+        <div class="wk" id="d10"><span class="no">10</span><h3>Tizim va ritm</h3>
           <dl><dt>Mavzu</dt><dd>Reja ishlashi uchun tekshiruv kerak: haftalik tahlil, hamkor oldida hisobot, chorakda qayta koʻrib chiqish.</dd>
           <dt>Amaliyot</dt><dd>Birinchi “Haftalik tahlil”ni yozing. Guruh oldida 3 daqiqada 1-3-5 rejangizni aytib bering.</dd>
-          <dt>Natija</dt><dd>Ishlayotgan haftalik ritm va hamkor.</dd></dl></div>
-        <div class="wk"><span class="no">+</span><h3>Dasturdan keyin: ritm</h3>
+          <dt>Natija</dt><dd>Ishlayotgan haftalik ritm va hamkor.</dd>
+          <dt>Qoʻllanma</dt><dd><a href="#qollanma" data-to="q6">Ritm</a></dd></dl></div>
+        <div class="wk" id="dplus"><span class="no">+</span><h3>Dasturdan keyin: ritm</h3>
           <dl><dt>Har kuni</dt><dd>Odatlarni belgilash, kechki 5 daqiqalik tekshiruv.</dd>
           <dt>Har hafta</dt><dd>Yakshanba 30 daqiqa: “Haftalik tahlil”, toshlar boʻyicha ball va yangi haftalik reja.</dd>
           <dt>Har oy</dt><dd>Byudjetni yopish, sof boylikni yozib qoʻyish, gʻildirakni qayta baholash.</dd>
           <dt>Har chorak</dt><dd>Yangi 12 haftalik toshlar. Maqsadlar: davom ettirish, oʻzgartirish yoki toʻxtatish.</dd>
-          <dt>Har yil</dt><dd>1-3-5 zanjirini bir yilga suring va qayta yozing.</dd></dl></div>
+          <dt>Har yil</dt><dd>1-3-5 zanjirini bir yilga suring va qayta yozing.</dd>
+          <dt>Qoʻllanma</dt><dd><a href="#qollanma" data-to="q6">Ritm</a></dd></dl></div>
       </div>
       <p class="note">Bu dastur taʼlim uchun. U hisoblash va rejalashni oʻrgatadi, aniq investitsiya maslahati bermaydi.</p>
       <p class="note">Bosma ishchi daftar: <a href="hayot-kompasi-daftar.pdf">hayot-kompasi-daftar.pdf</a></p>
@@ -627,7 +639,7 @@ input[data-money]{text-align:right;font-variant-numeric:tabular-nums}
       <h2>Rejalashtirish qoʻllanmasi</h2>
       <p>Executive MBA uslubi: shaxsiy hayotingizni kompaniya strategiyasi kabi boshqaring. Avval yoʻnalish, keyin yillik maqsadlar, chorak va hafta. Rejani esa muntazam tekshiruv ritmi ushlab turadi. Har bandda u ilovaning qaysi boʻlimida yozilishi koʻrsatilgan.</p>
       <div class="week">
-        <div class="wk"><span class="no">1</span><h3>Kaskad: yuqoridan pastga</h3>
+        <div class="wk" id="q1"><span class="no">1</span><h3>Kaskad: yuqoridan pastga</h3>
           <dl><dt>Qadriyatlar</dt><dd>Butun umr. Nima uchun yashayman, nimaga “yoʻq” deyman? → <a href="#gildirak">Hayot gʻildiragi</a>, “Qadriyatlar va tasavvur”.</dd>
           <dt>5 yil</dt><dd>Uch xil yoʻl: yaxshi, oʻrtacha va yomon holat. Bittasini ongli tanlang. → <a href="#reja">1-3-5 reja</a></dd>
           <dt>3 va 1 yil</dt><dd>Oraliq bekat va shu yilning natijasi. → <a href="#reja">1-3-5 reja</a>, zanjir</dd>
@@ -635,40 +647,47 @@ input[data-money]{text-align:right;font-variant-numeric:tabular-nums}
           <dt>Chorak</dt><dd>12 haftaning 1–3 ta “toshi”. → <a href="#reja">1-3-5 reja</a>, “Shu 12 haftaning toshlari”</dd>
           <dt>Hafta va kun</dt><dd>Haftaning 3 ta asosiy ishi, keyin kunlar. → <a href="#hafta">Haftalik reja</a>, <a href="#taqvim">Taqvim</a></dd>
           <dt>Odat</dt><dd>Maqsadga har kuni olib boradigan kichik harakat. → <a href="#odatlar">Odatlar</a></dd>
-          <dt>Qoida</dt><dd>Har pastki pogʻona yuqoridagisiga bogʻlansin. Hech bir maqsadga bogʻlanmagan ish oʻchiriladi yoki boshqaga topshiriladi.</dd></dl></div>
-        <div class="wk"><span class="no">2</span><h3>Maqsad yozish: OKR</h3>
+          <dt>Qoida</dt><dd>Har pastki pogʻona yuqoridagisiga bogʻlansin. Hech bir maqsadga bogʻlanmagan ish oʻchiriladi yoki boshqaga topshiriladi.</dd>
+          <dt>Dasturda</dt><dd><a href="#dastur" data-to="d2">2-hafta</a>, <a href="#dastur" data-to="d3">3-hafta</a>, <a href="#dastur" data-to="d5">5-hafta</a>, <a href="#dastur" data-to="d6">6-hafta</a></dd></dl></div>
+        <div class="wk" id="q2"><span class="no">2</span><h3>Maqsad yozish: OKR</h3>
           <dl><dt>Objective</dt><dd>Ilhomlantiruvchi yoʻnalish. Masalan: “Moliyaviy jihatdan erkin oila boʻlish”.</dd>
           <dt>Key results</dt><dd>Koʻpi bilan 3 ta oʻlchanadigan natija: jamgʻarma ulushi 10% dan 25% ga; isteʼmol qarzlari iyungacha 0; 6 oylik favqulodda fond.</dd>
           <dt>Natija koʻrsatkichi</dt><dd>Oxirgi natijani oʻlchaydi, masalan sof boylik. Uni toʻgʻridan-toʻgʻri boshqara olmaysiz.</dd>
           <dt>Harakat koʻrsatkichi</dt><dd>Har hafta nima qilishingizni oʻlchaydi, masalan “haftada 2 marta byudjetni tekshirish”. Haftalik reja shular bilan tuziladi; ularni <a href="#odatlar">Odatlar</a>ga yozing.</dd>
-          <dt>Qayerda</dt><dd><a href="#maqsadlar">Maqsadlar</a>: sarlavha bu Objective, “Oʻlchov: qanday bilaman?” maydoni esa Key results.</dd></dl></div>
-        <div class="wk"><span class="no">3</span><h3>Ustuvorlik: rahbar kabi tanlash</h3>
+          <dt>Qayerda</dt><dd><a href="#maqsadlar">Maqsadlar</a>: sarlavha bu Objective, “Oʻlchov: qanday bilaman?” maydoni esa Key results.</dd>
+          <dt>Dasturda</dt><dd><a href="#dastur" data-to="d4">4-hafta</a>, <a href="#dastur" data-to="d6">6-hafta</a></dd></dl></div>
+        <div class="wk" id="q3"><span class="no">3</span><h3>Ustuvorlik: rahbar kabi tanlash</h3>
           <dl><dt>80/20</dt><dd>Natijaning 80% ini beradigan 20% ishni toping. Chorak toshlari shular boʻladi.</dd>
           <dt>Imkoniyat narxi</dt><dd>Har “ha” boshqa narsaga “yoʻq” degani. Nimadan voz kechayotganingizni yozib qoʻying.</dd>
           <dt>Toʻxtatish roʻyxati</dt><dd>Yangi maqsad qoʻshganda bitta eski ishni toʻxtating.</dd>
           <dt>ABC</dt><dd>A: shoshilinch va muhim. B: muhim, oldindan rejaga. C: boshqaga topshiring. D: “yoʻq”. Har ishning ⋯ tugmasida tanlanadi.</dd>
-          <dt>Qaytariladimi?</dt><dd>Orqaga qaytarsa boʻladigan qarorni tez qabul qiling. Qaytarib boʻlmaydiganini (katta qarz, ishdan ketish) ssenariylar bilan sekin oʻylang.</dd></dl></div>
-        <div class="wk"><span class="no">4</span><h3>Resurslar: vaqt va pul ham kapital</h3>
+          <dt>Qaytariladimi?</dt><dd>Orqaga qaytarsa boʻladigan qarorni tez qabul qiling. Qaytarib boʻlmaydiganini (katta qarz, ishdan ketish) ssenariylar bilan sekin oʻylang.</dd>
+          <dt>Dasturda</dt><dd><a href="#dastur" data-to="d5">5-hafta</a></dd></dl></div>
+        <div class="wk" id="q4"><span class="no">4</span><h3>Resurslar: vaqt va pul ham kapital</h3>
           <dl><dt>Vaqt byudjeti</dt><dd>Haftada taxminan 110 uygʻoq soat bor. Uni sohalarga taqsimlang: ish, oila, salomatlik, oʻqish. Bir hafta davomida <a href="#taqvim">Taqvim</a>da haqiqatni yozing va rejangiz bilan solishtiring.</dd>
           <dt>Daromad va xarajat</dt><dd>Kompaniyadagi P&amp;L hisobotining shaxsiy nusxasi: reja va haqiqat. → <a href="#byudjet">Byudjet</a></dd>
           <dt>Balans</dt><dd>Aktivlar minus qarzlar = sof boylik, yaʼni “kompaniyangiz qiymati”. → <a href="#erkinlik">Moliyaviy erkinlik</a>, <a href="#qarz">Qarzlar</a></dd>
-          <dt>Kapital qarori</dt><dd>Qoʻshimcha pul qaysi qarzga yoki fondga borishi ham investitsiya qarori. Avval favqulodda fond va qimmat qarz.</dd></dl></div>
-        <div class="wk"><span class="no">5</span><h3>Xavf: premortem</h3>
+          <dt>Kapital qarori</dt><dd>Qoʻshimcha pul qaysi qarzga yoki fondga borishi ham investitsiya qarori. Avval favqulodda fond va qimmat qarz.</dd>
+          <dt>Dasturda</dt><dd><a href="#dastur" data-to="d7">7-hafta</a>, <a href="#dastur" data-to="d8">8-hafta</a>, <a href="#dastur" data-to="d9">9-hafta</a></dd></dl></div>
+        <div class="wk" id="q5"><span class="no">5</span><h3>Xavf: premortem</h3>
           <dl><dt>Savol</dt><dd>“Bir yildan keyin bu maqsad barbod boʻldi. Nima uchun?”</dd>
           <dt>Amaliyot</dt><dd>3 ta sababni yozing. Har biriga hozirdan chora: “agar X boʻlsa, Y qilaman”.</dd>
-          <dt>Qayerda</dt><dd><a href="#maqsadlar">Maqsadlar</a>, “Toʻsiq chiqsa, nima qilaman?” maydoni.</dd></dl></div>
-        <div class="wk"><span class="no">6</span><h3>Ritm: rejani tirik saqlash</h3>
+          <dt>Qayerda</dt><dd><a href="#maqsadlar">Maqsadlar</a>, “Toʻsiq chiqsa, nima qilaman?” maydoni.</dd>
+          <dt>Dasturda</dt><dd><a href="#dastur" data-to="d4">4-hafta</a></dd></dl></div>
+        <div class="wk" id="q6"><span class="no">6</span><h3>Ritm: rejani tirik saqlash</h3>
           <dl><dt>Har kuni</dt><dd>10 daqiqa: bugungi ishlar, odatlarni belgilash, kechqurun bir qator xulosa.</dd>
           <dt>Har hafta</dt><dd>Yakshanba 45 daqiqa: nima bitdi va nima bitmadi, keyingi haftaning 3 ta asosiy ishi. → <a href="#tahlil">Haftalik tahlil</a>, <a href="#hafta">Haftalik reja</a></dd>
           <dt>Har oy</dt><dd>1–2 soat: byudjetni yopish, maqsadlar foizini yangilash, sof boylikni yozish.</dd>
           <dt>Har chorak</dt><dd>Yarim kun: toshlarni yopish, yangi 1–3 ta tosh. Maqsadlar: davom ettirish, oʻzgartirish yoki toʻxtatish.</dd>
-          <dt>Har yil</dt><dd>1–2 kun: gʻildirakni qayta baholash, qadriyatlar va tasavvurni tekshirish, yangi OKR.</dd></dl></div>
-        <div class="wk"><span class="no">→</span><h3>Birinchi hafta: 5 qadam</h3>
+          <dt>Har yil</dt><dd>1–2 kun: gʻildirakni qayta baholash, qadriyatlar va tasavvurni tekshirish, yangi OKR.</dd>
+          <dt>Dasturda</dt><dd><a href="#dastur" data-to="d10">10-hafta</a>, <a href="#dastur" data-to="dplus">Dasturdan keyin</a></dd></dl></div>
+        <div class="wk" id="q7"><span class="no">→</span><h3>Birinchi hafta: 5 qadam</h3>
           <dl><dt>1</dt><dd><a href="#gildirak">Hayot gʻildiragi</a>ni toʻldiring va eng zaif 2 sohani tanlang.</dd>
           <dt>2</dt><dd>Shu 2 soha uchun yillik 2 ta OKR yozing. → <a href="#maqsadlar">Maqsadlar</a></dd>
           <dt>3</dt><dd>Har maqsaddan shu chorak uchun 1–2 ta tosh chiqaring. → <a href="#reja">1-3-5 reja</a></dd>
           <dt>4</dt><dd>Har toshga bitta harakat koʻrsatkichini odat qilib bogʻlang. → <a href="#odatlar">Odatlar</a></dd>
-          <dt>5</dt><dd>Yakshanba kungi 45 daqiqalik tahlilni taqvimga takrorlanadigan ish qilib qoʻying. → <a href="#taqvim">Taqvim</a></dd></dl></div>
+          <dt>5</dt><dd>Yakshanba kungi 45 daqiqalik tahlilni taqvimga takrorlanadigan ish qilib qoʻying. → <a href="#taqvim">Taqvim</a></dd>
+          <dt>Dasturda</dt><dd><a href="#dastur" data-to="d1">1-hafta</a></dd></dl></div>
       </div>
       <p class="note">Bu qoʻllanma taʼlim uchun: MBA kurslarida keng tarqalgan umumiy usullarni shaxsiy rejaga moslaydi.</p>
     </section>
@@ -1528,7 +1547,13 @@ function render() {
   ro.disconnect();
   if (s) ro.observe(s);
 }
-window.addEventListener('hashchange', () => { closeSheet(); goalOpen = null; document.body.classList.remove('showinfo'); render(); window.scrollTo(0, 0); });
+let jumpTo = null;
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[data-to]'); if (!a) return;
+  if (location.hash === a.getAttribute('href')) { e.preventDefault(); $(`#${a.dataset.to}`)?.scrollIntoView(); return; }
+  jumpTo = a.dataset.to;
+});
+window.addEventListener('hashchange', () => { closeSheet(); goalOpen = null; document.body.classList.remove('showinfo'); render(); const t = jumpTo && $(`#${jumpTo}`); jumpTo = null; if (t) t.scrollIntoView(); else window.scrollTo(0, 0); });
 
 /* ---------- Events ---------- */
 const view = $('#view');
