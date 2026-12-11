@@ -79,6 +79,9 @@ svg text{font:14px Overpass,system-ui,sans-serif;fill:var(--ink);paint-order:str
 .task{display:flex;gap:8px;align-items:center;padding:4px 0}
 button.gc{padding:6px;min-height:36px;flex:none;display:inline-grid;place-items:center}
 button.gc svg{width:18px;height:18px}
+.calday{display:grid;grid-template-rows:auto 1fr;width:30px;height:32px;border:1.5px solid currentColor;border-radius:6px;overflow:hidden;line-height:1;text-align:center}
+.calday small{display:block;background:var(--mag);color:#fff;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;padding:2px 0}
+.calday b{display:grid;place-items:center;font-size:14px;font-weight:800}
 .task input[type=text]{border-color:transparent;padding:6px}
 .task input[type=text]:hover{border-color:var(--line)}
 .done input[type=text]{text-decoration:line-through;color:var(--mute)}
@@ -412,7 +415,10 @@ const today = () => ymd(new Date());
 const thisMonth = () => today().slice(0, 7);
 const addDays = (s, n) => { const d = new Date(`${s}T12:00:00`); d.setDate(d.getDate() + n); return ymd(d); };
 const CAL_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>';
-const gcBtn = (g, i, p = '') => `<button type="button" class="ghost gc" data-act="gcal" data-g="${g}" data-i="${i}"${p ? ` data-p="${p}"` : ''} aria-label="Google Taqvimga qoʻshish" title="Google Taqvimga qoʻshish">${CAL_ICON}</button>`;
+const OYQ = ['yan', 'fev', 'mar', 'apr', 'may', 'iyn', 'iyl', 'avg', 'sen', 'okt', 'noy', 'dek'];
+const calFace = date => { const [y, m, d] = String(date || '').split('-').map(Number); return y && m && d ? `<span class="calday" aria-hidden="true"><small>${OYQ[m - 1]}</small><b>${d}</b></span>` : CAL_ICON; };
+const gcBtn = (g, i, p = '') => { const date = g === 'task' || g === 'goal' ? calItem(g, i, p).date : '';
+  return `<button type="button" class="ghost gc" data-act="gcal" data-g="${g}" data-i="${i}"${p ? ` data-p="${p}"` : ''} aria-label="Google Taqvimga qoʻshish${date ? `: ${esc(date)}` : ''}" title="Google Taqvimga qoʻshish">${calFace(date)}</button>`; };
 const monday = () => { const d = new Date(); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return ymd(d); };
 const fmt = n => Math.round(Number(n) || 0).toLocaleString('ru-RU');
 const OY = ['Yanvar', 'Fevral', 'Mart', 'Aprel', 'May', 'Iyun', 'Iyul', 'Avgust', 'Sentabr', 'Oktabr', 'Noyabr', 'Dekabr'];
