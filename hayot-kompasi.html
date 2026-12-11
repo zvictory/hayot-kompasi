@@ -155,6 +155,32 @@ input[data-money]{text-align:right;font-variant-numeric:tabular-nums}
 .pill b{font-size:18px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
 .pill .bar{width:72px}
 .pill span.t2{font-size:13px;color:var(--mute)}
+/* ---------- habits list, task edit, date pick ---------- */
+.hlist,.hfb,.tedit,.tchip{display:none}
+.hc{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:12px;display:grid;gap:10px}
+.hh{display:flex;align-items:center;gap:6px}
+.hh input{font-weight:700;font-size:16px;border-color:transparent;padding:6px 4px}
+.hw{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.hd{display:grid;justify-items:center;gap:2px;min-height:56px;padding:6px 0;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.hd small{font-size:11px;font-weight:700;color:var(--mute)}
+.hd b{font-size:16px}
+.hd.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.hd.on small{color:#fffc}
+.hd.now{box-shadow:0 0 0 2px var(--mag)}
+.hd:disabled{opacity:.35}
+.hs{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute);flex-wrap:wrap}
+.hs b{color:var(--ink)}
+.hfb{width:100%;margin-top:2px}
+.tdlg{border:0;border-radius:18px;padding:0;width:min(440px,calc(100vw - 24px));background:var(--panel);color:var(--ink);box-shadow:0 20px 50px #0006}
+.tdlg::backdrop{background:#0008}
+.abcs{display:flex;gap:8px}
+.abcs .abc{width:48px;height:44px;font-size:16px}
+.abcs .abc[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+.tchip{font-size:12px;font-weight:800;color:var(--mute);font-variant-numeric:tabular-nums;flex:none}
+.dpick{position:relative}
+.dpb{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:6px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font-weight:700;font-size:15px;text-align:left}
+.dpb .calday{width:30px;height:32px}
+.dpick input{position:absolute;inset:auto 0 0;width:100%;height:1px;opacity:0;pointer-events:none;padding:0;border:0}
 /* ---------- goals list ---------- */
 .ring{--p:0;flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:conic-gradient(var(--mag) calc(var(--p)*1%),var(--line) 0)}
 .ring::before{content:"";grid-area:1/1;width:42px;height:42px;border-radius:50%;background:var(--panel)}
@@ -368,8 +394,15 @@ input[data-money]{text-align:right;font-variant-numeric:tabular-nums}
   #view .stack tbody{gap:0}
   #view .stack tr{border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;padding:12px 0}
   #view .stack tr:last-child{border-bottom:0}
-  .task .tm{width:3.7em;padding:6px 2px}
-  .task .tm::-webkit-calendar-picker-indicator{display:none}
+  .hlist{display:grid;gap:10px;margin-bottom:12px}
+  .htab{display:none}
+  .htab.open{display:block}
+  .hfb{display:block}
+  #addHabit{margin:0 0 12px}
+  .task .tm,.task .gc,.task [data-act=delTask]{display:none}
+  .task .tchip,.task .tedit{display:grid;place-items:center}
+  .task .tedit{width:40px;min-height:40px;padding:0;color:var(--mute)}
+  .task .tedit svg{width:20px;height:20px}
   .ctx .ct{display:inline-flex;align-items:center;gap:2px;border:0;background:transparent;color:var(--ink);font-size:19px;font-weight:800;padding:4px 2px;min-height:44px;min-width:0;flex:1;justify-content:flex-start;white-space:nowrap;overflow:hidden}
   .ctx .ct span{overflow:hidden;text-overflow:ellipsis}
   .ctx .ct svg{width:22px;height:22px;flex:none}
@@ -912,7 +945,7 @@ function goalDetail(i) {
 function viewWeek() {
   if (!/^\d{4}-\d\d-\d\d$/.test(S.week.start)) S.week.start = monday();
   const all = [...S.week.top, ...S.week.days.flat()], done = all.filter(t => t.done && t.t).length, total = all.filter(t => t.t).length;
-  const task = (t, path, i) => `<div class="task${t.done ? ' done' : ''}"><button type="button" class="abc ${t.abc || ''}" data-act="abc" data-p="${path}" data-i="${i}" aria-label="Ustuvorlik: ${t.abc || 'yoʻq'}">${t.abc || '·'}</button><input type="checkbox" ${t.done ? 'checked' : ''} data-k="${path}.${i}.done" data-bool aria-label="Bajarildi"><input type="text" value="${esc(t.t)}" data-k="${path}.${i}.t" aria-label="Ish">${path === 'week.top' ? '' : `<input type="time" class="tm${t.time ? '' : ' empty'}" value="${esc(t.time || '')}" data-k="${path}.${i}.time" aria-label="Soat">`}${gcBtn('task', i, path)}<button type="button" class="ghost" data-act="delTask" data-p="${path}" data-i="${i}" aria-label="Oʻchirish">×</button></div>`;
+  const task = (t, path, i) => `<div class="task${t.done ? ' done' : ''}"><button type="button" class="abc ${t.abc || ''}" data-act="abc" data-p="${path}" data-i="${i}" aria-label="Ustuvorlik: ${t.abc || 'yoʻq'}">${t.abc || '·'}</button><input type="checkbox" ${t.done ? 'checked' : ''} data-k="${path}.${i}.done" data-bool aria-label="Bajarildi"><input type="text" value="${esc(t.t)}" data-k="${path}.${i}.t" aria-label="Ish">${path === 'week.top' ? '' : `<input type="time" class="tm${t.time ? '' : ' empty'}" value="${esc(t.time || '')}" data-k="${path}.${i}.time" aria-label="Soat">`}${gcBtn('task', i, path)}<button type="button" class="ghost" data-act="delTask" data-p="${path}" data-i="${i}" aria-label="Oʻchirish">×</button>${t.time ? `<span class="tchip">${esc(t.time)}</span>` : ''}<button type="button" class="ghost tedit" data-act="taskEdit" data-p="${path}" data-i="${i}" aria-label="Tahrirlash"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></div>`;
   return `<div class="vh"><div><h2>Haftalik reja</h2><p class="note">Yakshanba kuni 20 daqiqa: avval 3 ta asosiy ish, keyin kunlar.</p></div>
     <div class="tb">${stepper('week.start', 'w', S.week.start, weekLabel(S.week.start), 'Hafta')}
     <div class="pill"><b>${done} / ${total}</b><div class="bar"><span style="width:${total ? done / total * 100 : 0}%"></span></div><span class="t2">bajarildi</span></div>
@@ -923,6 +956,7 @@ function viewWeek() {
 }
 
 /* ---------- Odatlar ---------- */
+let habFull = false;
 function viewHabits() {
   const m = S.habitMonth, [y, mo] = m.split('-').map(Number), n = new Date(y, mo, 0).getDate();
   const isNow = m === thisMonth(), td = new Date().getDate(), upto = isNow ? td : n;
@@ -935,8 +969,21 @@ function viewHabits() {
   }).join('');
   return `<div class="vh"><div><h2>Odatlar</h2><p class="note">Har odat bitta maqsadga xizmat qilsin. Zanjirni uzmaslikka harakat qiling.</p></div>
     <div class="tb">${stepper('habitMonth', 'm', m, monthLabel(m), 'Oy')}</div></div>
-  <div class="panel"><div class="scroll"><table class="habits"><thead><tr><th>Odat</th>${Array.from({ length: n }, (_, i) => `<th>${i + 1}</th>`).join('')}<th></th></tr></thead><tbody>${rows || `<tr><td colspan="${n + 2}">Hali odat yoʻq.</td></tr>`}</tbody></table></div>
-  <form class="row" id="addHabit" style="margin-top:12px;max-width:520px;flex-wrap:nowrap"><input type="text" placeholder="Masalan: 10 bet kitob" aria-label="Yangi odat"><button type="submit">Odat qoʻshish</button></form></div>`;
+  ${habList(m, isNow, upto)}
+  <div class="panel htab${habFull ? ' open' : ''}"><div class="scroll"><table class="habits"><thead><tr><th>Odat</th>${Array.from({ length: n }, (_, i) => `<th>${i + 1}</th>`).join('')}<th></th></tr></thead><tbody>${rows || `<tr><td colspan="${n + 2}">Hali odat yoʻq.</td></tr>`}</tbody></table></div></div>
+  <form class="row" id="addHabit" style="margin-top:12px;max-width:520px;flex-wrap:nowrap"><input type="text" placeholder="Yangi odat, masalan: 10 bet kitob" aria-label="Yangi odat"><button type="submit">Odat qoʻshish</button></form>`;
+}
+function habList(m, isNow, upto) {
+  const start = mondayOf(isNow ? today() : `${m}-01`), days = Array.from({ length: 7 }, (_, i) => addDays(start, i)), WD = ['Du', 'Se', 'Ch', 'Pa', 'Ju', 'Sh', 'Ya'], t = today();
+  const cards = S.habits.map((h, hi) => {
+    const set = new Set(S.marks[`${m}|${h.id}`] || []); let streak = 0; for (let d = upto; d >= 1 && set.has(d); d--) streak++;
+    return `<div class="hc"><div class="hh"><input type="text" value="${esc(h.name)}" data-k="habits.${hi}.name" aria-label="Odat nomi"><button type="button" class="ghost" data-act="delHabit" data-i="${hi}" aria-label="Oʻchirish">×</button></div>
+      <div class="hw">${days.map((d, i) => { const on = (S.marks[`${d.slice(0, 7)}|${h.id}`] || []).includes(+d.slice(8)), fut = d > t;
+        return `<button type="button" class="hd${on ? ' on' : ''}${d === t ? ' now' : ''}" data-act="markD" data-h="${esc(h.id)}" data-date="${d}" aria-pressed="${on}" aria-label="${esc(h.name)}, ${+d.slice(8)} ${OY[+d.slice(5, 7) - 1]}"${fut ? ' disabled' : ''}><small>${WD[i]}</small><b>${+d.slice(8)}</b></button>`; }).join('')}</div>
+      <div class="hs"><span>${monthLabel(m)}: <b>${set.size}</b> / ${upto} kun</span><span>${streak ? `🔥 <b>${streak}</b> kun ketma-ket` : 'Bugundan boshlang'}</span></div></div>`;
+  }).join('');
+  return `<div class="hlist">${cards || '<div class="panel"><p>Hali odat yoʻq. Pastda birinchi odatingizni yozing.</p></div>'}
+    ${S.habits.length ? `<button type="button" class="hfb" data-act="habFull" aria-expanded="${habFull}">${habFull ? 'Oy jadvalini yopish' : 'Butun oy jadvali'}</button>` : ''}</div>`;
 }
 
 /* ---------- Byudjet ---------- */
@@ -1279,7 +1326,7 @@ function viewDebts() {
 function viewReview() {
   const list = [...S.reviews].sort((a, b) => b.date.localeCompare(a.date));
   return `<div class="grid2"><form class="panel" id="revForm"><h2>Haftalik tahlil</h2><p class="note">Har yakshanba 30 daqiqa. Halol yozing: bu faqat siz uchun.</p>
-      <div class="row revtop" style="flex-wrap:nowrap"><div style="flex:1"><label for="rd">Sana</label><input id="rd" type="date" value="${today()}" required></div>
+      <div class="row revtop" style="flex-wrap:nowrap"><div style="flex:1"><label for="rd">Sana</label><div class="dpick"><button type="button" class="dpb" data-act="pick" aria-label="Sanani tanlash">${calFace(today())}<span id="rdl">${dayName(today())}, ${dayLabel(today())}</span></button><input id="rd" type="date" value="${today()}" required tabindex="-1"></div></div>
       <div style="flex:1"><label for="rs">Haftaga baho: <b id="rsv">7</b> / 10</label><input id="rs" type="range" min="1" max="10" value="7"></div></div>
       ${QS.map(([k, q]) => `<div style="margin-top:10px"><label for="r_${k}">${q}</label><textarea id="r_${k}"></textarea></div>`).join('')}
       <button type="submit" class="pri" style="margin-top:12px">Tahlilni saqlash</button></form>
@@ -1437,6 +1484,7 @@ view.addEventListener('input', e => {
 });
 view.addEventListener('change', e => {
   const k = e.target.dataset.k || '';
+  if (e.target.id === 'rd' && /^\d{4}-\d\d-\d\d$/.test(e.target.value)) { const v = e.target.value; $('#rdl').textContent = `${dayName(v)}, ${dayLabel(v)}`; e.target.closest('.dpick').querySelector('.calday').outerHTML = calFace(v); }
   if (e.target.classList.contains('tm')) e.target.classList.toggle('empty', !e.target.value);
   if (e.target.dataset.bool !== undefined || k === 'habitMonth') render();
 });
@@ -1469,6 +1517,21 @@ view.addEventListener('click', e => {
   if (act === 'delFam') { const id = S.family[+i].id; S.family.splice(+i, 1); S.events.forEach(e => { if (e.who === id) e.who = ''; }); }
   if (act === 'addEvt') S.events.push({ id: uid(), year: Y0 + 1, who: '', t: '', cost: 0 });
   if (act === 'delEvt') S.events.splice(+i, 1);
+  if (act === 'markD') { const d = b.dataset.date, key = `${d.slice(0, 7)}|${b.dataset.h}`, n = +d.slice(8), arr = S.marks[key] || []; S.marks[key] = arr.includes(n) ? arr.filter(x => x !== n) : [...arr, n]; }
+  if (act === 'habFull') habFull = !habFull;
+  if (act === 'taskEdit') {
+    let o = S; p.split('.').forEach(k => { o = o[k]; }); const t = o[+i], top = p === 'week.top', di = top ? -1 : +p.split('.')[2];
+    let d = $('#taskDlg'); if (!d) { d = document.createElement('dialog'); d.id = 'taskDlg'; d.className = 'tdlg'; view.append(d); d.addEventListener('close', () => render()); }
+    d.innerHTML = `<div class="dlg"><h3>${top ? 'Asosiy ish' : DAYS[di]}</h3>
+      <label for="teT">Ish</label><input id="teT" type="text" value="${esc(t.t)}" data-k="${p}.${i}.t">
+      <label>Ustuvorlik</label><div class="abcs" role="group" aria-label="Ustuvorlik">${['', 'A', 'B', 'C', 'D'].map(L => `<button type="button" class="abc ${L}" data-act="abcSet" data-p="${p}" data-i="${i}" data-v="${L}" aria-pressed="${(t.abc || '') === L}">${L || '·'}</button>`).join('')}</div>
+      ${top ? '' : `<label for="teH">Soat</label><input id="teH" type="time" class="tm2" value="${esc(t.time || '')}" data-k="${p}.${i}.time">`}
+      <div class="row" style="justify-content:space-between;margin-top:14px;flex-wrap:nowrap"><div class="row" style="gap:6px">${gcBtn('task', i, p)}<button type="button" class="ghost" data-act="taskDel" data-p="${p}" data-i="${i}" style="color:var(--mag)">Oʻchirish</button></div><button type="button" class="pri" data-act="taskClose">Tayyor</button></div></div>`;
+    d.showModal(); return;
+  }
+  if (act === 'abcSet') { let o = S; p.split('.').forEach(k => { o = o[k]; }); o[+i].abc = b.dataset.v; b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); save(); return; }
+  if (act === 'taskClose') { $('#taskDlg').close(); return; }
+  if (act === 'taskDel') { let o = S; p.split('.').forEach(k => { o = o[k]; }); if (p === 'week.top') o[+i] = { t: '', done: false }; else o.splice(+i, 1); save(); $('#taskDlg').close(); return; }
   if (act === 'abc') { let o = S; p.split('.').forEach(k => { o = o[k]; }); const L = ['', 'A', 'B', 'C', 'D']; o[+i].abc = L[(L.indexOf(o[+i].abc || '') + 1) % L.length]; }
   if (act === 'step') { const t = b.dataset.t, key = b.dataset.k, cur = key.split('.').reduce((o, x) => o[x], S); setPath(key, t === 'w' ? addDays(cur, 7 * +b.dataset.d) : addMonth(cur, +b.dataset.d)); }
   if (act === 'pick') { const inp = b.parentElement.querySelector('input'); try { inp.showPicker(); } catch (err) { inp.focus(); } return; }
