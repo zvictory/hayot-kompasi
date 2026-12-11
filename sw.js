@@ -1,5 +1,5 @@
 // Offline cache for Hayot kompasi. Bump VERSION when files change.
-const VERSION = 'hk-v2';
+const VERSION = 'hk-v3';
 const CORE = ['hayot-kompasi.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'hayot-kompasi-daftar.pdf'];
 
 self.addEventListener('install', e => {

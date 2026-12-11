@@ -84,7 +84,7 @@ th{font-size:9.5pt;color:var(--mute);font-weight:600;background:#f4f6ef}
     <div class="mod"><b>5</b><div><h3>12 hafta va haftalik reja</h3><p>Chorak toshlari, haftaning 3 ta asosiy ishi, ABC ustuvorlik.</p></div></div>
     <div class="mod"><b>6</b><div><h3>Odatlar</h3><p>Har maqsadga bitta kichik kundalik odat.</p></div></div>
     <div class="mod"><b>7</b><div><h3>Pul 1: byudjet</h3><p>Avval oʻzingizga toʻlang. ABC, taʼlim fondi, oldindan jamgʻarish.</p></div></div>
-    <div class="mod"><b>8</b><div><h3>Pul 2: sof boylik, qarz, fond</h3><p>Aktiv va qarzlar, favqulodda fond.</p></div></div>
+    <div class="mod"><b>8</b><div><h3>Pul 2: sof boylik, qarz, fond</h3><p>Aktiv va qarzlar, qarzni yopish rejasi, fond.</p></div></div>
     <div class="mod"><b>9</b><div><h3>Pul 3: erkinlik raqami</h3><p>Qancha kapital kerak va necha yil qoldi.</p></div></div>
     <div class="mod"><b>10</b><div><h3>Tizim va ritm</h3><p>Haftalik tahlil, hamkor, chorak yakuni.</p></div></div>
   </div>
@@ -233,7 +233,18 @@ th{font-size:9.5pt;color:var(--mute);font-weight:600;background:#f4f6ef}
 </section>
 
 <section class="page">
-  <div class="head"><h2>13. Moliyaviy erkinlik hisobi</h2><span>9-hafta &nbsp; Sana: ____________</span></div>
+  <div class="head"><h2>13. Qarzlarni yopish rejasi</h2><span>8-hafta &nbsp; Sana: ____________</span></div>
+  <p class="mute">Hamma qarzni yozing: bank, nasiya, kredit karta, tanish-bilishdan. Keyin usulni tanlang va tartib raqamini qoʻying.</p>
+  <p><b>Usul:</b> &nbsp; ☐ Kichigidan boshlayman (tez gʻalaba) &nbsp;&nbsp; ☐ Qimmatidan boshlayman (kam foiz)</p>
+  <table class="bud"><thead><tr><th style="width:10mm">Tartib</th><th>Qarz</th><th style="width:24mm">Kimdan</th><th style="width:26mm">Qoldiq</th><th style="width:14mm">Foiz, %</th><th style="width:24mm">Oylik toʻlov</th><th style="width:22mm">Yopildi</th></tr></thead><tbody id="dplan"></tbody></table>
+  <p style="margin-top:4mm"><b>Qoʻshimcha toʻlov, oyiga:</b> ______________ soʻm. &nbsp; Bu pul tartib raqami 1 boʻlgan qarzga boradi. U yopilgach, uning toʻlovi ham navbatdagisiga qoʻshiladi.</p>
+  <h3 style="margin-top:4mm">Oylik toʻlovlar: har oy qoldiqni yozing</h3>
+  <table class="age" id="dtrack"></table>
+  <p class="mute" style="margin-top:2mm">Qarzsiz boʻladigan oyim: ______________ &nbsp; Shu kuni oʻzimga qanday sovgʻa qilaman: ______________________</p>
+</section>
+
+<section class="page">
+  <div class="head"><h2>14. Moliyaviy erkinlik hisobi</h2><span>9-hafta &nbsp; Sana: ____________</span></div>
   <p class="mute">Moliyaviy erkinlik: kapitalingiz daromadi xarajatingizni qoplaydigan holat.</p>
   <div class="calc">
     <div><b>1</b><span>Oylik xarajatim (jamgʻarmasiz)</span><i></i></div>
@@ -264,7 +275,7 @@ th{font-size:9.5pt;color:var(--mute);font-weight:600;background:#f4f6ef}
 </section>
 
 <section class="page">
-  <div class="head"><h2>14. Haftalik tahlil</h2><span>10-hafta &nbsp; Sana: ____________</span></div>
+  <div class="head"><h2>15. Haftalik tahlil</h2><span>10-hafta &nbsp; Sana: ____________</span></div>
   <div id="review"></div>
   <h3>Haftaga baho</h3>
   <div class="score" id="score"></div>
@@ -310,6 +321,8 @@ el('dreams').innerHTML = Array.from({ length: 16 }, (_, i) => `<tr><td>${i + 1}<
 el('age').innerHTML = `<thead><tr><th>Ism / yil</th>${'<th></th>'.repeat(15)}</tr></thead><tbody>${'<tr><td></td>' + '<td></td>'.repeat(15) + '</tr>'}`.replace('</tr>', '</tr>') + `${('<tr><td></td>' + '<td></td>'.repeat(15) + '</tr>').repeat(7)}</tbody>`;
 el('sink').innerHTML = '<tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>'.repeat(8) + '<tr><th colspan="5">Oyiga jami oldindan jamgʻarish</th><td></td></tr>';
 
+el('dplan').innerHTML = '<tr><td></td><td></td><td></td><td></td><td></td><td></td><td>☐</td></tr>'.repeat(6) + '<tr><th colspan="3">Jami</th><td></td><td></td><td></td><td></td></tr>';
+el('dtrack').innerHTML = `<thead><tr><th>Oy</th>${[1, 2, 3, 4, 5, 6].map(n => `<th>${n}-qarz</th>`).join('')}</tr></thead><tbody>${Array.from({ length: 9 }, (_, i) => `<tr><td>${i + 1}. ________</td>${'<td></td>'.repeat(6)}</tr>`).join('')}</tbody>`;
 el('assets').innerHTML = '<tr><td></td><td></td><td></td></tr>'.repeat(7) + '<tr><th>Jami aktivlar</th><td></td><td></td></tr>';
 el('debts').innerHTML = '<tr><td></td><td></td><td></td><td></td><td></td></tr>'.repeat(5) + '<tr><th>Jami qarzlar</th><td></td><td></td><td></td><td></td></tr>';
 

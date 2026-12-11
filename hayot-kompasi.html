@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hayot kompasi</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#13242e">
+<meta name="theme-color" content="#bfe3ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#123845" media="(prefers-color-scheme: dark)">
+<script>try { const t = localStorage.getItem('hayot-kompasi.theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) { /* storage unavailable */ }</script>
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="claude:search" content="A personal life-planning workbook in Uzbek (Latin). The user rates eight life areas on a wheel (current point A and target point B), writes yearly SMART goals, plans the week, ticks a monthly habit grid, keeps a monthly budget and writes a weekly review. Styled like a survey map with a radar chart; it also has a 1-3-5 year plan, a financial-freedom calculator (net worth, emergency fund, freedom number) and a ten-week course outline for teaching the method to a group.">
@@ -94,6 +96,7 @@ table.t{border-collapse:collapse;width:100%;font-size:15px}
 .t td.num,.t th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .t input{padding:6px 8px}
 .t input[type=number]{text-align:right;min-width:8em}
+input[data-money]{text-align:right;font-variant-numeric:tabular-nums}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin-bottom:16px}
 .figs div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .figs b{display:block;font-size:clamp(22px,3vw,28px);font-weight:800;white-space:nowrap}
@@ -112,6 +115,7 @@ table.t{border-collapse:collapse;width:100%;font-size:15px}
 .wk dt{color:var(--mute);font-size:14px}.wk dd{margin:0}
 .t input[type=text],.t select{min-width:10em}
 .t input[step="0.5"],.t input[step="1"]{min-width:4.5em}
+.t input[data-money]{min-width:8.5em}
 .t select.abcs{min-width:4.2em;width:auto}
 .abc{min-height:0;width:30px;height:30px;padding:0;font-size:13px;font-weight:800;flex:none;border-radius:6px;border-color:var(--line);color:var(--mute)}
 .abc.A{border-color:var(--mag);color:var(--mag)}.abc.B{border-color:var(--ok);color:var(--ok)}.abc.C{border-color:var(--brown);color:var(--brown)}.abc.D{border-style:dashed}
@@ -134,6 +138,47 @@ table.t{border-collapse:collapse;width:100%;font-size:15px}
 @media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}.fig{min-height:360px}}
 @media(max-width:600px){.goal .two{grid-template-columns:minmax(0,1fr)}.area{grid-template-columns:minmax(0,1fr) 2.2em}.area b{grid-row:auto;grid-column:span 2}.rv dl,.wk dl{grid-template-columns:minmax(0,1fr)}.gap,.pf{grid-template-columns:minmax(0,1fr) auto}.gap .bar,.pf .bars{grid-column:span 2;grid-row:2}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;align-items:center;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);font-size:14px}.stack td.num{text-align:right}.stack input{max-width:60%}}
 @media(prefers-reduced-motion:no-preference){#wheelB{transition:opacity .3s}}
+/* ---------- view headers and steppers ---------- */
+.vh{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:flex-end;justify-content:space-between;margin-bottom:16px}
+.vh>div:first-child{flex:1 1 300px}
+.vh h2{margin-bottom:4px}
+.tb{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.step{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;background:var(--panel);min-height:46px;position:relative}
+.step>button{min-height:44px;width:44px;padding:0;border:0;background:transparent;border-radius:10px;display:grid;place-items:center;color:var(--ink)}
+.step>button svg{width:20px;height:20px}
+.step .lbl{min-height:44px;border:0;background:transparent;padding:0 8px;min-width:10.5em;text-align:center;font-weight:700;font-size:15px;color:var(--ink);white-space:nowrap}
+.step input{position:absolute;inset:auto 0 0;width:100%;height:1px;opacity:0;pointer-events:none;padding:0;border:0}
+.pill{display:flex;align-items:center;gap:10px;min-height:46px;padding:6px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.pill b{font-size:18px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pill .bar{width:72px}
+.pill span.t2{font-size:13px;color:var(--mute)}
+/* ---------- debts ---------- */
+.dlist{display:grid;gap:12px}
+.dc{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg);display:grid;gap:10px}
+.dc.closed{opacity:.7}
+.dc .hd{display:flex;align-items:center;gap:10px}
+.dc .no{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:800;font-size:14px}
+.dc .hd input{font-weight:700;font-size:17px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fgrid label{margin-bottom:3px;font-size:13px}
+.dc .meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-size:14px;color:var(--mute)}
+.dc .meta b{color:var(--ink)}
+.payrow{display:flex;gap:8px}
+.payrow input{flex:1}
+.seg2{display:inline-grid;grid-auto-flow:column;gap:4px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.seg2 button{min-height:40px;border:0;border-radius:9px;background:transparent;color:var(--mute);font-size:14px;padding:6px 12px}
+.seg2 button[aria-pressed=true]{background:var(--panel);color:var(--ink);box-shadow:0 1px 3px #0002}
+.cmp{display:grid;gap:6px;margin:10px 0}
+.cmp div{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.cmp div>span{flex:1;min-width:0}
+.cmp div b{flex:none;text-align:right;display:grid;white-space:nowrap}
+.cmp div b small{font-weight:600;color:var(--mute);font-size:13px}
+.plist{list-style:none;margin:0;padding:0}
+.plist li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.plist li span:first-child{flex:1;min-width:0;display:grid}
+.plist small{color:var(--mute);font-size:13px}
+.plist li b{white-space:nowrap}
+.habits td:first-child,.habits th:first-child{position:sticky;left:0;background:var(--panel);z-index:1}
 /* ---------- phone shell: top bar, bottom tabs, menu sheet ---------- */
 .mOnly,.logo{display:none}
 .abckey>summary{cursor:pointer;font-weight:600;color:var(--ink);list-style:none;display:inline-flex;align-items:center;gap:6px;min-height:32px}
@@ -141,6 +186,12 @@ table.t{border-collapse:collapse;width:100%;font-size:15px}
 .abckey>summary::before{content:"?";display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--mute);font-size:12px}
 .abckey>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));gap:6px 14px;margin-top:6px}
 #sheet{position:fixed;inset:0;z-index:40}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--bg);margin-bottom:16px}
+.seg button{min-height:40px;border:0;border-radius:9px;background:transparent;color:var(--mute);font-size:14px;display:flex;align-items:center;justify-content:center;gap:6px;padding:6px}
+.seg button[aria-pressed=true]{background:var(--panel);color:var(--ink);box-shadow:0 1px 3px #0002}
+.seg svg{width:18px;height:18px}
+#themeBtn{display:inline-flex;align-items:center;gap:8px}
+#themeBtn svg{width:18px;height:18px}
 #sheet .scrim{position:absolute;inset:0;background:#0008}
 #sheet .sb{position:absolute;left:0;right:0;bottom:0;max-height:86vh;overflow:auto;background:var(--panel);border-radius:20px 20px 0 0;padding:8px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px #0004}
 #sheet .grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:4px auto 12px}
@@ -188,10 +239,32 @@ table.t{border-collapse:collapse;width:100%;font-size:15px}
   .stack td:last-child:not([data-l]){grid-column:2;grid-row:1;justify-content:flex-end}
   .stack td:first-child[data-l]{grid-column:1;grid-row:1}
   .stack td:empty{display:none}
-  .stack td>input,.stack td>select{flex:0 0 58%;max-width:58%}
+  .stack td[data-l]{display:block;text-align:left}
+  .stack td[data-l]::before{display:block;font-size:13px;font-weight:600;margin-bottom:3px}
+  .stack td[data-l]>input,.stack td[data-l]>select{width:100%;max-width:none;min-width:0}
+  .stack td:last-child:not([data-l]){align-self:end;padding-bottom:4px}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .dc{padding:12px}
+  .habits th:first-child,.habits td:first-child{min-width:11.5em}
+  .habits td:first-child .row{gap:0}
+  .habits td:first-child button{padding:6px;min-height:36px}
+  #addHabit button{white-space:nowrap;flex:none}
+  #addHabit input{flex:1 1 0;min-width:0;width:auto}
   .row{gap:8px}
   .task{gap:6px}
   .task input[type=text]{padding:6px 4px}
+  .vh{align-items:stretch}
+  .vh>div:first-child{flex-basis:100%}
+  .tb{width:100%}
+  .tb .step{flex:1 1 100%}
+  .tb .step .lbl{flex:1;min-width:0}
+  .tb .pill{flex:1}
+  .tb>button{flex:none}
+  .vh>button.pri{width:100%}
+  .habits td:first-child input{font-size:15px}
+  .revtop{flex-wrap:wrap!important}
+  .revtop>div{flex:1 1 100%!important}
+  .seg2{display:grid;grid-template-columns:1fr 1fr;width:100%}
 }
 </style>
 </head>
@@ -206,6 +279,7 @@ table.t{border-collapse:collapse;width:100%;font-size:15px}
       </div>
       <div class="files">
         <span class="status" id="status" aria-live="polite"></span>
+        <button type="button" id="themeBtn" aria-label="Mavzu"></button>
         <button type="button" id="icsBtn">Taqvimga yuklash</button>
         <button type="button" id="exportBtn">Faylga saqlash</button>
         <label class="btn" for="importFile" style="margin:0;display:inline-flex;align-items:center;color:var(--ink);font-size:15px">Fayldan ochish</label>
@@ -221,6 +295,7 @@ table.t{border-collapse:collapse;width:100%;font-size:15px}
       <a href="#hafta">Haftalik reja</a>
       <a href="#odatlar">Odatlar</a>
       <a href="#byudjet">Byudjet</a>
+      <a href="#qarz">Qarzlar</a>
       <a href="#erkinlik">Moliyaviy erkinlik</a>
       <a href="#tahlil">Haftalik tahlil</a>
       <a href="#dastur">10 haftalik dastur</a>
@@ -267,7 +342,7 @@ table.t{border-collapse:collapse;width:100%;font-size:15px}
           <dt>Natija</dt><dd>Oylik byudjet va jamgʻarma ulushi.</dd></dl></div>
         <div class="wk"><span class="no">8</span><h3>Pul 2: sof boylik, qarz va fond</h3>
           <dl><dt>Mavzu</dt><dd>Aktiv choʻntakka pul olib keladi, majburiyat olib chiqadi. Avval favqulodda fond va qimmat qarzlar, keyin investitsiya.</dd>
-          <dt>Amaliyot</dt><dd>“Moliyaviy erkinlik”da aktiv va qarzlarni yozing. Qarzni yopish tartibini tanlang. Fond necha oyga yetishini koʻring.</dd>
+          <dt>Amaliyot</dt><dd>“Moliyaviy erkinlik”da aktivlarni, “Qarzlar”da hamma qarzni yozing. Yopish tartibini va qoʻshimcha toʻlovni tanlang, qarzsiz boʻlish sanasini koʻring. Har toʻlovni “Toʻladim” bilan yozib boring.</dd>
           <dt>Natija</dt><dd>Sof boylik, qarz rejasi va fond maqsadi.</dd></dl></div>
         <div class="wk"><span class="no">9</span><h3>Pul 3: erkinlik raqami</h3>
           <dl><dt>Mavzu</dt><dd>Erkinlik raqami: kapital daromadi xarajatni qoplaydigan nuqta. Jamgʻarma ulushi daromaddan muhimroq. Murakkab foiz vaqtni yaxshi koʻradi.</dd>
@@ -303,6 +378,8 @@ table.t{border-collapse:collapse;width:100%;font-size:15px}
     <div class="grab"></div>
     <h3>Boʻlimlar</h3>
     <div class="secs" id="secs"></div>
+    <h3>Mavzu</h3>
+    <div class="seg" id="seg" role="group" aria-label="Mavzu"></div>
     <h3>Fayl va taqvim</h3>
     <div class="acts">
       <button type="button" class="pri" id="installBtn" hidden>Telefonga oʻrnatish</button>
@@ -334,6 +411,13 @@ const CAL_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 const gcBtn = (g, i, p = '') => `<button type="button" class="ghost gc" data-act="gcal" data-g="${g}" data-i="${i}"${p ? ` data-p="${p}"` : ''} aria-label="Google Taqvimga qoʻshish" title="Google Taqvimga qoʻshish">${CAL_ICON}</button>`;
 const monday = () => { const d = new Date(); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return ymd(d); };
 const fmt = n => Math.round(Number(n) || 0).toLocaleString('ru-RU');
+const OY = ['Yanvar', 'Fevral', 'Mart', 'Aprel', 'May', 'Iyun', 'Iyul', 'Avgust', 'Sentabr', 'Oktabr', 'Noyabr', 'Dekabr'];
+const monthLabel = m => { const [y, mo] = String(m).split('-').map(Number); return y && mo ? `${OY[mo - 1]} ${y}` : '—'; };
+const addMonth = (m, n) => { const [y, mo] = m.split('-').map(Number); const d = new Date(y, mo - 1 + n, 1); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`; };
+const weekLabel = st => { const a = new Date(`${st}T12:00:00`), b = new Date(a); b.setDate(b.getDate() + 6); return a.getMonth() === b.getMonth() ? `${a.getDate()}–${b.getDate()} ${OY[a.getMonth()].toLowerCase()}` : `${a.getDate()} ${OY[a.getMonth()].slice(0, 3).toLowerCase()} – ${b.getDate()} ${OY[b.getMonth()].slice(0, 3).toLowerCase()}`; };
+const CHEV = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+const stepper = (k, type, val, label, aria) => `<div class="step"><button type="button" data-act="step" data-k="${k}" data-t="${type}" data-d="-1" aria-label="Oldingi">${CHEV('M15 6l-6 6 6 6')}</button><button type="button" class="lbl" data-act="pick" aria-label="${aria}: tanlash">${label}</button><input type="${type === 'w' ? 'date' : 'month'}" value="${esc(val)}" data-k="${k}" tabindex="-1" aria-hidden="true"><button type="button" data-act="step" data-k="${k}" data-t="${type}" data-d="1" aria-label="Keyingi">${CHEV('M9 6l6 6-6 6')}</button></div>`;
+const money = (k, v, l, extra = '') => `<input type="text" inputmode="numeric" autocomplete="off" value="${fmt(v)}" data-k="${k}" data-money aria-label="${l}"${extra}>`;
 const uid = () => Math.random().toString(36).slice(2, 9);
 const Y0 = new Date().getFullYear();
 
@@ -407,7 +491,8 @@ function sample() {
     },
     fin: {
       assets: [{ id: 'a1', name: 'Omonat', type: 'f', amt: 9000000 }, { id: 'a2', name: 'Oltin va aksiyalar', type: 'i', amt: 15000000 }, { id: 'a3', name: 'Avtomobil', type: 'p', amt: 120000000 }],
-      debts: [{ id: 'd1', name: 'Isteʼmol krediti', amt: 18000000, rate: 28, pay: 1500000 }, { id: 'd2', name: 'Avtokredit', amt: 45000000, rate: 24, pay: 2600000 }],
+      debts: [{ id: 'd1', name: 'Isteʼmol krediti', kind: 'bank', amt: 18000000, start: 30000000, rate: 28, pay: 1500000 }, { id: 'd2', name: 'Avtokredit', kind: 'bank', amt: 45000000, start: 60000000, rate: 24, pay: 2600000 }, { id: 'd3', name: 'Kredit karta', kind: 'karta', amt: 4000000, start: 4000000, rate: 36, pay: 400000 }, { id: 'd4', name: 'Akamdan qarz', kind: 'tanish', amt: 5000000, start: 8000000, rate: 0, pay: 500000 }],
+      pays: [{ id: 'p1', debt: 'd1', date: ymd(new Date(Date.now() - 20 * 864e5)), amt: 1500000 }, { id: 'p2', debt: 'd2', date: ymd(new Date(Date.now() - 18 * 864e5)), amt: 2600000 }, { id: 'p3', debt: 'd4', date: ymd(new Date(Date.now() - 5 * 864e5)), amt: 1000000 }], extra: 700000, method: 'snow',
       passive: 500000, ret: 5, wd: 4, fundM: 6, hist: []
     },
     reviews: [{ id: 'r1' , date: ymd(new Date(Date.now() - 7 * 864e5)), score: 7, wins: 'Har kuni yurdim, hisobot rejasi tayyor', blocks: 'Ikki kech ishda qolib ketdim', lesson: 'Kechki vaqtni oldindan band qilish kerak', next: 'Jamgʻarma hisobini ochish' }]
@@ -473,7 +558,8 @@ function sampleBiz() {
     },
     fin: {
       assets: [{ id: 'a1', name: 'Shaxsiy omonat', type: 'f', amt: 12000000 }, { id: 'a2', name: 'Oltin', type: 'i', amt: 8000000 }, { id: 'a3', name: 'Noutbuk va jihozlar', type: 'p', amt: 25000000 }],
-      debts: [{ id: 'd1', name: 'Noutbuk uchun nasiya', amt: 6000000, rate: 0, pay: 1000000 }, { id: 'd2', name: 'Avtokredit', amt: 40000000, rate: 24, pay: 2400000 }],
+      debts: [{ id: 'd1', name: 'Noutbuk uchun nasiya', kind: 'nasiya', amt: 6000000, start: 12000000, rate: 0, pay: 1000000 }, { id: 'd2', name: 'Avtokredit', kind: 'bank', amt: 40000000, start: 55000000, rate: 24, pay: 2400000 }],
+      pays: [{ id: 'p1', debt: 'd1', date: ymd(new Date(Date.now() - 10 * 864e5)), amt: 1000000 }], extra: 1000000, method: 'aval',
       passive: 0, ret: 5, wd: 4, fundM: 6, hist: []
     },
     reviews: [{ id: 'r1', date: ymd(new Date(Date.now() - 7 * 864e5)), score: 7, wins: '2 ta ERP demo, 1 ta sayt topshirildi', blocks: 'Mayda sayt tuzatishlariga 2 kun ketdi', lesson: 'Tuzatishlar sonini shartnomada cheklash kerak', next: 'ABC Tekstil bilan shartnoma' }]
@@ -487,11 +573,11 @@ function blank() {
     budget: { month: thisMonth(), income: [], exp: [{ id: uid(), name: 'Taʼlim fondi: oʻzim va bolalar', abc: 'B', plan: 0, fact: 0 }, { id: uid(), name: 'Jamgʻarma va investitsiya', abc: 'B', plan: 0, fact: 0, save: true }] },
     dreams: [], family: [], events: [], past: '',
     plan: { scen: ['', '', ''], pick: 0, h: [5, 3, 1].map(y => ({ y, res: '', inc: 0, rate: 0, cap: 0 })), rocks: [] },
-    fin: { assets: [], debts: [], passive: 0, ret: 5, wd: 4, fundM: 6, hist: [] }, reviews: []
+    fin: { assets: [], debts: [], pays: [], extra: 0, method: 'snow', passive: 0, ret: 5, wd: 4, fundM: 6, hist: [] }, reviews: []
   };
 }
-const NUMK = new Set(['a', 'b', 'progress', 'y', 'amt', 'plan', 'fact', 'cost', 'year', 'born', 'rate', 'pay', 'ret', 'wd', 'fundM', 'passive', 'inc', 'cap', 'pick', 'worth', 'score']);
-const IDK = new Set(['id', 'who', 'goal', 'area']);
+const NUMK = new Set(['start', 'extra', 'a', 'b', 'progress', 'y', 'amt', 'plan', 'fact', 'cost', 'year', 'born', 'rate', 'pay', 'ret', 'wd', 'fundM', 'passive', 'inc', 'cap', 'pick', 'worth', 'score']);
+const IDK = new Set(['id', 'who', 'goal', 'area', 'kind', 'debt', 'method']);
 const DATEK = new Set(['start', 'month', 'deadline', 'm', 'habitMonth', 'date']);
 function clean(v, k) {
   if (Array.isArray(v)) return v.map(x => clean(x, k));
@@ -571,7 +657,7 @@ function drawWheel() {
 /* ---------- Maqsadlar ---------- */
 function viewGoals() {
   const opts = id => AREAS.map(([v, n]) => `<option value="${v}"${v === id ? ' selected' : ''}>${esc(n)}</option>`).join('');
-  return `<div class="row" style="justify-content:space-between;margin-bottom:14px"><div><h2>Yillik maqsadlar</h2><p class="note">Har biri aniq, oʻlchanadigan va muddatli boʻlsin. 3–5 ta yetarli.</p></div><button type="button" class="pri" data-act="addGoal">Maqsad qoʻshish</button></div>
+  return `<div class="vh"><div><h2>Yillik maqsadlar</h2><p class="note">Har biri aniq, oʻlchanadigan va muddatli boʻlsin. 3–5 ta yetarli.</p></div><button type="button" class="pri" data-act="addGoal">Maqsad qoʻshish</button></div>
   ${S.goals.length ? '' : '<div class="panel"><p>Hali maqsad yoʻq. “Hayot gʻildiragi”da farqi eng katta sohadan boshlang.</p></div>'}
   <div class="cards">${S.goals.map((g, i) => `<div class="panel goal">
     <div class="row" style="justify-content:space-between"><span class="pct" id="gp${i}">${g.progress}%</span><div class="row" style="gap:0">${gcBtn('goal', i)}<button type="button" class="ghost" data-act="delGoal" data-i="${i}">Oʻchirish</button></div></div>
@@ -591,9 +677,9 @@ function viewGoals() {
 function viewWeek() {
   const all = [...S.week.top, ...S.week.days.flat()], done = all.filter(t => t.done && t.t).length, total = all.filter(t => t.t).length;
   const task = (t, path, i) => `<div class="task${t.done ? ' done' : ''}"><button type="button" class="abc ${t.abc || ''}" data-act="abc" data-p="${path}" data-i="${i}" aria-label="Ustuvorlik: ${t.abc || 'yoʻq'}">${t.abc || '·'}</button><input type="checkbox" ${t.done ? 'checked' : ''} data-k="${path}.${i}.done" data-bool aria-label="Bajarildi"><input type="text" value="${esc(t.t)}" data-k="${path}.${i}.t" aria-label="Ish">${gcBtn('task', i, path)}<button type="button" class="ghost" data-act="delTask" data-p="${path}" data-i="${i}" aria-label="Oʻchirish">×</button></div>`;
-  return `<div class="row" style="justify-content:space-between;margin-bottom:14px"><div><h2>Haftalik reja</h2><p class="note">Yakshanba kuni 20 daqiqa: avval 3 ta asosiy ish, keyin kunlar.</p></div>
-    <div class="row"><div><label for="wkStart">Hafta boshi</label><input id="wkStart" type="date" value="${esc(S.week.start)}" data-k="week.start" style="width:auto"></div>
-    <div class="figs" style="margin:0"><div><b>${done} / ${total}</b><span>bajarildi</span></div></div>
+  return `<div class="vh"><div><h2>Haftalik reja</h2><p class="note">Yakshanba kuni 20 daqiqa: avval 3 ta asosiy ish, keyin kunlar.</p></div>
+    <div class="tb">${stepper('week.start', 'w', S.week.start, weekLabel(S.week.start), 'Hafta')}
+    <div class="pill"><b>${done} / ${total}</b><div class="bar"><span style="width:${total ? done / total * 100 : 0}%"></span></div><span class="t2">bajarildi</span></div>
     <button type="button" data-act="newWeek">Yangi hafta</button></div></div>
   <div class="panel" style="margin-bottom:16px"><h3>Haftaning 3 ta asosiy ishi</h3><p class="note">Harf tugmasini bosib ustuvorlik bering.</p>${abcKey()}${S.week.top.map((t, i) => task(t, 'week.top', i)).join('')}</div>
   <div class="days">${DAYS.map((d, di) => `<div class="panel"><h3>${d}</h3>${S.week.days[di].map((t, i) => task(t, `week.days.${di}`, i)).join('')}
@@ -611,8 +697,8 @@ function viewHabits() {
       ${Array.from({ length: n }, (_, i) => i + 1).map(d => `<td><button type="button" class="cell${set.has(d) ? ' on' : ''}${isNow && d === td ? ' today' : ''}" data-act="mark" data-h="${h.id}" data-d="${d}" aria-pressed="${set.has(d)}" aria-label="${esc(h.name)}, ${d}"></button></td>`).join('')}
       <td class="s">${Math.round(set.size / upto * 100)}% · ${streak} kun ketma-ket</td></tr>`;
   }).join('');
-  return `<div class="row" style="justify-content:space-between;margin-bottom:14px"><div><h2>Odatlar</h2><p class="note">Har odat bitta maqsadga xizmat qilsin. Zanjirni uzmaslikka harakat qiling.</p></div>
-    <div><label for="hm">Oy</label><input id="hm" type="month" value="${esc(m)}" data-k="habitMonth" style="width:auto"></div></div>
+  return `<div class="vh"><div><h2>Odatlar</h2><p class="note">Har odat bitta maqsadga xizmat qilsin. Zanjirni uzmaslikka harakat qiling.</p></div>
+    <div class="tb">${stepper('habitMonth', 'm', m, monthLabel(m), 'Oy')}</div></div>
   <div class="panel"><div class="scroll"><table class="habits"><thead><tr><th>Odat</th>${Array.from({ length: n }, (_, i) => `<th>${i + 1}</th>`).join('')}<th></th></tr></thead><tbody>${rows || `<tr><td colspan="${n + 2}">Hali odat yoʻq.</td></tr>`}</tbody></table></div>
   <form class="row" id="addHabit" style="margin-top:12px;max-width:520px;flex-wrap:nowrap"><input type="text" placeholder="Masalan: 10 bet kitob" aria-label="Yangi odat"><button type="submit">Odat qoʻshish</button></form></div>`;
 }
@@ -627,7 +713,7 @@ function budgetNums() {
 function budgetSummary() {
   const n = budgetNums(), max = Math.max(1, ...S.budget.exp.map(x => Math.max(+x.plan || 0, +x.fact || 0)));
   return `<div class="figs"><div><b>${fmt(n.inc)}</b><span>daromad, soʻm</span></div><div><b>${fmt(n.fact)}</b><span>sarflandi (reja ${fmt(n.plan)})</span></div>
-    <div><b style="color:${n.rate >= 10 ? 'var(--ok)' : 'var(--mag)'}">${n.rate.toFixed(1)}%</b><span>jamgʻarma ulushi</span></div><div><b>${fmt(n.left)}</b><span>qoldiq</span></div></div>
+    <div><b style="color:${n.rate >= 10 ? 'var(--ok)' : 'var(--mag)'}">${n.rate.toFixed(1).replace('.', ',')}%</b><span>jamgʻarma ulushi</span></div><div><b>${fmt(n.left)}</b><span>qoldiq</span></div></div>
     <p class="note">Koʻpchilik moliyaviy maslahatchilar daromadning kamida 10–20% ini jamgʻarishni tavsiya qiladi.</p>
     ${sinkLine(n)}
     <h3 style="margin-top:14px">ABC boʻyicha haqiqiy xarajat</h3><div class="figs">${['A', 'B', 'C', 'D'].map(l => `<div><b>${short(S.budget.exp.filter(x => !x.save && x.abc === l).reduce((t, x) => t + (+x.fact || 0), 0))}</b><span>${l}</span></div>`).join('')}</div>
@@ -644,14 +730,14 @@ function sinkLine(n) {
 }
 function viewBudget() {
   const b = S.budget;
-  return `<div class="row" style="justify-content:space-between;margin-bottom:14px"><div><h2>Shaxsiy byudjet</h2><p class="note">Oy boshida reja, oy davomida haqiqat. Summalar soʻmda.</p></div>
-    <div><label for="bm">Oy</label><input id="bm" type="month" value="${esc(b.month)}" data-k="budget.month" style="width:auto"></div></div>
+  return `<div class="vh"><div><h2>Shaxsiy byudjet</h2><p class="note">Oy boshida reja, oy davomida haqiqat. Summalar soʻmda.</p></div>
+    <div class="tb">${stepper('budget.month', 'm', b.month, monthLabel(b.month), 'Oy')}</div></div>
   <div class="grid2"><div>
     <div class="panel" style="margin-bottom:16px"><h3>Daromad</h3><table class="t stack"><thead><tr><th>Manba</th><th class="num">Summa</th><th></th></tr></thead><tbody>
-      ${b.income.map((x, i) => `<tr><td data-l="Manba"><input type="text" value="${esc(x.name)}" data-k="budget.income.${i}.name" aria-label="Manba"></td><td class="num" data-l="Summa"><input type="number" min="0" step="1000" inputmode="numeric" value="${+x.amt || 0}" data-k="budget.income.${i}.amt" data-num aria-label="Summa"></td><td><button type="button" class="ghost" data-act="delRow" data-p="income" data-i="${i}" aria-label="Oʻchirish">×</button></td></tr>`).join('')}
+      ${b.income.map((x, i) => `<tr><td data-l="Manba"><input type="text" value="${esc(x.name)}" data-k="budget.income.${i}.name" aria-label="Manba"></td><td class="num" data-l="Summa">${money(`budget.income.${i}.amt`, x.amt, 'Summa')}</td><td><button type="button" class="ghost" data-act="delRow" data-p="income" data-i="${i}" aria-label="Oʻchirish">×</button></td></tr>`).join('')}
       </tbody></table><button type="button" data-act="addRow" data-p="income" style="margin-top:8px">Daromad qoʻshish</button></div>
     <div class="panel"><h3>Xarajatlar</h3>${abcKey()}<table class="t stack"><thead><tr><th>Turkum</th><th>ABC</th><th class="num">Reja</th><th class="num">Haqiqat</th><th></th></tr></thead><tbody>
-      ${b.exp.map((x, i) => `<tr><td data-l="Turkum"><input type="text" value="${esc(x.name)}" data-k="budget.exp.${i}.name" aria-label="Turkum"></td><td data-l="ABC">${abcSel(`budget.exp.${i}.abc`, x.abc)}</td><td class="num" data-l="Reja"><input type="number" min="0" step="1000" inputmode="numeric" value="${+x.plan || 0}" data-k="budget.exp.${i}.plan" data-num aria-label="Reja"></td><td class="num" data-l="Haqiqat"><input type="number" min="0" step="1000" inputmode="numeric" value="${+x.fact || 0}" data-k="budget.exp.${i}.fact" data-num aria-label="Haqiqat"></td><td>${x.save ? '' : `<button type="button" class="ghost" data-act="delRow" data-p="exp" data-i="${i}" aria-label="Oʻchirish">×</button>`}</td></tr>`).join('')}
+      ${b.exp.map((x, i) => `<tr><td data-l="Turkum"><input type="text" value="${esc(x.name)}" data-k="budget.exp.${i}.name" aria-label="Turkum"></td><td data-l="ABC">${abcSel(`budget.exp.${i}.abc`, x.abc)}</td><td class="num" data-l="Reja">${money(`budget.exp.${i}.plan`, x.plan, 'Reja')}</td><td class="num" data-l="Haqiqat">${money(`budget.exp.${i}.fact`, x.fact, 'Haqiqat')}</td><td>${x.save ? '' : `<button type="button" class="ghost" data-act="delRow" data-p="exp" data-i="${i}" aria-label="Oʻchirish">×</button>`}</td></tr>`).join('')}
       </tbody></table><button type="button" data-act="addRow" data-p="exp" style="margin-top:8px">Turkum qoʻshish</button></div>
   </div><div class="panel" id="budgetSum">${budgetSummary()}</div></div>`;
 }
@@ -661,7 +747,7 @@ const SC = [['Hozirgi yoʻl', 'hozirgi ishim va hayotim eng yaxshi tarzda davom 
 function viewPlan() {
   const p = S.plan, done = p.rocks.filter(r => r.done).length;
   const gopts = id => `<option value="">Tanlanmagan</option>${S.goals.map(g => `<option value="${esc(g.id)}"${g.id === id ? ' selected' : ''}>${esc(g.title || 'Nomsiz maqsad')}</option>`).join('')}`;
-  const num = (k, v, l, step) => `<input type="number" min="0" step="${step}" inputmode="decimal" value="${+v || 0}" data-k="${k}" data-num aria-label="${l}">`;
+  const num = (k, v, l, step) => step >= 1000 ? money(k, v, l) : `<input type="number" min="0" step="${step}" inputmode="decimal" value="${+v || 0}" data-k="${k}" data-num aria-label="${l}">`;
   return `<h2>1-3-5 yillik reja</h2><p class="note">Uzoqdan yaqinga yozing: avval 5 yil, keyin 3 yil, keyin 1 yil, oxirida shu 12 hafta. Har pogʻona yuqoridagisining bir qismi.</p>
   <div class="panel" style="margin:14px 0 16px"><h3>5 yil: uch xil yoʻl</h3><p class="note">Uchalasini ham yozing, keyin bittasini tanlang.</p>
     <div class="cards" style="align-items:end">${SC.map(([n, q], i) => `<div><label for="sc${i}">${n}: ${q}</label><textarea id="sc${i}" data-k="plan.scen.${i}" style="min-height:110px">${esc(p.scen[i])}</textarea></div>`).join('')}</div>
@@ -728,12 +814,13 @@ function viewUmr() {
   </div><div class="panel"><h3>Oldindan jamgʻarish</h3><div id="evtSum">${evtSummary()}</div></div></div>
     <div class="panel" style="margin-top:16px"><h3>Katta xarajatlar</h3><div class="scroll"><table class="t stack"><thead><tr><th class="num">Yil</th><th>Kim</th><th>Nima</th><th class="num">Narx</th><th></th></tr></thead><tbody>
       ${S.events.map((e, i) => `<tr><td class="num" data-l="Yil"><input type="number" min="${Y0}" max="${Y0 + 40}" step="1" value="${+e.year || Y0 + 1}" data-k="events.${i}.year" data-num aria-label="Yil" style="min-width:5.5em"></td><td data-l="Kim"><select data-k="events.${i}.who" aria-label="Kim">${opts(e.who)}</select></td>
-        <td data-l="Nima"><input type="text" value="${esc(e.t)}" data-k="events.${i}.t" aria-label="Nima"></td><td class="num" data-l="Narx"><input type="number" min="0" step="1000000" inputmode="numeric" value="${+e.cost || 0}" data-k="events.${i}.cost" data-num aria-label="Narx"></td>
+        <td data-l="Nima"><input type="text" value="${esc(e.t)}" data-k="events.${i}.t" aria-label="Nima"></td><td class="num" data-l="Narx">${money(`events.${i}.cost`, e.cost, 'Narx')}</td>
         <td style="white-space:nowrap">${gcBtn('evt', i)}<button type="button" class="ghost" data-act="delEvt" data-i="${i}" aria-label="Oʻchirish">×</button></td></tr>`).join('')}
       </tbody></table></div><button type="button" data-act="addEvt" style="margin-top:8px">Xarajat qoʻshish</button></div>`;
 }
 
 /* ---------- Moliyaviy erkinlik ---------- */
+const del = (p, i) => `<button type="button" class="ghost" data-act="delFin" data-p="${p}" data-i="${i}" aria-label="Oʻchirish">×</button>`;
 const AT = [['f', 'Fond: naqd, omonat'], ['i', 'Investitsiya'], ['p', 'Shaxsiy mulk']];
 const short = n => { const a = Math.abs(n), f = d => (n / d).toFixed(1).replace('.', ','); return a >= 1e9 ? `${f(1e9)} mlrd` : a >= 1e6 ? `${f(1e6)} mln` : fmt(n); };
 function finNums() {
@@ -755,7 +842,6 @@ function finSummary() {
   const lv = [['Barqarorlik', 'Xarajat daromaddan kam, har oy jamgʻarma bor', n.rate > 0], ['Yostiq', '1 oylik xarajatga teng fond', n.months >= 1], ['Himoya', `${need} oylik favqulodda fond`, n.months >= need],
     ['Yarim mustaqillik', 'Passiv daromad xarajatning yarmini qoplaydi', n.cover >= 50], ['Moliyaviy erkinlik', 'Passiv daromad barcha xarajatni qoplaydi', n.cover >= 100]];
   const at = lv.findIndex(l => !l[2]), now = at < 0 ? lv.length : at;
-  const ds = f.debts.filter(d => +d.amt > 0), snow = [...ds].sort((a, b) => a.amt - b.amt)[0], aval = [...ds].sort((a, b) => b.rate - a.rate)[0];
   const hist = [...f.hist].sort((a, b) => a.m.localeCompare(b.m)), hmax = Math.max(1, ...hist.map(x => x.worth));
   const near = [10, 20, 30, 40, 50, 60, 70].reduce((a, p) => Math.abs(p - n.rate) < Math.abs(a - n.rate) ? p : a, 10);
   return `<div class="figs"><div><b>${short(n.worth)}</b><span>sof boylik, soʻm</span></div>
@@ -767,24 +853,20 @@ function finSummary() {
     <h3>1, 3, 5 yildan keyin kapital</h3><table class="t"><thead><tr><th>Ufq</th><th class="num">Reja</th><th class="num">Prognoz</th><th class="num">Farq</th><th class="num">Orzular</th></tr></thead><tbody>
     ${[1, 3, 5].map(y => { const t = +(S.plan.h.find(h => h.y === y) || {}).cap || 0, v = n.fv(y), d = v - t; return `<tr><td>${y} yil</td><td class="num">${short(t)}</td><td class="num">${short(v)}</td><td class="num" style="color:${d >= 0 ? 'var(--ok)' : 'var(--mag)'}">${d >= 0 ? '+' : '−'}${short(Math.abs(d))}</td><td class="num">${short(dreamCost(y))}</td></tr>`; }).join('')}</tbody></table>
     <p class="note" style="margin-top:6px">Reja va orzular “1-3-5 reja”dan olinadi. Prognoz: hozirgi kapital va oylik jamgʻarma shu surʼatda davom etsa.</p>
-    ${ds.length ? `<h3>Qarzni yopish tartibi</h3><p>Eng kichik qarzdan boshlash: avval “${esc(snow.name)}”. Tez gʻalaba beradi.<br>Eng qimmat qarzdan boshlash: avval “${esc(aval.name)}” (${+aval.rate || 0}%). Kamroq foiz toʻlaysiz.</p><p class="note">Qolgan qarzlarga eng kam toʻlov, boʻshagan pul navbatdagisiga oʻtadi.</p>` : ''}
     <h3>Jamgʻarma ulushi va erkinlikkacha yillar</h3><table class="t"><thead><tr><th>Jamgʻarma ulushi</th>${[10, 20, 30, 40, 50, 60, 70].map(p => `<th class="num">${p}%</th>`).join('')}</tr></thead><tbody><tr><td>Yil</td>${[10, 20, 30, 40, 50, 60, 70].map(p => `<td class="num"${p === near && n.rate > 0 ? ' style="font-weight:800;color:var(--mag)"' : ''}>${Math.round(n.rateYears(p))}</td>`).join('')}</tr></tbody></table>
-    <p class="note" style="margin-top:6px">Noldan boshlaganda. Sizning ulushingiz: ${n.rate.toFixed(1)}%.</p>
+    <p class="note" style="margin-top:6px">Noldan boshlaganda. Sizning ulushingiz: ${n.rate.toFixed(1).replace('.', ',')}%.</p>
     ${hist.length ? `<h3>Sof boylik tarixi</h3>${hist.map(x => `<div class="gap"><span>${esc(x.m)}</span><div class="bar"><span style="width:${Math.max(0, x.worth) / hmax * 100}%"></span></div><span class="n">${short(x.worth)}</span></div>`).join('')}` : ''}
     <p class="note" style="margin-top:14px">Bu taxminiy hisob. Daromadlilik va inflyatsiya oʻzgaradi, natija kafolat emas va investitsiya maslahati hisoblanmaydi.</p>`;
 }
 function viewFin() {
-  const f = S.fin, num = (k, v, l, step = 1000) => `<input type="number" min="0" step="${step}" inputmode="decimal" value="${+v || 0}" data-k="${k}" data-num aria-label="${l}">`;
-  const del = (p, i) => `<button type="button" class="ghost" data-act="delFin" data-p="${p}" data-i="${i}" aria-label="Oʻchirish">×</button>`;
+  const f = S.fin, num = (k, v, l, step = 1000) => step >= 1000 ? money(k, v, l) : `<input type="number" min="0" step="${step}" inputmode="decimal" value="${+v || 0}" data-k="${k}" data-num aria-label="${l}">`;
   return `<h2>Moliyaviy erkinlik</h2><p class="note">Moliyaviy erkinlik: kapitalingiz daromadi xarajatingizni qoplaydigan holat. Bu yerda qayerda turganingiz va qancha qolgani koʻrinadi.</p>
   <div class="grid2" style="margin-top:14px"><div>
     <div class="panel" style="margin-bottom:16px"><h3>Aktivlar: menda nima bor</h3><div class="scroll"><table class="t stack"><thead><tr><th>Nomi</th><th>Turi</th><th class="num">Qiymati</th><th></th></tr></thead><tbody>
       ${f.assets.map((x, i) => `<tr><td data-l="Nomi"><input type="text" value="${esc(x.name)}" data-k="fin.assets.${i}.name" aria-label="Nomi"></td><td data-l="Turi"><select data-k="fin.assets.${i}.type" aria-label="Turi">${AT.map(([v, t]) => `<option value="${v}"${v === x.type ? ' selected' : ''}>${t}</option>`).join('')}</select></td><td class="num" data-l="Qiymati">${num(`fin.assets.${i}.amt`, x.amt, 'Qiymati')}</td><td>${del('assets', i)}</td></tr>`).join('')}
       </tbody></table></div><button type="button" data-act="addFin" data-p="assets" style="margin-top:8px">Aktiv qoʻshish</button>
       <p class="note" style="margin-top:8px">Fond favqulodda holat uchun. Investitsiya daromad keltiradi. Shaxsiy mulk (uy, mashina) sof boylikka kiradi, lekin erkinlik hisobiga kirmaydi.</p></div>
-    <div class="panel" style="margin-bottom:16px"><h3>Qarzlar</h3><div class="scroll"><table class="t stack"><thead><tr><th>Nomi</th><th class="num">Qoldiq</th><th class="num">Yillik foiz, %</th><th class="num">Oylik toʻlov</th><th></th></tr></thead><tbody>
-      ${f.debts.map((x, i) => `<tr><td data-l="Nomi"><input type="text" value="${esc(x.name)}" data-k="fin.debts.${i}.name" aria-label="Nomi"></td><td class="num" data-l="Qoldiq">${num(`fin.debts.${i}.amt`, x.amt, 'Qoldiq')}</td><td class="num" data-l="Yillik foiz, %">${num(`fin.debts.${i}.rate`, x.rate, 'Yillik foiz', 0.5)}</td><td class="num" data-l="Oylik toʻlov">${num(`fin.debts.${i}.pay`, x.pay, 'Oylik toʻlov')}</td><td>${del('debts', i)}</td></tr>`).join('')}
-      </tbody></table></div><button type="button" data-act="addFin" data-p="debts" style="margin-top:8px">Qarz qoʻshish</button></div>
+    <div class="panel" style="margin-bottom:16px"><h3>Qarzlar</h3>${debtBrief()}<a class="btn" href="#qarz" style="display:inline-flex;align-items:center;margin-top:10px;text-decoration:none">Qarzlar va yopish rejasi</a></div>
     <div class="panel goal"><h3>Hisob sozlamalari</h3>
       <div class="two"><div><label for="fp">Passiv daromad, oyiga</label>${num('fin.passive', f.passive, 'Passiv daromad').replace('<input', '<input id="fp"')}</div>
         <div><label for="fm">Favqulodda fond maqsadi, oy</label>${num('fin.fundM', f.fundM, 'Fond maqsadi', 1).replace('<input', '<input id="fm"')}</div></div>
@@ -795,11 +877,79 @@ function viewFin() {
   </div><div class="panel" id="finSum">${finSummary()}</div></div>`;
 }
 
+/* ---------- Qarzlar ---------- */
+const DK = [['bank', 'Bank krediti'], ['nasiya', 'Nasiya, muddatli toʻlov'], ['karta', 'Kredit karta'], ['tanish', 'Tanish-bilishdan'], ['boshqa', 'Boshqa']];
+function payoff(extra, method) {
+  const ds = S.fin.debts.filter(d => +d.amt > 0).map(d => ({ id: d.id, bal: +d.amt, r: (+d.rate || 0) / 1200, pay: +d.pay || 0, rate: +d.rate || 0, a0: +d.amt }));
+  if (!ds.length) return { months: 0, interest: 0, close: {}, order: [] };
+  const order = [...ds].sort(method === 'aval' ? (a, b) => b.rate - a.rate || a.a0 - b.a0 : (a, b) => a.a0 - b.a0 || b.rate - a.rate).map(d => d.id);
+  const budget = ds.reduce((t, d) => t + d.pay, 0) + Math.max(0, +extra || 0), close = {}, intBy = {};
+  let m = 0, interest = 0;
+  while (ds.some(d => d.bal > 0.5) && m < 600) {
+    m++;
+    let left = budget;
+    ds.forEach(d => { if (d.bal <= 0.5) return; const i = d.bal * d.r; d.bal += i; interest += i; intBy[d.id] = (intBy[d.id] || 0) + i; });
+    ds.forEach(d => { if (d.bal <= 0.5) return; const x = Math.min(d.pay, d.bal, left); d.bal -= x; left -= x; });
+    order.forEach(id => { const d = ds.find(z => z.id === id); if (d.bal <= 0.5 || left <= 0) return; const x = Math.min(d.bal, left); d.bal -= x; left -= x; });
+    ds.forEach(d => { if (d.bal <= 0.5 && !close[d.id]) close[d.id] = m; });
+  }
+  return m >= 600 ? null : { months: m, interest, close, order, intBy };
+}
+const dayLabel = d => { const [y, m, dd] = String(d).split('-').map(Number); return y && m ? `${dd} ${OY[m - 1].toLowerCase()} ${y}` : esc(d); };
+const inMonths = n => monthLabel(addMonth(thisMonth(), n));
+function debtBrief() {
+  const ds = S.fin.debts.filter(d => +d.amt > 0), tot = ds.reduce((t, d) => t + +d.amt, 0);
+  if (!ds.length) return '<p>Qarz yoʻq. Ajoyib!</p>';
+  const p = payoff(S.fin.extra, S.fin.method);
+  return `<p><b>${short(tot)}</b> soʻm, ${ds.length} ta qarz. ${p ? `Shu rejada <b>${inMonths(p.months)}</b>da qarzsiz boʻlasiz.` : 'Hozirgi toʻlovlar bilan qarz yopilmaydi.'}</p>`;
+}
+function debtSummary() {
+  const f = S.fin, ds = f.debts.filter(d => +d.amt > 0), tot = ds.reduce((t, d) => t + +d.amt, 0), mins = ds.reduce((t, d) => t + (+d.pay || 0), 0);
+  if (!ds.length) return '<p>Qarz yoʻq. Yangi qarz olsangiz, shu yerga yozing.</p>';
+  const cur = payoff(f.extra, f.method), base = payoff(0, f.method), other = payoff(f.extra, f.method === 'aval' ? 'snow' : 'aval');
+  const name = id => (f.debts.find(d => d.id === id) || {}).name || 'Qarz';
+  const line = (l, p) => `<div><span>${l}</span><b>${p ? `${inMonths(p.months)}<small>foiz ${short(p.interest)}</small>` : 'yopilmaydi'}</b></div>`;
+  const save = cur && base ? base.interest - cur.interest : 0;
+  return `<div class="figs"><div><b>${short(tot)}</b><span>jami qarz, soʻm</span></div><div><b>${short(mins + (+f.extra || 0))}</b><span>oyiga qarzga, soʻm</span></div>
+    <div><b style="color:${cur ? 'var(--ok)' : 'var(--mag)'}">${cur ? inMonths(cur.months) : '—'}</b><span>qarzsiz boʻlasiz${cur ? `, ${cur.months} oy` : ''}</span></div><div><b>${cur ? short(cur.interest) : '—'}</b><span>yana toʻlanadigan foiz</span></div></div>
+    ${cur ? '' : '<p style="color:var(--mag)">Oylik toʻlovlar foizni ham qoplamayapti. Toʻlovni yoki qoʻshimcha summani oshiring.</p>'}
+    <div class="cmp">${line('Faqat majburiy toʻlov bilan', base)}${line(`Qoʻshimcha ${short(+f.extra || 0)} bilan, shu tartibda`, cur)}${line(f.method === 'aval' ? 'Kichigidan boshlasa' : 'Qimmatidan boshlasa', other)}</div>
+    ${save > 0 ? `<p class="note">Qoʻshimcha toʻlov foizdan <b>${short(save)}</b> soʻm tejaydi va ${base.months - cur.months} oy oldin tugatadi.</p>` : ''}
+    ${cur ? `<h3 style="margin-top:14px">Yopish tartibi</h3><ol class="lst">${cur.order.map(id => `<li><b>${esc(name(id))}</b>: ${inMonths(cur.close[id])}</li>`).join('')}</ol>` : ''}
+    <p class="note" style="margin-top:10px">Har oy hamma qarzga majburiy toʻlov qilinadi. Qoʻshimcha pul va yopilgan qarzdan boʻshagan toʻlov navbatdagi qarzga oʻtadi.</p>`;
+}
+function viewDebts() {
+  const f = S.fin;
+  f.debts.forEach(d => { if (!(+d.start >= +d.amt)) d.start = +d.amt; });
+  const p = payoff(f.extra, f.method), rank = id => p ? p.order.indexOf(id) + 1 : 0;
+  const list = [...f.debts.map((d, i) => ({ d, i }))].sort((a, b) => (+a.d.amt > 0 ? rank(a.d.id) : 99) - (+b.d.amt > 0 ? rank(b.d.id) : 99));
+  const pays = [...(f.pays || [])].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 15), dn = id => (f.debts.find(d => d.id === id) || {}).name || 'Oʻchirilgan qarz';
+  return `<div class="vh"><div><h2>Qarzlar</h2><p class="note">Hamma qarz bir joyda: bank, nasiya, karta, tanishlardan. Qaysi birini birinchi yopishni va qachon qarzsiz boʻlishingizni koʻrasiz.</p></div><button type="button" class="pri" data-act="addFin" data-p="debts">Qarz qoʻshish</button></div>
+  <div class="grid2"><div>
+    <div class="panel" style="margin-bottom:16px"><h3>Qarzlar roʻyxati</h3><p class="note">Tartib raqami: qaysi qarzga qoʻshimcha pul birinchi boradi.</p>
+    ${list.length ? `<div class="dlist">${list.map(({ d, i }) => { const paid = +d.start ? Math.min(100, Math.max(0, (1 - +d.amt / +d.start) * 100)) : 0, closed = !(+d.amt > 0);
+      return `<div class="dc${closed ? ' closed' : ''}"><div class="hd"><span class="no" aria-label="Tartib">${closed ? '✓' : rank(d.id) || '·'}</span><input type="text" value="${esc(d.name)}" data-k="fin.debts.${i}.name" aria-label="Qarz nomi" placeholder="Qarz nomi">${del('debts', i)}</div>
+        <div class="fgrid"><div><label>Turi</label><select data-k="fin.debts.${i}.kind" aria-label="Turi">${DK.map(([v, t]) => `<option value="${v}"${v === (d.kind || 'bank') ? ' selected' : ''}>${t}</option>`).join('')}</select></div>
+          <div><label>Qoldiq, soʻm</label>${money(`fin.debts.${i}.amt`, d.amt, 'Qoldiq')}</div>
+          <div><label>Yillik foiz, %</label><input type="number" min="0" max="200" step="0.5" inputmode="decimal" value="${+d.rate || 0}" data-k="fin.debts.${i}.rate" data-num aria-label="Yillik foiz" style="text-align:right"></div>
+          <div><label>Oylik toʻlov, soʻm</label>${money(`fin.debts.${i}.pay`, d.pay, 'Oylik toʻlov')}</div></div>
+        <div class="bar"><span style="width:${paid}%;background:var(--ok)"></span></div>
+        <div class="meta"><span>Toʻlandi: <b>${Math.round(paid)}%</b> (${short(+d.start - +d.amt)} / ${short(+d.start)})</span><span>${closed ? '<b style="color:var(--ok)">Yopildi</b>' : p && p.close[d.id] ? `Yopiladi: <b>${inMonths(p.close[d.id])}</b>` : ''}</span></div>
+        ${closed ? '' : `<form class="payrow" data-pay="${esc(d.id)}"><input type="text" inputmode="numeric" autocomplete="off" data-money-free placeholder="Toʻlov summasi" aria-label="${esc(d.name)}: toʻlov summasi" value="${fmt(d.pay)}"><button type="submit">Toʻladim</button></form>`}</div>`; }).join('')}</div>` : '<p>Hali qarz yoʻq.</p>'}</div>
+    <div class="panel"><h3>Toʻlovlar tarixi</h3>${pays.length ? `<ul class="plist">${pays.map(x => `<li><span>${esc(dn(x.debt))}<small>${dayLabel(x.date)}</small></span><b>${fmt(x.amt)}</b><button type="button" class="ghost" data-act="delPay" data-id="${esc(x.id)}" aria-label="Bekor qilish">×</button></li>`).join('')}</ul>` : '<p class="note">“Toʻladim” tugmasini bosganingizda toʻlov shu yerda koʻrinadi va qoldiq kamayadi.</p>'}</div>
+  </div><div class="panel"><h3>Yopish rejasi</h3>
+    <label>Qaysi qarzdan boshlaymiz?</label>
+    <div class="seg2" role="group" aria-label="Usul"><button type="button" data-act="method" data-m="snow" aria-pressed="${f.method !== 'aval'}">Kichigidan</button><button type="button" data-act="method" data-m="aval" aria-pressed="${f.method === 'aval'}">Qimmatidan</button></div>
+    <p class="note" style="margin-top:6px">${f.method === 'aval' ? 'Eng yuqori foizli qarz birinchi: jami foiz eng kam boʻladi.' : 'Eng kichik qarz birinchi: tez yopiladi va ruhlantiradi.'}</p>
+    <div style="max-width:320px;margin:10px 0 4px"><label for="dx">Qoʻshimcha toʻlov, oyiga</label>${money('fin.extra', f.extra, 'Qoʻshimcha toʻlov', ' id="dx"')}</div>
+    <div id="debtSum">${debtSummary()}</div></div></div>`;
+}
+
 /* ---------- Haftalik tahlil ---------- */
 function viewReview() {
   const list = [...S.reviews].sort((a, b) => b.date.localeCompare(a.date));
   return `<div class="grid2"><form class="panel" id="revForm"><h2>Haftalik tahlil</h2><p class="note">Har yakshanba 30 daqiqa. Halol yozing: bu faqat siz uchun.</p>
-      <div class="row" style="flex-wrap:nowrap"><div style="flex:1"><label for="rd">Sana</label><input id="rd" type="date" value="${today()}" required></div>
+      <div class="row revtop" style="flex-wrap:nowrap"><div style="flex:1"><label for="rd">Sana</label><input id="rd" type="date" value="${today()}" required></div>
       <div style="flex:1"><label for="rs">Haftaga baho: <b id="rsv">7</b> / 10</label><input id="rs" type="range" min="1" max="10" value="7"></div></div>
       ${QS.map(([k, q]) => `<div style="margin-top:10px"><label for="r_${k}">${q}</label><textarea id="r_${k}"></textarea></div>`).join('')}
       <button type="submit" class="pri" style="margin-top:12px">Tahlilni saqlash</button></form>
@@ -808,7 +958,7 @@ function viewReview() {
 }
 
 /* ---------- Router ---------- */
-const VIEWS = { gildirak: viewWheel, reja: viewPlan, umr: viewUmr, maqsadlar: viewGoals, erkinlik: viewFin, hafta: viewWeek, odatlar: viewHabits, byudjet: viewBudget, tahlil: viewReview, dastur: null };
+const VIEWS = { gildirak: viewWheel, reja: viewPlan, umr: viewUmr, maqsadlar: viewGoals, qarz: viewDebts, erkinlik: viewFin, hafta: viewWeek, odatlar: viewHabits, byudjet: viewBudget, tahlil: viewReview, dastur: null };
 function current() { const h = location.hash.slice(1); return h in VIEWS ? h : 'gildirak'; }
 const IC = {
   gildirak: '<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/>',
@@ -820,6 +970,7 @@ const IC = {
   byudjet: '<rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M16 15h2M7 6V4h10v2"/>',
   erkinlik: '<path d="M3 20h18M5 16l4-5 4 3 6-8"/><path d="M15 6h4v4"/>',
   tahlil: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/>',
+  qarz: '<path d="M4 7h16v12H4z"/><path d="M4 11h16M8 15h3"/><path d="M15 15l3 3M18 15l-3 3"/>',
   dastur: '<path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1z"/><path d="M12 6v14"/>',
   more: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>'
 };
@@ -839,6 +990,25 @@ $('#sheet').addEventListener('click', e => {
 });
 $('#importFile').addEventListener('click', closeSheet);
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+const TH = [['auto', 'Avto', '<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/>'], ['light', 'Yorugʻ', '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'], ['dark', 'Qorongʻi', '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>']];
+const ti = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">${d}</svg>`;
+const THK = 'hayot-kompasi.theme';
+function setTheme(t) {
+  const r = document.documentElement;
+  if (t === 'light' || t === 'dark') r.dataset.theme = t; else delete r.dataset.theme;
+  try { localStorage.setItem(THK, t); } catch (e) { /* storage unavailable */ }
+  const dark = t === 'dark' || (t === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+  document.querySelectorAll('meta[name=theme-color]').forEach(m => { m.content = t === 'auto' ? (m.media.includes('dark') ? '#123845' : '#bfe3ee') : dark ? '#123845' : '#bfe3ee'; });
+  const cur = TH.find(x => x[0] === t) || TH[0];
+  $('#themeBtn').innerHTML = `${ti(cur[2])}<span>${cur[1]}</span>`;
+  $('#themeBtn').title = 'Mavzuni almashtirish';
+  $('#seg').innerHTML = TH.map(([k, n, d]) => `<button type="button" data-th="${k}" aria-pressed="${k === t}">${ti(d)}${n}</button>`).join('');
+}
+const themeNow = () => { try { return localStorage.getItem(THK) || 'auto'; } catch (e) { return 'auto'; } };
+setTheme(themeNow());
+$('#themeBtn').addEventListener('click', () => { const i = TH.findIndex(x => x[0] === themeNow()); setTheme(TH[(i + 1) % TH.length][0]); });
+$('#seg').addEventListener('click', e => { const b = e.target.closest('[data-th]'); if (b) setTheme(b.dataset.th); });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (themeNow() === 'auto') setTheme('auto'); });
 let installEvt = null;
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; $('#installBtn').hidden = false; });
 $('#installBtn').addEventListener('click', async () => { if (!installEvt) return; closeSheet(); installEvt.prompt(); await installEvt.userChoice; installEvt = null; $('#installBtn').hidden = true; });
@@ -860,16 +1030,45 @@ window.addEventListener('hashchange', () => { closeSheet(); render(); window.scr
 
 /* ---------- Events ---------- */
 const view = $('#view');
+view.addEventListener('change', e => {
+  const el = e.target; if (el.closest?.('.step') && el.dataset.k) { setPath(el.dataset.k, el.value); save(); render(); }
+});
+view.addEventListener('submit', e => {
+  const fm = e.target.closest('[data-pay]'); if (!fm) return;
+  e.preventDefault();
+  const amt = +fm.querySelector('input').value.replace(/\D/g, '') || 0, d = S.fin.debts.find(z => z.id === fm.dataset.pay);
+  if (!d || !amt) return;
+  const take = Math.min(amt, +d.amt);
+  d.amt = +d.amt - take; S.fin.pays = [...(S.fin.pays || []), { id: uid(), debt: d.id, date: today(), amt: take }];
+  S.sample = false; save(); render();
+  $('#status').textContent = d.amt > 0 ? `${fmt(take)} soʻm yozildi` : `“${d.name}” yopildi!`;
+});
+view.addEventListener('keydown', e => {
+  const el = e.target; if (el.dataset?.money === undefined || el.selectionStart !== el.selectionEnd) return;
+  const p = el.selectionStart;
+  if (e.key === 'Backspace' && p > 0 && /\D/.test(el.value[p - 1])) el.setSelectionRange(p - 1, p - 1);
+  if (e.key === 'Delete' && /\D/.test(el.value[p] || '0')) el.setSelectionRange(p + 1, p + 1);
+});
 view.addEventListener('input', e => {
-  const el = e.target, k = el.dataset.k; if (!k) return;
-  const val = el.dataset.bool !== undefined ? el.checked : el.dataset.num !== undefined ? Number(el.value) : el.value;
+  const el = e.target;
+  if (el.dataset.moneyFree !== undefined) { const raw = el.value.replace(/\D/g, '').slice(0, 15); el.value = raw ? fmt(+raw) : ''; return; }
+  const k = el.dataset.k; if (!k) return;
+  if (el.closest('.step')) return;
+  if (el.dataset.money !== undefined) {
+    const pos = el.selectionStart ?? el.value.length, before = el.value.slice(0, pos).replace(/\D/g, '').length, raw = el.value.replace(/\D/g, '').slice(0, 15);
+    el.value = raw ? fmt(+raw) : '';
+    let c = 0, at = 0; while (at < el.value.length && c < before) { if (/\d/.test(el.value[at])) c++; at++; }
+    el.setSelectionRange(at, at);
+  }
+  const val = el.dataset.bool !== undefined ? el.checked : el.dataset.money !== undefined ? +el.value.replace(/\D/g, '') || 0 : el.dataset.num !== undefined ? Number(el.value) : el.value;
   setPath(k, val); S.sample = false; save();
   const m = k.match(/^wheel\.(\d)\.(a|b)$/);
   if (m) { $(`#v${m[2]}${m[1]}`).textContent = val; drawWheel(); }
   const g = k.match(/^goals\.(\d+)\.progress$/);
   if (g) { $(`#gp${g[1]}`).textContent = `${val}%`; $(`#gb${g[1]}`).style.width = `${val}%`; }
   if (k.startsWith('budget.') && k !== 'budget.month') $('#budgetSum').innerHTML = budgetSummary();
-  if (k.startsWith('fin.')) $('#finSum').innerHTML = finSummary();
+  if (k.startsWith('fin.') && $('#finSum')) $('#finSum').innerHTML = finSummary();
+  if (k.startsWith('fin.') && $('#debtSum')) $('#debtSum').innerHTML = debtSummary();
   if ((k.startsWith('dreams.') || k.startsWith('plan.h')) && $('#dreamSum')) $('#dreamSum').innerHTML = dreamSummary();
   if (k.startsWith('family.') || k.startsWith('events.')) { $('#umrGrid').innerHTML = umrGrid(); $('#evtSum').innerHTML = evtSummary(); }
 });
@@ -895,7 +1094,7 @@ view.addEventListener('click', e => {
   if (act === 'delRev') S.reviews = S.reviews.filter(r => r.id !== b.dataset.id);
   if (act === 'addRock') S.plan.rocks.push({ id: uid(), t: '', goal: '', lead: '', done: false });
   if (act === 'delRock') S.plan.rocks.splice(+i, 1);
-  if (act === 'addFin') S.fin[p].push(p === 'assets' ? { id: uid(), name: '', type: 'f', amt: 0 } : { id: uid(), name: '', amt: 0, rate: 0, pay: 0 });
+  if (act === 'addFin') S.fin[p].push(p === 'assets' ? { id: uid(), name: '', type: 'f', amt: 0 } : { id: uid(), name: '', kind: 'bank', amt: 0, start: 0, rate: 0, pay: 0 });
   if (act === 'delFin') S.fin[p].splice(+i, 1);
   if (act === 'addDream') S.dreams.push({ id: uid(), t: '', note: '', abc: '', cost: 0, year: Y0 + 1, done: false });
   if (act === 'delDream') S.dreams.splice(+i, 1);
@@ -904,6 +1103,10 @@ view.addEventListener('click', e => {
   if (act === 'addEvt') S.events.push({ id: uid(), year: Y0 + 1, who: '', t: '', cost: 0 });
   if (act === 'delEvt') S.events.splice(+i, 1);
   if (act === 'abc') { let o = S; p.split('.').forEach(k => { o = o[k]; }); const L = ['', 'A', 'B', 'C', 'D']; o[+i].abc = L[(L.indexOf(o[+i].abc || '') + 1) % L.length]; }
+  if (act === 'step') { const t = b.dataset.t, key = b.dataset.k, cur = key.split('.').reduce((o, x) => o[x], S); setPath(key, t === 'w' ? addDays(cur, 7 * +b.dataset.d) : addMonth(cur, +b.dataset.d)); }
+  if (act === 'pick') { const inp = b.parentElement.querySelector('input'); try { inp.showPicker(); } catch (err) { inp.focus(); } return; }
+  if (act === 'method') S.fin.method = b.dataset.m;
+  if (act === 'delPay') { const x = (S.fin.pays || []).find(z => z.id === b.dataset.id); if (x) { const d = S.fin.debts.find(z => z.id === x.debt); if (d) d.amt = +d.amt + +x.amt; S.fin.pays = S.fin.pays.filter(z => z !== x); } }
   if (act === 'snap') { const m = thisMonth(); S.fin.hist = S.fin.hist.filter(x => x.m !== m).concat({ m, worth: finNums().worth }); }
   save(); render();
 });
