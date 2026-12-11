@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hayot kompasi</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#13242e">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="claude:search" content="A personal life-planning workbook in Uzbek (Latin). The user rates eight life areas on a wheel (current point A and target point B), writes yearly SMART goals, plans the week, ticks a monthly habit grid, keeps a monthly budget and writes a weekly review. Styled like a survey map with a radar chart; it also has a 1-3-5 year plan, a financial-freedom calculator (net worth, emergency fund, freedom number) and a ten-week course outline for teaching the method to a group.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a calm personal workbook, clear working parts
+   IDEA a survey map: you stand at point A and draw your route to point B
+   PICTURE the life wheel: eight axes, A as a brown contour mass, B as a magenta route line
+   COLOUR land #fbfbf2 ground, sea #bfe3ee header band, ink #13242e, contour brown, route magenta
+   TYPE Overpass 800 display + Overpass text
+   LAYOUT sea band with title and file buttons, tab row, then the active sheet; wheel left with sliders right on a laptop, stacked on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--panel:light-dark(#ffffff,#13262f);--sea:light-dark(#bfe3ee,#123845);--ink:light-dark(#13242e,#e8f1f3);--mute:light-dark(#4d5f68,#9fb4bc);--line:light-dark(#d9dccf,#28434e);--brown:light-dark(#a8551b,#e08a4a);--mag:light-dark(#d6127e,#ff5cb0);--ok:light-dark(#1f7a4d,#5fd39a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,48px);font-weight:800}
+h2{font-size:clamp(24px,3vw,32px);font-weight:800;margin-bottom:6px}
+h3{font-size:18px;font-weight:800}
+p{margin:0 0 10px;max-width:68ch}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{background:var(--sea);padding-bottom:0}
+.top{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
+.top p{color:var(--mute);margin:8px 0 0}
+.files{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.status{font-size:14px;color:var(--mute);white-space:nowrap}
+nav{display:flex;gap:4px;overflow-x:auto;margin-top:22px}
+nav a{flex:none;padding:12px 16px;border-radius:10px 10px 0 0;color:var(--ink);text-decoration:none;font-weight:600}
+nav a[aria-current]{background:var(--bg)}
+nav a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+button,.btn{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:8px 16px;border-radius:10px;border:1.5px solid var(--ink);background:var(--panel);color:var(--ink);cursor:pointer}
+button:hover,.btn:hover{background:var(--sea)}
+button.pri{background:var(--ink);color:var(--bg)}
+button.ghost{border-color:transparent;background:transparent;padding:8px 10px;color:var(--mute)}
+button.ghost:hover{color:var(--mag);background:transparent}
+button.warn{border-color:var(--mag);color:var(--mag)}
+input,textarea,select{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1.5px solid var(--line);border-radius:8px;padding:9px 10px;width:100%}
+textarea{min-height:76px;resize:vertical}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--ok);flex:none}
+input[type=range]{padding:0;border:0;background:transparent;height:30px}
+label{display:block;font-size:14px;font-weight:600;color:var(--mute);margin-bottom:4px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:start}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.note{font-size:14px;color:var(--mute)}
+.fig{position:relative;min-height:440px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:14px Overpass,system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.area{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 2.2em;gap:4px 10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.area b{grid-row:span 2;font-size:15px}
+.area .v{font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.a{accent-color:var(--brown)}.b{accent-color:var(--mag)}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;margin:6px 0 12px}
+.key i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.bar>span{display:block;height:100%;background:var(--mag)}
+.gap{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0}
+.gap .n{font-weight:800;white-space:nowrap}
+.goal{display:grid;gap:10px}
+.goal .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.pct{font-weight:800;font-size:22px;white-space:nowrap}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
+.task{display:flex;gap:8px;align-items:center;padding:4px 0}
+button.gc{padding:6px;min-height:36px;flex:none;display:inline-grid;place-items:center}
+button.gc svg{width:18px;height:18px}
+.task input[type=text]{border-color:transparent;padding:6px}
+.task input[type=text]:hover{border-color:var(--line)}
+.done input[type=text]{text-decoration:line-through;color:var(--mute)}
+.scroll{overflow-x:auto}
+.habits{border-collapse:collapse;font-size:14px}
+.habits th,.habits td{padding:2px;text-align:center}
+.habits th:first-child,.habits td:first-child{text-align:left;padding-right:12px;min-width:12em}
+.cell{width:30px;height:30px;min-height:0;padding:0;border:1.5px solid var(--line);border-radius:6px;background:var(--panel)}
+.cell.on{background:var(--ok);border-color:var(--ok)}
+.cell.today{border-color:var(--mag)}
+.habits td.s{white-space:nowrap;font-weight:600;padding-left:10px;text-align:left}
+table.t{border-collapse:collapse;width:100%;font-size:15px}
+.t th,.t td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.t th{font-size:14px;color:var(--mute);font-weight:600}
+.t td.num,.t th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.t input{padding:6px 8px}
+.t input[type=number]{text-align:right;min-width:8em}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin-bottom:16px}
+.figs div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.figs b{display:block;font-size:clamp(22px,3vw,28px);font-weight:800;white-space:nowrap}
+.figs span{font-size:14px;color:var(--mute)}
+.pf{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) auto;gap:4px 10px;align-items:center;margin:8px 0;font-size:14px}
+.pf .bars{display:grid;gap:3px}
+.pf .bars span{display:block;height:8px;border-radius:4px}
+.pf .p{background:var(--line)}.pf .f{background:var(--brown)}.pf .f.over{background:var(--mag)}
+.rv{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.rv dl{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr);gap:4px 14px;margin:8px 0}
+.rv dt{color:var(--mute);font-size:14px}.rv dd{margin:0}
+.week{display:grid;gap:14px}
+.wk{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;padding:14px 0;border-top:1px solid var(--line)}
+.wk .no{font-size:40px;font-weight:800;line-height:1;color:var(--brown);grid-row:span 4}
+.wk dl{display:grid;grid-template-columns:minmax(0,7em) minmax(0,1fr);gap:2px 12px;margin:6px 0 0}
+.wk dt{color:var(--mute);font-size:14px}.wk dd{margin:0}
+.t input[type=text],.t select{min-width:10em}
+.t input[step="0.5"],.t input[step="1"]{min-width:4.5em}
+.t select.abcs{min-width:4.2em;width:auto}
+.abc{min-height:0;width:30px;height:30px;padding:0;font-size:13px;font-weight:800;flex:none;border-radius:6px;border-color:var(--line);color:var(--mute)}
+.abc.A{border-color:var(--mag);color:var(--mag)}.abc.B{border-color:var(--ok);color:var(--ok)}.abc.C{border-color:var(--brown);color:var(--brown)}.abc.D{border-style:dashed}
+.abckey{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));gap:6px 14px;font-size:13px;color:var(--mute);margin:6px 0 10px}
+.abckey b{color:var(--ink);margin-right:4px}
+.ug{font-size:13px}.ug th,.ug td{text-align:center;padding:5px 4px;white-space:nowrap}.ug th:first-child,.ug td:first-child{text-align:left}
+.s0{background:color-mix(in srgb,var(--ok) 20%,transparent)}.s1{background:color-mix(in srgb,var(--sea) 75%,transparent)}.s2{background:color-mix(in srgb,var(--brown) 24%,transparent)}.s3{background:color-mix(in srgb,var(--mute) 24%,transparent)}
+.ug td.ev{outline:2px solid var(--mag);outline-offset:-2px;font-weight:800;color:var(--mag)}
+.lst{margin:6px 0 0;padding-left:1.2em}.lst li{margin:3px 0}
+.lad{display:grid;gap:6px;margin:8px 0 16px;padding:0;list-style:none;counter-reset:l}
+.lad li{display:grid;grid-template-columns:1.6em minmax(0,1fr);gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;color:var(--mute);font-size:15px}
+.lad li::before{counter-increment:l;content:counter(l);font-weight:800}
+.lad li.ok{color:var(--ink);border-color:var(--ok)}
+.lad li.ok::before{content:"✓";color:var(--ok)}
+.lad li.now{color:var(--ink);border-color:var(--mag)}
+.lad b{display:block}
+#finSum h3{margin-top:18px}
+@media(max-width:600px){.t input[type=text],.t select{min-width:0}.stack select{max-width:60%}}
+[hidden]{display:none!important}
+@media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}.fig{min-height:360px}}
+@media(max-width:600px){.goal .two{grid-template-columns:minmax(0,1fr)}.area{grid-template-columns:minmax(0,1fr) 2.2em}.area b{grid-row:auto;grid-column:span 2}.rv dl,.wk dl{grid-template-columns:minmax(0,1fr)}.gap,.pf{grid-template-columns:minmax(0,1fr) auto}.gap .bar,.pf .bars{grid-column:span 2;grid-row:2}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;align-items:center;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);font-size:14px}.stack td.num{text-align:right}.stack input{max-width:60%}}
+@media(prefers-reduced-motion:no-preference){#wheelB{transition:opacity .3s}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Hayot kompasi</h1>
+        <p>Hozirgi holatingizdan (A nuqta) maqsadingizga (B nuqta) yoʻl xaritasi.</p>
+      </div>
+      <div class="files">
+        <span class="status" id="status" aria-live="polite"></span>
+        <button type="button" id="icsBtn">Taqvimga yuklash</button>
+        <button type="button" id="exportBtn">Faylga saqlash</button>
+        <label class="btn" for="importFile" style="margin:0;display:inline-flex;align-items:center;color:var(--ink);font-size:15px">Fayldan ochish</label>
+        <input type="file" id="importFile" accept="application/json,.json" hidden>
+      </div>
+    </div>
+    <nav id="tabs" aria-label="Boʻlimlar">
+      <a href="#gildirak">Hayot gʻildiragi</a>
+      <a href="#reja">1-3-5 reja</a>
+      <a href="#umr">Oila va umr</a>
+      <a href="#maqsadlar">Maqsadlar</a>
+      <a href="#hafta">Haftalik reja</a>
+      <a href="#odatlar">Odatlar</a>
+      <a href="#byudjet">Byudjet</a>
+      <a href="#erkinlik">Moliyaviy erkinlik</a>
+      <a href="#tahlil">Haftalik tahlil</a>
+      <a href="#dastur">10 haftalik dastur</a>
+    </nav>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap">
+    <p class="note" id="sampleNote">Bu namuna maʼlumotlar. Oʻzingiznikini yozing yoki pastdagi “Hammasini tozalash” tugmasini bosing.</p>
+    <section id="view"></section>
+
+    <section id="dasturView" hidden>
+      <h2>10 haftalik dastur</h2>
+      <p>Har hafta bitta mavzu. Dars 90 daqiqa: 30 daqiqa tushuntirish, 40 daqiqa shu sahifada amaliyot, 20 daqiqa juftlikda muhokama. Har ishtirokchiga bir hamkor biriktiriladi; ular har hafta bir-birining rejasini soʻraydi.</p>
+      <div class="week">
+        <div class="wk"><span class="no">1</span><h3>Hozirgi holat: A nuqta</h3>
+          <dl><dt>Mavzu</dt><dd>Hayot 8 sohadan iborat. Bitta sohadagi yutuq boshqasining hisobiga boʻlsa, muvozanat buziladi.</dd>
+          <dt>Amaliyot</dt><dd>“Hayot gʻildiragi”da har sohaga 1–10 ball qoʻying. Har ballga bir jumla izoh: nega aynan shu ball?</dd>
+          <dt>Natija</dt><dd>Toʻldirilgan gʻildirak va eng zaif 3 soha.</dd></dl></div>
+        <div class="wk"><span class="no">2</span><h3>Qadriyatlar va 5 yillik yoʻnalish</h3>
+          <dl><dt>Mavzu</dt><dd>Qadriyatlar qarorlarni boshqaradi. Kelajak bitta emas: uch xil yoʻlni yozib koʻrgan odam oʻzinikini ongli tanlaydi.</dd>
+          <dt>Amaliyot</dt><dd>Oʻtmishda sizni gʻururlantirgan 5 ishni va 5 ta qadriyatni yozing. “1-3-5 reja”da 5 yillik uch yoʻlni tasvirlang, bittasini tanlang. Orzular roʻyxatini tuzing: har biriga narx va yil.</dd>
+          <dt>Natija</dt><dd>Qadriyatlar, uch ssenariy va tanlangan yoʻl.</dd></dl></div>
+        <div class="wk"><span class="no">3</span><h3>1-3-5 zanjiri</h3>
+          <dl><dt>Mavzu</dt><dd>Uzoqdan yaqinga rejalash: 5 yillik natija 3 yillik oraliq bekatni, u esa shu yilning ishini belgilaydi.</dd>
+          <dt>Amaliyot</dt><dd>“Oila va umr”da oila aʼzolarining tugʻilgan yilini va oldindagi katta xarajatlarni yozing. Keyin “1-3-5 reja”da har ufq uchun natija, daromad, jamgʻarma ulushi va kapital: orzular va oila xarajatlari shu kapitalga sigʻsin.</dd>
+          <dt>Natija</dt><dd>Toʻldirilgan 5 → 3 → 1 zanjiri.</dd></dl></div>
+        <div class="wk"><span class="no">4</span><h3>Yillik maqsadlar</h3>
+          <dl><dt>Mavzu</dt><dd>SMART: aniq, oʻlchanadigan, erishsa boʻladigan, muhim, muddatli. Har maqsadga oldindan toʻsiq rejasi: “agar X boʻlsa, Y qilaman”.</dd>
+          <dt>Amaliyot</dt><dd>1 yillik natijadan 3–5 ta maqsad chiqaring. Har biriga oʻlchov, muddat, “nega muhim”, birinchi qadam va toʻsiq rejasi.</dd>
+          <dt>Natija</dt><dd>3–5 ta yozma maqsad.</dd></dl></div>
+        <div class="wk"><span class="no">5</span><h3>12 hafta va haftalik reja</h3>
+          <dl><dt>Mavzu</dt><dd>Yil uzoq, 12 hafta yaqin. Natijani emas, har hafta takrorlanadigan harakatni boshqarasiz.</dd>
+          <dt>Amaliyot</dt><dd>Har maqsadga shu chorak uchun 1–3 “tosh” va haftalik harakat yozing. Yakshanba kuni haftani rejalang va har ishga A, B, C yoki D qoʻying: D larni oʻchiring, B larga vaqt ajrating.</dd>
+          <dt>Natija</dt><dd>Chorak toshlari va birinchi haftalik reja.</dd></dl></div>
+        <div class="wk"><span class="no">6</span><h3>Odatlar</h3>
+          <dl><dt>Mavzu</dt><dd>Maqsadga kundalik odat orqali yetiladi. Kichik boshlang: 2 daqiqada bajariladigan versiyadan.</dd>
+          <dt>Amaliyot</dt><dd>Har asosiy maqsadga bitta odat tanlang va “Odatlar” jadvalida 7 kun belgilang.</dd>
+          <dt>Natija</dt><dd>3–4 odat va birinchi haftaning natijasi.</dd></dl></div>
+        <div class="wk"><span class="no">7</span><h3>Pul 1: byudjet</h3>
+          <dl><dt>Mavzu</dt><dd>Avval oʻzingizga toʻlang: daromad kelishi bilan bir qismini jamgʻarmaga ajrating. Reja va haqiqat farqi pul qayerga ketayotganini koʻrsatadi.</dd>
+          <dt>Amaliyot</dt><dd>“Byudjet”ni bir oy uchun toʻldiring, har xarajatga ABC qoʻying, taʼlim fondini ajrating. Oldindan jamgʻarish summasini koʻring. Biznesingiz boʻlsa, oʻzingizga belgilangan oylikni yozing.</dd>
+          <dt>Natija</dt><dd>Oylik byudjet va jamgʻarma ulushi.</dd></dl></div>
+        <div class="wk"><span class="no">8</span><h3>Pul 2: sof boylik, qarz va fond</h3>
+          <dl><dt>Mavzu</dt><dd>Aktiv choʻntakka pul olib keladi, majburiyat olib chiqadi. Avval favqulodda fond va qimmat qarzlar, keyin investitsiya.</dd>
+          <dt>Amaliyot</dt><dd>“Moliyaviy erkinlik”da aktiv va qarzlarni yozing. Qarzni yopish tartibini tanlang. Fond necha oyga yetishini koʻring.</dd>
+          <dt>Natija</dt><dd>Sof boylik, qarz rejasi va fond maqsadi.</dd></dl></div>
+        <div class="wk"><span class="no">9</span><h3>Pul 3: erkinlik raqami</h3>
+          <dl><dt>Mavzu</dt><dd>Erkinlik raqami: kapital daromadi xarajatni qoplaydigan nuqta. Jamgʻarma ulushi daromaddan muhimroq. Murakkab foiz vaqtni yaxshi koʻradi.</dd>
+          <dt>Amaliyot</dt><dd>Erkinlik raqamini va unga necha yil qolganini hisoblang. 1, 3, 5 yillik kapital maqsadini prognoz bilan solishtiring.</dd>
+          <dt>Natija</dt><dd>Erkinlik raqami va 1-3-5 moliyaviy bekatlar.</dd></dl></div>
+        <div class="wk"><span class="no">10</span><h3>Tizim va ritm</h3>
+          <dl><dt>Mavzu</dt><dd>Reja ishlashi uchun tekshiruv kerak: haftalik tahlil, hamkor oldida hisobot, chorakda qayta koʻrib chiqish.</dd>
+          <dt>Amaliyot</dt><dd>Birinchi “Haftalik tahlil”ni yozing. Guruh oldida 3 daqiqada 1-3-5 rejangizni aytib bering.</dd>
+          <dt>Natija</dt><dd>Ishlayotgan haftalik ritm va hamkor.</dd></dl></div>
+        <div class="wk"><span class="no">+</span><h3>Dasturdan keyin: ritm</h3>
+          <dl><dt>Har kuni</dt><dd>Odatlarni belgilash, kechki 5 daqiqalik tekshiruv.</dd>
+          <dt>Har hafta</dt><dd>Yakshanba 30 daqiqa: “Haftalik tahlil”, toshlar boʻyicha ball va yangi haftalik reja.</dd>
+          <dt>Har oy</dt><dd>Byudjetni yopish, sof boylikni yozib qoʻyish, gʻildirakni qayta baholash.</dd>
+          <dt>Har chorak</dt><dd>Yangi 12 haftalik toshlar. Maqsadlar: davom ettirish, oʻzgartirish yoki toʻxtatish.</dd>
+          <dt>Har yil</dt><dd>1-3-5 zanjirini bir yilga suring va qayta yozing.</dd></dl></div>
+      </div>
+      <p class="note">Bu dastur taʼlim uchun. U hisoblash va rejalashni oʻrgatadi, aniq investitsiya maslahati bermaydi.</p>
+      <p class="note">Bosma ishchi daftar: <a href="hayot-kompasi-daftar.pdf">hayot-kompasi-daftar.pdf</a></p>
+    </section>
+
+    <div class="row" style="margin-top:32px;border-top:1px solid var(--line);padding-top:16px">
+      <button type="button" class="warn" id="clearBtn">Hammasini tozalash</button>
+      <button type="button" class="ghost" id="sampleBtn">Namunani qaytarish</button>
+      <button type="button" class="ghost" id="bizBtn">Biznes namunasi: ERP va saytlar</button>
+      <span class="note">Maʼlumot faqat shu brauzerda saqlanadi. Boshqa qurilmaga oʻtish uchun “Faylga saqlash”dan foydalaning. “Taqvimga yuklash” haftalik tahlil, oy yakuni, chorak, ishlar, maqsad muddatlari va oila xarajatlarini .ics faylga yozadi.</span>
+    </div>
+  </div>
+</main>
+
+<script>
+{
+const KEY = 'hayot-kompasi.v1';
+const AREAS = [
+  ['salomatlik', 'Sogʻliq', 'Sogʻliq'], ['oila', 'Oila', 'Oila'], ['moliya', 'Moliya', 'Moliya'],
+  ['ish', 'Ish va karyera', 'Ish'], ['rivojlanish', 'Shaxsiy rivojlanish', 'Rivojlanish'],
+  ['muhit', 'Doʻstlar va muhit', 'Muhit'], ['manaviyat', 'Maʼnaviyat', 'Maʼnaviyat'], ['dam', 'Dam olish', 'Dam olish']
+];
+const DAYS = ['Dushanba', 'Seshanba', 'Chorshanba', 'Payshanba', 'Juma', 'Shanba', 'Yakshanba'];
+const QS = [['wins', 'Bu hafta nimaga erishdim?'], ['blocks', 'Nima xalaqit berdi?'], ['lesson', 'Nimani oʻrgandim?'], ['next', 'Keyingi haftaning eng muhim ishi']];
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const pad = n => String(n).padStart(2, '0');
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const today = () => ymd(new Date());
+const thisMonth = () => today().slice(0, 7);
+const addDays = (s, n) => { const d = new Date(`${s}T12:00:00`); d.setDate(d.getDate() + n); return ymd(d); };
+const CAL_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>';
+const gcBtn = (g, i, p = '') => `<button type="button" class="ghost gc" data-act="gcal" data-g="${g}" data-i="${i}"${p ? ` data-p="${p}"` : ''} aria-label="Google Taqvimga qoʻshish" title="Google Taqvimga qoʻshish">${CAL_ICON}</button>`;
+const monday = () => { const d = new Date(); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return ymd(d); };
+const fmt = n => Math.round(Number(n) || 0).toLocaleString('ru-RU');
+const uid = () => Math.random().toString(36).slice(2, 9);
+const Y0 = new Date().getFullYear();
+
+function sample() {
+  const A = [5, 7, 4, 6, 5, 4, 6, 3], B = [8, 9, 7, 8, 8, 7, 8, 6];
+  const habits = [{ id: 'h1', name: 'Ertalab 20 daqiqa yurish' }, { id: 'h2', name: '10 bet kitob' }, { id: 'h3', name: 'Xarajatni yozib borish' }, { id: 'h4', name: 'Telefonsiz kechki ovqat' }];
+  const marks = {}; const m = thisMonth(); const d = new Date().getDate();
+  habits.forEach((h, k) => { marks[`${m}|${h.id}`] = Array.from({ length: d }, (_, i) => i + 1).filter(x => (x * (k + 3)) % 7 !== 0 && (x + k) % 5 !== 0); });
+  return {
+    sample: true,
+    wheel: AREAS.map(([id], i) => ({ id, a: A[i], b: B[i], note: '' })),
+    values: 'Oila, halollik, sogʻliq, oʻrganish, mustaqillik',
+    vision: '2029-yil. Ertalab 6:30 da turaman, bolalar bilan nonushta qilaman. Ishim oʻzim qurgan jamoa bilan, kechqurun uydaman. Yiliga bir marta oila bilan sayohat qilamiz.',
+    goals: [
+      { id: 'g1', area: 'moliya', title: 'Favqulodda jamgʻarma yaratish', measure: '3 oylik xarajatga teng jamgʻarma', deadline: '2027-09-30', why: 'Kutilmagan holatda qarz olmaslik', first: 'Alohida hisob ochish', progress: 25 },
+      { id: 'g2', area: 'salomatlik', title: 'Vaznni 8 kg kamaytirish', measure: 'Har oy oxirida tarozi', deadline: '2027-06-30', why: 'Bolalar bilan faol boʻlish', first: 'Kechki 20:00 dan keyin ovqatlanmaslik', progress: 40 },
+      { id: 'g3', area: 'dam', title: 'Oila bilan 2 ta sayohat', measure: '2 ta sayohat amalga oshdi', deadline: '2027-12-31', why: 'Birga vaqt oʻtkazish', first: 'Bahorgi sayohat sanasini tanlash', progress: 10 },
+      { id: 'g4', area: 'rivojlanish', title: 'Ingliz tilida B2 darajasi', measure: 'IELTS 6.5', deadline: '2027-11-30', why: 'Xalqaro mijozlar bilan ishlash', first: 'Kursga yozilish', progress: 15 }
+    ],
+    week: {
+      start: monday(),
+      top: [{ t: 'Jamgʻarma hisobini ochish', done: true, abc: 'B' }, { t: 'Oilaviy sayohat sanasini kelishish', done: false, abc: 'B' }, { t: 'Choraklik hisobotni topshirish', done: false, abc: 'A' }],
+      days: [
+        [{ t: 'Bank: jamgʻarma hisobi', done: true }, { t: 'Jamoa yigʻilishi', done: true }],
+        [{ t: 'Sport zal', done: true }, { t: 'Hisobot qoralamasi', done: false }],
+        [{ t: 'Ingliz tili kursi', done: false }],
+        [{ t: 'Mijoz bilan uchrashuv', done: false }],
+        [{ t: 'Hisobotni topshirish', done: false }], [{ t: 'Ota-onamnikiga borish', done: false }], [{ t: 'Haftalik tahlil, 30 daqiqa', done: false }]
+      ]
+    },
+    habits, marks, habitMonth: m,
+    budget: {
+      month: m,
+      income: [{ id: 'i1', name: 'Maosh', amt: 12000000 }, { id: 'i2', name: 'Qoʻshimcha daromad', amt: 2500000 }],
+      exp: [
+        { id: 'e1', abc: 'A', name: 'Uy-joy va kommunal', plan: 3000000, fact: 3200000 }, { id: 'e2', abc: 'A', name: 'Oziq-ovqat', plan: 3500000, fact: 3900000 },
+        { id: 'e3', abc: 'A', name: 'Transport', plan: 1000000, fact: 850000 }, { id: 'e4', abc: 'B', name: 'Taʼlim fondi', plan: 1200000, fact: 1200000 },
+        { id: 'e5', abc: 'B', name: 'Sogʻliq', plan: 500000, fact: 300000 }, { id: 'e6', abc: 'C', name: 'Oila va sovgʻalar', plan: 800000, fact: 1100000 },
+        { id: 'e7', abc: 'D', name: 'Boshqa', plan: 600000, fact: 750000 }, { id: 'e8', abc: 'B', name: 'Jamgʻarma va investitsiya', plan: 2900000, fact: 2000000, save: true }
+      ]
+    },
+    past: 'Universitetni grant bilan tugatdim. Ota-onamni birinchi marta dengizga olib bordim. Birinchi yirik loyihani muddatida topshirdim. Ikki yilda qarzsiz boʻldim. 10 km yugurdim.',
+    dreams: [
+      { id: 'o1', t: 'Uyni taʼmirlash: oshxona', note: 'Usta va material', abc: 'B', cost: 40000000, year: Y0 + 1, done: false },
+      { id: 'o2', t: 'IELTS 6.5', note: 'Kurs va imtihon', abc: 'B', cost: 8000000, year: Y0 + 1, done: false },
+      { id: 'o3', t: 'Oila bilan Turkiyaga sayohat', note: '4 kishi, 7 kun', abc: 'C', cost: 35000000, year: Y0 + 1, done: false },
+      { id: 'o4', t: 'Yangi telefon', note: 'Eskisi ishlayapti', abc: 'D', cost: 15000000, year: Y0 + 1, done: false },
+      { id: 'o5', t: 'Oilaviy avtomobil: Chevrolet Tracker', note: 'Eskisini sotib, ustiga qoʻshib', abc: 'B', cost: 90000000, year: Y0 + 2, done: false },
+      { id: 'o6', t: 'Oʻz ishimni ochish uchun boshlangʻich kapital', note: '', abc: 'B', cost: 150000000, year: Y0 + 4, done: false }
+    ],
+    family: [{ id: 'f1', name: 'Men', born: 1988 }, { id: 'f2', name: 'Turmush oʻrtogʻim', born: 1990 }, { id: 'f3', name: 'Aziz', born: 2014 }, { id: 'f4', name: 'Madina', born: 2018 }, { id: 'f5', name: 'Otam', born: 1960 }, { id: 'f6', name: 'Onam', born: 1964 }],
+    events: [
+      { id: 'v1', year: Y0 + 1, who: 'f4', t: 'Ingliz tili va repetitor, yillik', cost: 12000000 },
+      { id: 'v2', year: Y0 + 2, who: 'f6', t: 'Umraga olib borish', cost: 30000000 },
+      { id: 'v3', year: Y0 + 3, who: 'f5', t: 'Tish va tibbiy koʻrik', cost: 15000000 },
+      { id: 'v4', year: 2032, who: 'f3', t: 'Universitet kontrakti, 1-kurs', cost: 25000000 },
+      { id: 'v5', year: 2038, who: 'f3', t: 'Toʻy', cost: 250000000 }
+    ],
+    plan: {
+      scen: ['Hozirgi ishimda boʻlim rahbari boʻlaman, kechki kurslar bilan malakamni oshiraman.', 'Oʻz kichik biznesimni ochaman: onlayn taʼlim loyihasi.', 'Oilam bilan bir yil chet elda yashab, xalqaro tajriba orttiraman.'], pick: 0,
+      h: [
+        { y: 5, res: 'Boʻlim rahbariman, qarzim yoʻq, passiv daromad xarajatning 30% ini qoplaydi', inc: 30000000, rate: 30, cap: 250000000 },
+        { y: 3, res: 'Katta mutaxassis, 6 oylik fond toʻliq, muntazam investitsiya', inc: 22000000, rate: 25, cap: 130000000 },
+        { y: 1, res: '3 oylik fond, isteʼmol krediti yopilgan', inc: 16000000, rate: 20, cap: 55000000 }
+      ],
+      rocks: [
+        { id: 'k1', t: 'Jamgʻarma hisobiga 6 mln soʻm yigʻish', goal: 'g1', lead: 'Har maosh kuni 2 mln avtomatik oʻtkazma', done: false },
+        { id: 'k2', t: '3 kg vazn tashlash', goal: 'g2', lead: 'Haftasiga 5 kun 20 daqiqa yurish', done: false },
+        { id: 'k3', t: 'Ingliz tili kursining 1-bosqichini tugatish', goal: 'g4', lead: 'Haftasiga 3 dars va 2 soat mustaqil mashq', done: true }
+      ]
+    },
+    fin: {
+      assets: [{ id: 'a1', name: 'Omonat', type: 'f', amt: 9000000 }, { id: 'a2', name: 'Oltin va aksiyalar', type: 'i', amt: 15000000 }, { id: 'a3', name: 'Avtomobil', type: 'p', amt: 120000000 }],
+      debts: [{ id: 'd1', name: 'Isteʼmol krediti', amt: 18000000, rate: 28, pay: 1500000 }, { id: 'd2', name: 'Avtokredit', amt: 45000000, rate: 24, pay: 2600000 }],
+      passive: 500000, ret: 5, wd: 4, fundM: 6, hist: []
+    },
+    reviews: [{ id: 'r1' , date: ymd(new Date(Date.now() - 7 * 864e5)), score: 7, wins: 'Har kuni yurdim, hisobot rejasi tayyor', blocks: 'Ikki kech ishda qolib ketdim', lesson: 'Kechki vaqtni oldindan band qilish kerak', next: 'Jamgʻarma hisobini ochish' }]
+  };
+}
+function sampleBiz() {
+  const s = sample();
+  const habits = [{ id: 'h1', name: 'Har kuni 10 ta yangi mijozga yozish' }, { id: 'h2', name: 'Kechqurun CRMni yangilash' }, { id: 'h3', name: '1 soat oʻrganish: ERP va marketing' }, { id: 'h4', name: 'Xarajatni yozib borish' }];
+  return {
+    ...s, habits,
+    wheel: AREAS.map(([id], i) => ({ id, a: [5, 6, 5, 7, 6, 4, 6, 3][i], b: [8, 8, 8, 9, 8, 7, 8, 6][i], note: '' })),
+    values: 'Halollik, mijozga real foyda, sifat, oila, doimiy oʻrganish',
+    vision: '2029-yil. Ertalab avval bolalarni maktabga olib boraman, keyin ofisga. ERP jamoamda 10 kishi bor, 50 ta korxona tizimimizda ishlaydi. Sotuvni men emas, sotuv boʻlimi qiladi; men mahsulot va yirik mijozlar bilan shugʻullanaman. Oylik obuna daromadi jamoaning barcha xarajatini qoplaydi.',
+    goals: [
+      { id: 'g1', area: 'ish', title: 'Yiliga 12 ta yangi ERP mijozi', measure: 'Imzolangan shartnoma va toʻlangan avans', deadline: '2027-12-31', why: 'Barqaror daromad va jamoani kengaytirish', first: 'Ideal mijozlar roʻyxati: 100 ta korxona', obst: 'Demo koʻp, shartnoma kam boʻlsa: joriy etishni bosqichlarga boʻlib narxni kamaytiraman', progress: 25 },
+      { id: 'g2', area: 'ish', title: 'Yiliga 24 ta veb-sayt loyihasi', measure: 'Topshirilgan va toʻliq toʻlangan sayt', deadline: '2027-12-31', why: 'Tez pul oqimi va ERP mijozlariga kirish eshigi', first: '3 ta narx paketi va sayt shablonlarini tayyorlash', obst: 'Loyiha choʻzilsa: tuzatishlar sonini va muddatni shartnomaga yozaman', progress: 30 },
+      { id: 'g3', area: 'moliya', title: 'Oylik obuna daromadi 40 mln soʻm', measure: 'Har oy kelgan qoʻllab-quvvatlash va hosting toʻlovlari', deadline: '2027-12-31', why: 'Yangi sotuv boʻlmasa ham jamoa maoshi kafolatlangan boʻlsin', first: 'Barcha mavjud mijozlarga qoʻllab-quvvatlash tarifini taklif qilish', obst: 'Mijoz rad etsa: 1 oy bepul, keyin tarif', progress: 20 },
+      { id: 'g4', area: 'moliya', title: 'Shaxsiy va biznes pulini ajratish', measure: 'Alohida hisob, oʻzimga har oy belgilangan oylik', deadline: '2027-03-31', why: 'Biznes pulini bilmasdan shaxsiy ishlarga sarflamaslik', first: 'Biznes uchun alohida hisob raqam ochish', obst: 'Naqd pul kelsa: oʻsha kuni hisobga kiritaman', progress: 50 }
+    ],
+    week: {
+      start: monday(),
+      top: [{ t: 'ABC Tekstil uchun ERP demo', done: true, abc: 'A' }, { t: 'Ikki sayt loyihasini topshirish', done: false, abc: 'A' }, { t: 'Obuna tarifi narxini tasdiqlash', done: false, abc: 'B' }],
+      days: [
+        [{ t: 'Sotuv: 20 ta qoʻngʻiroq', done: true, abc: 'B' }, { t: 'Jamoa yigʻilishi', done: true }],
+        [{ t: 'ERP demo: ABC Tekstil', done: true }, { t: 'Sayt maketi: stomatologiya klinikasi', done: false }],
+        [{ t: 'Tijorat taklifini yuborish', done: false }],
+        [{ t: 'Shartnoma boʻyicha uchrashuv', done: false }],
+        [{ t: 'Saytni topshirish va hisob-faktura', done: false }], [{ t: 'Oila bilan dam olish', done: false }], [{ t: 'Haftalik tahlil, 30 daqiqa', done: false }]
+      ]
+    },
+    budget: {
+      month: s.budget.month,
+      income: [{ id: 'i1', name: 'Biznesdan oʻzimga belgilangan oylik', amt: 15000000 }, { id: 'i2', name: 'Loyiha bonusi', amt: 3000000 }],
+      exp: [
+        { id: 'e1', abc: 'A', name: 'Uy-joy va kommunal', plan: 3500000, fact: 3500000 }, { id: 'e2', abc: 'A', name: 'Oziq-ovqat', plan: 4000000, fact: 4300000 },
+        { id: 'e3', abc: 'A', name: 'Transport', plan: 1500000, fact: 1400000 }, { id: 'e4', abc: 'B', name: 'Taʼlim fondi: kurslar va bolalar', plan: 1500000, fact: 1500000 },
+        { id: 'e5', abc: 'B', name: 'Sogʻliq', plan: 500000, fact: 300000 }, { id: 'e6', abc: 'C', name: 'Oila va sovgʻalar', plan: 1000000, fact: 1200000 },
+        { id: 'e7', abc: 'D', name: 'Boshqa', plan: 800000, fact: 900000 }, { id: 'e8', abc: 'B', name: 'Jamgʻarma va investitsiya', plan: 3600000, fact: 3000000, save: true }
+      ]
+    },
+    past: 'Birinchi ERP loyihasini yolgʻiz oʻzim joriy etdim. Oʻsha mijoz 3 yildan beri biz bilan. 20 dan ortiq sayt topshirdik. Jamoaga birinchi xodimni oldim.',
+    dreams: [
+      { id: 'o1', t: 'Sotuv menejeri yollash', note: 'Biznes hisobidan, 6 oylik maosh zaxirasi', abc: 'A', cost: 48000000, year: Y0 + 1, done: false },
+      { id: 'o2', t: 'Ofis: 10 kishilik ijara joy', note: 'Biznes hisobidan, jamoa 6 kishidan oshganda', abc: 'B', cost: 60000000, year: Y0 + 1, done: false },
+      { id: 'o3', t: 'Ofis uchun qimmat kofe mashinasi', note: '', abc: 'D', cost: 20000000, year: Y0 + 1, done: false },
+      { id: 'o4', t: 'Sohaviy ERP mahsulotining birinchi versiyasi', note: 'Biznes hisobidan', abc: 'B', cost: 120000000, year: Y0 + 2, done: false },
+      { id: 'o5', t: 'Xalqaro ERP konferensiyasiga borish', note: '', abc: 'C', cost: 25000000, year: Y0 + 2, done: false },
+      { id: 'o6', t: 'Oilaviy avtomobil', note: 'Shaxsiy pul', abc: 'B', cost: 90000000, year: Y0 + 3, done: false }
+    ],
+    plan: {
+      scen: ['ERP joriy etish va veb-saytlar, Toshkentdagi oʻrta korxonalar uchun. Har loyiha alohida sotiladi, jamoa 10 kishigacha oʻsadi.', 'Bitta sohaga ixtisoslashgan tayyor ERP mahsuloti (toʻqimachilik va import), oylik obuna asosida. Saytlar shu mijozlarga kirish eshigi.', 'Markaziy Osiyo boʻylab ishlaydigan ERP platformasi, hamkorlar tarmogʻi orqali sotiladi.'], pick: 1,
+      h: [
+        { y: 5, res: 'Sohaviy ERP mahsuloti: 60 ta obunachi korxona, jamoa 12 kishi, sotuv boʻlimi mendan mustaqil', inc: 40000000, rate: 30, cap: 400000000 },
+        { y: 3, res: '30 ta obunachi, obuna daromadi jamoa xarajatini qoplaydi', inc: 28000000, rate: 25, cap: 180000000 },
+        { y: 1, res: '12 ta yangi ERP mijozi, 24 ta sayt, pullar ajratilgan, 3 oylik fond', inc: 18000000, rate: 20, cap: 60000000 }
+      ],
+      rocks: [
+        { id: 'k1', t: '3 ta ERP shartnomasini imzolash', goal: 'g1', lead: 'Haftasiga 5 ta demo va 20 ta qoʻngʻiroq', done: false },
+        { id: 'k2', t: 'Sayt paketlari va 5 ta keys bilan portfolio', goal: 'g2', lead: 'Haftasiga 1 ta keys yozish', done: true },
+        { id: 'k3', t: '10 ta mijozni obuna tarifiga oʻtkazish', goal: 'g3', lead: 'Haftasiga 3 ta mavjud mijoz bilan uchrashuv', done: false },
+        { id: 'k4', t: 'Biznes hisobini ochish, oʻzimga oylik belgilash', goal: 'g4', lead: 'Har dushanba hisobni tekshirish', done: true }
+      ]
+    },
+    fin: {
+      assets: [{ id: 'a1', name: 'Shaxsiy omonat', type: 'f', amt: 12000000 }, { id: 'a2', name: 'Oltin', type: 'i', amt: 8000000 }, { id: 'a3', name: 'Noutbuk va jihozlar', type: 'p', amt: 25000000 }],
+      debts: [{ id: 'd1', name: 'Noutbuk uchun nasiya', amt: 6000000, rate: 0, pay: 1000000 }, { id: 'd2', name: 'Avtokredit', amt: 40000000, rate: 24, pay: 2400000 }],
+      passive: 0, ret: 5, wd: 4, fundM: 6, hist: []
+    },
+    reviews: [{ id: 'r1', date: ymd(new Date(Date.now() - 7 * 864e5)), score: 7, wins: '2 ta ERP demo, 1 ta sayt topshirildi', blocks: 'Mayda sayt tuzatishlariga 2 kun ketdi', lesson: 'Tuzatishlar sonini shartnomada cheklash kerak', next: 'ABC Tekstil bilan shartnoma' }]
+  };
+}
+function blank() {
+  return {
+    sample: false, wheel: AREAS.map(([id]) => ({ id, a: 5, b: 5, note: '' })), values: '', vision: '', goals: [],
+    week: { start: monday(), top: [{ t: '', done: false }, { t: '', done: false }, { t: '', done: false }], days: DAYS.map(() => []) },
+    habits: [], marks: {}, habitMonth: thisMonth(),
+    budget: { month: thisMonth(), income: [], exp: [{ id: uid(), name: 'Taʼlim fondi: oʻzim va bolalar', abc: 'B', plan: 0, fact: 0 }, { id: uid(), name: 'Jamgʻarma va investitsiya', abc: 'B', plan: 0, fact: 0, save: true }] },
+    dreams: [], family: [], events: [], past: '',
+    plan: { scen: ['', '', ''], pick: 0, h: [5, 3, 1].map(y => ({ y, res: '', inc: 0, rate: 0, cap: 0 })), rocks: [] },
+    fin: { assets: [], debts: [], passive: 0, ret: 5, wd: 4, fundM: 6, hist: [] }, reviews: []
+  };
+}
+function load() {
+  try { const raw = localStorage.getItem(KEY); if (raw) return { ...blank(), ...JSON.parse(raw) }; } catch (e) { /* storage unavailable */ }
+  return sample();
+}
+let S = load();
+let saveTimer = 0;
+function save() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    try { localStorage.setItem(KEY, JSON.stringify(S)); $('#status').textContent = 'Saqlandi'; }
+    catch (e) { $('#status').textContent = 'Brauzer saqlamayapti: “Faylga saqlash”dan foydalaning'; }
+  }, 250);
+  $('#sampleNote').hidden = !S.sample;
+}
+function setPath(path, val) {
+  const ks = path.split('.'); let o = S;
+  ks.slice(0, -1).forEach(k => { o = o[k]; });
+  o[ks[ks.length - 1]] = val;
+}
+const areaName = id => (AREAS.find(a => a[0] === id) || [, id])[1];
+const ABC = [['A', 'Shoshilinch va muhim: muddati kelgan, qilmasa boʻlmaydi'], ['B', 'Muhim, lekin shoshilinch emas: oldindan rejaga kiritiladi'], ['C', 'Shoshilinch, lekin muhim emas: hissiyot, chalgʻituvchi'], ['D', 'Na shoshilinch, na muhim: “yoʻq” deyiladi']];
+const abcSel = (k, v) => `<select class="abcs" data-k="${k}" aria-label="Ustuvorlik">${['', 'A', 'B', 'C', 'D'].map(x => `<option value="${x}"${x === (v || '') ? ' selected' : ''}>${x || '–'}</option>`).join('')}</select>`;
+const abcKey = () => `<div class="abckey">${ABC.map(([l, d]) => `<span><b>${l}</b>${d}</span>`).join('')}</div>`;
+
+/* ---------- Hayot gʻildiragi ---------- */
+const ro = new ResizeObserver(() => drawWheel());
+function viewWheel() {
+  const gaps = S.wheel.map((w, i) => ({ i, g: w.b - w.a })).sort((x, y) => y.g - x.g).slice(0, 3);
+  const avgA = S.wheel.reduce((s, w) => s + w.a, 0) / 8;
+  return `<div class="grid2">
+    <div><h2>Hayot gʻildiragi</h2>
+      <div class="key"><span><i style="background:var(--brown)"></i>Hozir (A nuqta)</span><span><i style="background:var(--mag)"></i>Maqsad (B nuqta)</span><span>Oʻrtacha holat: <b>${avgA.toFixed(1)}</b> / 10</span></div>
+      <div class="fig"><svg id="wheelSvg" role="img" aria-label="Sakkiz soha boʻyicha hozirgi va maqsad ballari"></svg></div></div>
+    <div class="panel"><h3>Ballar</h3><p class="note">Yuqori slayder hozirgi holat, pastki slayder maqsad.</p>
+      ${S.wheel.map((w, i) => `<div class="area"><b>${esc(AREAS[i][1])}</b>
+        <input class="a" type="range" min="1" max="10" value="${w.a}" data-k="wheel.${i}.a" data-num aria-label="${esc(AREAS[i][1])}: hozir"><span class="v" id="va${i}">${w.a}</span>
+        <input class="b" type="range" min="1" max="10" value="${w.b}" data-k="wheel.${i}.b" data-num aria-label="${esc(AREAS[i][1])}: maqsad"><span class="v" id="vb${i}">${w.b}</span></div>`).join('')}
+    </div></div>
+    <div class="grid2" style="margin-top:24px">
+      <div class="panel"><h3>Eng katta farq: shu yerdan boshlang</h3><p class="note">Yillik maqsadlarni avval shu sohalar uchun yozing.</p>
+        ${gaps.map(({ i, g }) => `<div class="gap"><span>${esc(AREAS[i][1])}</span><div class="bar"><span style="width:${Math.max(0, g) * 10}%"></span></div><span class="n">+${g} ball</span></div>`).join('')}</div>
+      <div class="panel"><h3>Qadriyatlar va tasavvur</h3>
+        <label for="past">Oʻtmishda meni eng koʻp gʻururlantirgan 5 ish</label><textarea id="past" data-k="past" style="min-height:60px">${esc(S.past)}</textarea>
+        <label for="values" style="margin-top:10px">5 ta asosiy qadriyatim</label><input id="values" type="text" value="${esc(S.values)}" data-k="values">
+        <label for="vision" style="margin-top:10px">3 yildan keyingi bir kunim</label><textarea id="vision" data-k="vision">${esc(S.vision)}</textarea></div>
+    </div>`;
+}
+function drawWheel() {
+  const s = $('#wheelSvg'); if (!s) return;
+  const W = s.clientWidth, H = s.clientHeight; if (!W) return;
+  const narrow = W < 520, cx = W / 2, cy = H / 2, R = Math.min((W / 2 - 84) / 1.14, narrow ? Infinity : (W / 2 - 132) / 0.81, H / 2 - 50);
+  const pt = (i, v) => { const t = -Math.PI / 2 + i * Math.PI / 4; return [cx + Math.cos(t) * R * v / 10, cy + Math.sin(t) * R * v / 10]; };
+  const poly = f => AREAS.map((_, i) => pt(i, f(i)).map(n => n.toFixed(1)).join(',')).join(' ');
+  let h = [2, 4, 6, 8, 10].map(k => `<polygon points="${poly(() => k)}" fill="none" stroke="var(--line)" stroke-width="${k === 10 ? 1.5 : 1}"/>`).join('');
+  h += AREAS.map((_, i) => { const [x, y] = pt(i, 10); return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--line)"/>`; }).join('');
+  h += `<polygon points="${poly(i => S.wheel[i].a)}" fill="color-mix(in srgb,var(--brown) 30%,transparent)" stroke="var(--brown)" stroke-width="2.5" stroke-linejoin="round"/>`;
+  h += `<polygon id="wheelB" points="${poly(i => S.wheel[i].b)}" fill="none" stroke="var(--mag)" stroke-width="2.5" stroke-dasharray="7 5" stroke-linejoin="round"/>`;
+  h += S.wheel.map((w, i) => { const [x, y] = pt(i, w.b); const [ax, ay] = pt(i, w.a); return `<circle cx="${ax}" cy="${ay}" r="4.5" fill="var(--brown)"/><circle cx="${x}" cy="${y}" r="4.5" fill="var(--mag)"/>`; }).join('');
+  h += AREAS.map((a, i) => {
+    const t = -Math.PI / 2 + i * Math.PI / 4, c = Math.cos(t), [x, y] = pt(i, 11.4);
+    const anc = c > 0.3 ? 'start' : c < -0.3 ? 'end' : 'middle', dy = Math.sin(t) > 0.5 ? 12 : Math.sin(t) < -0.5 ? -14 : 0;
+    return `<text x="${x}" y="${y + dy}" text-anchor="${anc}" font-weight="600">${esc(narrow ? a[2] : a[1])}<tspan x="${x}" dy="17" font-weight="400" fill="var(--mute)">${S.wheel[i].a} → ${S.wheel[i].b}</tspan></text>`;
+  }).join('');
+  s.innerHTML = h;
+}
+
+/* ---------- Maqsadlar ---------- */
+function viewGoals() {
+  const opts = id => AREAS.map(([v, n]) => `<option value="${v}"${v === id ? ' selected' : ''}>${esc(n)}</option>`).join('');
+  return `<div class="row" style="justify-content:space-between;margin-bottom:14px"><div><h2>Yillik maqsadlar</h2><p class="note">Har biri aniq, oʻlchanadigan va muddatli boʻlsin. 3–5 ta yetarli.</p></div><button type="button" class="pri" data-act="addGoal">Maqsad qoʻshish</button></div>
+  ${S.goals.length ? '' : '<div class="panel"><p>Hali maqsad yoʻq. “Hayot gʻildiragi”da farqi eng katta sohadan boshlang.</p></div>'}
+  <div class="cards">${S.goals.map((g, i) => `<div class="panel goal">
+    <div class="row" style="justify-content:space-between"><span class="pct" id="gp${i}">${g.progress}%</span><div class="row" style="gap:0">${gcBtn('goal', i)}<button type="button" class="ghost" data-act="delGoal" data-i="${i}">Oʻchirish</button></div></div>
+    <div class="bar"><span id="gb${i}" style="width:${g.progress}%"></span></div>
+    <div><label for="gt${i}">Maqsad</label><input id="gt${i}" type="text" value="${esc(g.title)}" data-k="goals.${i}.title"></div>
+    <div class="two"><div><label for="ga${i}">Soha</label><select id="ga${i}" data-k="goals.${i}.area">${opts(g.area)}</select></div>
+      <div><label for="gd${i}">Muddat</label><input id="gd${i}" type="date" value="${esc(g.deadline)}" data-k="goals.${i}.deadline"></div></div>
+    <div><label for="gm${i}">Oʻlchov: qanday bilaman?</label><input id="gm${i}" type="text" value="${esc(g.measure)}" data-k="goals.${i}.measure"></div>
+    <div><label for="gw${i}">Nega muhim?</label><input id="gw${i}" type="text" value="${esc(g.why)}" data-k="goals.${i}.why"></div>
+    <div><label for="gf${i}">Birinchi qadam</label><input id="gf${i}" type="text" value="${esc(g.first)}" data-k="goals.${i}.first"></div>
+    <div><label for="go${i}">Toʻsiq chiqsa, nima qilaman?</label><input id="go${i}" type="text" value="${esc(g.obst)}" data-k="goals.${i}.obst"></div>
+    <div><label for="gr${i}">Bajarilishi</label><input id="gr${i}" type="range" min="0" max="100" step="5" value="${g.progress}" data-k="goals.${i}.progress" data-num></div>
+  </div>`).join('')}</div>`;
+}
+
+/* ---------- Haftalik reja ---------- */
+function viewWeek() {
+  const all = [...S.week.top, ...S.week.days.flat()], done = all.filter(t => t.done && t.t).length, total = all.filter(t => t.t).length;
+  const task = (t, path, i) => `<div class="task${t.done ? ' done' : ''}"><button type="button" class="abc ${t.abc || ''}" data-act="abc" data-p="${path}" data-i="${i}" aria-label="Ustuvorlik: ${t.abc || 'yoʻq'}">${t.abc || '·'}</button><input type="checkbox" ${t.done ? 'checked' : ''} data-k="${path}.${i}.done" data-bool aria-label="Bajarildi"><input type="text" value="${esc(t.t)}" data-k="${path}.${i}.t" aria-label="Ish">${gcBtn('task', i, path)}<button type="button" class="ghost" data-act="delTask" data-p="${path}" data-i="${i}" aria-label="Oʻchirish">×</button></div>`;
+  return `<div class="row" style="justify-content:space-between;margin-bottom:14px"><div><h2>Haftalik reja</h2><p class="note">Yakshanba kuni 20 daqiqa: avval 3 ta asosiy ish, keyin kunlar.</p></div>
+    <div class="row"><div><label for="wkStart">Hafta boshi</label><input id="wkStart" type="date" value="${esc(S.week.start)}" data-k="week.start" style="width:auto"></div>
+    <div class="figs" style="margin:0"><div><b>${done} / ${total}</b><span>bajarildi</span></div></div>
+    <button type="button" data-act="newWeek">Yangi hafta</button></div></div>
+  <div class="panel" style="margin-bottom:16px"><h3>Haftaning 3 ta asosiy ishi</h3><p class="note">Harf tugmasini bosib ustuvorlik bering.</p>${abcKey()}${S.week.top.map((t, i) => task(t, 'week.top', i)).join('')}</div>
+  <div class="days">${DAYS.map((d, di) => `<div class="panel"><h3>${d}</h3>${S.week.days[di].map((t, i) => task(t, `week.days.${di}`, i)).join('')}
+    <form class="row" data-add="${di}" style="margin-top:6px;flex-wrap:nowrap"><input type="text" placeholder="Yangi ish" aria-label="${d}: yangi ish"><button type="submit" aria-label="Qoʻshish">+</button></form></div>`).join('')}</div>`;
+}
+
+/* ---------- Odatlar ---------- */
+function viewHabits() {
+  const m = S.habitMonth, [y, mo] = m.split('-').map(Number), n = new Date(y, mo, 0).getDate();
+  const isNow = m === thisMonth(), td = new Date().getDate(), upto = isNow ? td : n;
+  const rows = S.habits.map((h, hi) => {
+    const set = new Set(S.marks[`${m}|${h.id}`] || []);
+    let streak = 0; for (let d = upto; d >= 1 && set.has(d); d--) streak++;
+    return `<tr><td><div class="row" style="flex-wrap:nowrap"><input type="text" value="${esc(h.name)}" data-k="habits.${hi}.name" aria-label="Odat nomi"><button type="button" class="ghost" data-act="delHabit" data-i="${hi}" aria-label="Oʻchirish">×</button></div></td>
+      ${Array.from({ length: n }, (_, i) => i + 1).map(d => `<td><button type="button" class="cell${set.has(d) ? ' on' : ''}${isNow && d === td ? ' today' : ''}" data-act="mark" data-h="${h.id}" data-d="${d}" aria-pressed="${set.has(d)}" aria-label="${esc(h.name)}, ${d}"></button></td>`).join('')}
+      <td class="s">${Math.round(set.size / upto * 100)}% · ${streak} kun ketma-ket</td></tr>`;
+  }).join('');
+  return `<div class="row" style="justify-content:space-between;margin-bottom:14px"><div><h2>Odatlar</h2><p class="note">Har odat bitta maqsadga xizmat qilsin. Zanjirni uzmaslikka harakat qiling.</p></div>
+    <div><label for="hm">Oy</label><input id="hm" type="month" value="${esc(m)}" data-k="habitMonth" style="width:auto"></div></div>
+  <div class="panel"><div class="scroll"><table class="habits"><thead><tr><th>Odat</th>${Array.from({ length: n }, (_, i) => `<th>${i + 1}</th>`).join('')}<th></th></tr></thead><tbody>${rows || `<tr><td colspan="${n + 2}">Hali odat yoʻq.</td></tr>`}</tbody></table></div>
+  <form class="row" id="addHabit" style="margin-top:12px;max-width:520px;flex-wrap:nowrap"><input type="text" placeholder="Masalan: 10 bet kitob" aria-label="Yangi odat"><button type="submit">Odat qoʻshish</button></form></div>`;
+}
+
+/* ---------- Byudjet ---------- */
+function budgetNums() {
+  const b = S.budget, inc = b.income.reduce((s, x) => s + (+x.amt || 0), 0);
+  const plan = b.exp.reduce((s, x) => s + (+x.plan || 0), 0), fact = b.exp.reduce((s, x) => s + (+x.fact || 0), 0);
+  const sv = b.exp.filter(x => x.save).reduce((s, x) => s + (+x.fact || 0), 0);
+  return { inc, plan, fact, sv, rate: inc ? sv / inc * 100 : 0, left: inc - fact };
+}
+function budgetSummary() {
+  const n = budgetNums(), max = Math.max(1, ...S.budget.exp.map(x => Math.max(+x.plan || 0, +x.fact || 0)));
+  return `<div class="figs"><div><b>${fmt(n.inc)}</b><span>daromad, soʻm</span></div><div><b>${fmt(n.fact)}</b><span>sarflandi (reja ${fmt(n.plan)})</span></div>
+    <div><b style="color:${n.rate >= 10 ? 'var(--ok)' : 'var(--mag)'}">${n.rate.toFixed(1)}%</b><span>jamgʻarma ulushi</span></div><div><b>${fmt(n.left)}</b><span>qoldiq</span></div></div>
+    <p class="note">Koʻpchilik moliyaviy maslahatchilar daromadning kamida 10–20% ini jamgʻarishni tavsiya qiladi.</p>
+    ${sinkLine(n)}
+    <h3 style="margin-top:14px">ABC boʻyicha haqiqiy xarajat</h3><div class="figs">${['A', 'B', 'C', 'D'].map(l => `<div><b>${short(S.budget.exp.filter(x => !x.save && x.abc === l).reduce((t, x) => t + (+x.fact || 0), 0))}</b><span>${l}</span></div>`).join('')}</div>
+    <p class="note">Qisqartirishni D dan, keyin C dan boshlang. A va B ga tegmang.</p>
+    ${S.budget.exp.map(x => `<div class="pf"><span>${esc(x.name)}</span><div class="bars"><span class="p" style="width:${(+x.plan || 0) / max * 100}%"></span><span class="f${!x.save && +x.fact > +x.plan ? ' over' : ''}" style="width:${(+x.fact || 0) / max * 100}%"></span></div><span style="white-space:nowrap">${fmt((+x.fact || 0) - (+x.plan || 0))}</span></div>`).join('')}
+    <div class="key"><span><i style="background:var(--line)"></i>Reja</span><span><i style="background:var(--brown)"></i>Haqiqat</span><span><i style="background:var(--mag)"></i>Rejadan oshdi</span></div>
+    <p class="note" style="margin-top:12px">Biznesingiz boʻlsa: biznesdan oʻzingizga har oy belgilangan oylik oling va uni shu yerga daromad deb yozing. Biznes hisobidagi pul shaxsiy xarajatga ketmasin.</p>
+    <p class="note">Taʼlim fondi: oʻzingiz va bolalaringiz uchun har oy kira kabi ajratiladigan doimiy qator.</p>`;
+}
+function sinkLine(n) {
+  const k = sinking(), tot = k.reduce((t, e) => t + e.per, 0); if (!tot) return '';
+  const mon = (n.sv || 0);
+  return `<h3 style="margin-top:14px">Oldindan jamgʻarish</h3><p>“Oila va umr”dagi katta xarajatlar uchun oyiga <b>${fmt(tot)}</b> soʻm ajratish kerak. Hozir oyiga <b style="color:${mon >= tot ? 'var(--ok)' : 'var(--mag)'}">${fmt(mon)}</b> soʻm jamgʻaryapsiz.</p>`;
+}
+function viewBudget() {
+  const b = S.budget;
+  return `<div class="row" style="justify-content:space-between;margin-bottom:14px"><div><h2>Shaxsiy byudjet</h2><p class="note">Oy boshida reja, oy davomida haqiqat. Summalar soʻmda.</p></div>
+    <div><label for="bm">Oy</label><input id="bm" type="month" value="${esc(b.month)}" data-k="budget.month" style="width:auto"></div></div>
+  <div class="grid2"><div>
+    <div class="panel" style="margin-bottom:16px"><h3>Daromad</h3><table class="t stack"><thead><tr><th>Manba</th><th class="num">Summa</th><th></th></tr></thead><tbody>
+      ${b.income.map((x, i) => `<tr><td data-l="Manba"><input type="text" value="${esc(x.name)}" data-k="budget.income.${i}.name" aria-label="Manba"></td><td class="num" data-l="Summa"><input type="number" min="0" step="1000" inputmode="numeric" value="${+x.amt || 0}" data-k="budget.income.${i}.amt" data-num aria-label="Summa"></td><td><button type="button" class="ghost" data-act="delRow" data-p="income" data-i="${i}" aria-label="Oʻchirish">×</button></td></tr>`).join('')}
+      </tbody></table><button type="button" data-act="addRow" data-p="income" style="margin-top:8px">Daromad qoʻshish</button></div>
+    <div class="panel"><h3>Xarajatlar</h3>${abcKey()}<table class="t stack"><thead><tr><th>Turkum</th><th>ABC</th><th class="num">Reja</th><th class="num">Haqiqat</th><th></th></tr></thead><tbody>
+      ${b.exp.map((x, i) => `<tr><td data-l="Turkum"><input type="text" value="${esc(x.name)}" data-k="budget.exp.${i}.name" aria-label="Turkum"></td><td data-l="ABC">${abcSel(`budget.exp.${i}.abc`, x.abc)}</td><td class="num" data-l="Reja"><input type="number" min="0" step="1000" inputmode="numeric" value="${+x.plan || 0}" data-k="budget.exp.${i}.plan" data-num aria-label="Reja"></td><td class="num" data-l="Haqiqat"><input type="number" min="0" step="1000" inputmode="numeric" value="${+x.fact || 0}" data-k="budget.exp.${i}.fact" data-num aria-label="Haqiqat"></td><td>${x.save ? '' : `<button type="button" class="ghost" data-act="delRow" data-p="exp" data-i="${i}" aria-label="Oʻchirish">×</button>`}</td></tr>`).join('')}
+      </tbody></table><button type="button" data-act="addRow" data-p="exp" style="margin-top:8px">Turkum qoʻshish</button></div>
+  </div><div class="panel" id="budgetSum">${budgetSummary()}</div></div>`;
+}
+
+/* ---------- 1-3-5 reja ---------- */
+const SC = [['Hozirgi yoʻl', 'hozirgi ishim va hayotim eng yaxshi tarzda davom etsa'], ['Boshqa yoʻl', 'hozirgi yoʻl ertaga yopilsa, nima qilardim?'], ['Orzu yoʻli', 'pul va odamlar fikri muammo boʻlmasa, nima qilardim?']];
+function viewPlan() {
+  const p = S.plan, done = p.rocks.filter(r => r.done).length;
+  const gopts = id => `<option value="">Tanlanmagan</option>${S.goals.map(g => `<option value="${esc(g.id)}"${g.id === id ? ' selected' : ''}>${esc(g.title || 'Nomsiz maqsad')}</option>`).join('')}`;
+  const num = (k, v, l, step) => `<input type="number" min="0" step="${step}" inputmode="decimal" value="${+v || 0}" data-k="${k}" data-num aria-label="${l}">`;
+  return `<h2>1-3-5 yillik reja</h2><p class="note">Uzoqdan yaqinga yozing: avval 5 yil, keyin 3 yil, keyin 1 yil, oxirida shu 12 hafta. Har pogʻona yuqoridagisining bir qismi.</p>
+  <div class="panel" style="margin:14px 0 16px"><h3>5 yil: uch xil yoʻl</h3><p class="note">Uchalasini ham yozing, keyin bittasini tanlang.</p>
+    <div class="cards" style="align-items:end">${SC.map(([n, q], i) => `<div><label for="sc${i}">${n}: ${q}</label><textarea id="sc${i}" data-k="plan.scen.${i}" style="min-height:110px">${esc(p.scen[i])}</textarea></div>`).join('')}</div>
+    <div style="max-width:320px;margin-top:10px"><label for="pick">Tanlagan yoʻlim</label><select id="pick" data-k="plan.pick" data-num>${SC.map(([n], i) => `<option value="${i}"${i === p.pick ? ' selected' : ''}>${n}</option>`).join('')}</select></div></div>
+  <div class="panel" style="margin-bottom:16px"><h3>Zanjir: 5 → 3 → 1 yil</h3>
+    <div class="scroll"><table class="t stack"><thead><tr><th>Ufq</th><th style="width:45%">Asosiy natija</th><th class="num">Oylik daromad</th><th class="num">Jamgʻarma, %</th><th class="num">Kapital</th></tr></thead><tbody>
+    ${p.h.map((h, i) => `<tr><td data-l="Ufq"><b style="white-space:nowrap">${h.y} yil</b></td><td data-l="Asosiy natija"><input type="text" value="${esc(h.res)}" data-k="plan.h.${i}.res" aria-label="${h.y} yil: asosiy natija" style="min-width:16em"></td>
+      <td class="num" data-l="Oylik daromad">${num(`plan.h.${i}.inc`, h.inc, `${h.y} yil: oylik daromad`, 100000)}</td><td class="num" data-l="Jamgʻarma, %">${num(`plan.h.${i}.rate`, h.rate, `${h.y} yil: jamgʻarma ulushi`, 1)}</td><td class="num" data-l="Kapital">${num(`plan.h.${i}.cap`, h.cap, `${h.y} yil: kapital`, 1000000)}</td></tr>`).join('')}
+    </tbody></table></div><p class="note" style="margin-top:8px">Kapital: jamgʻarma va investitsiyalar yigʻindisi, soʻmda. “Moliyaviy erkinlik” boʻlimi shu raqamlarni hozirgi surʼatingiz bilan solishtiradi.</p></div>
+  <div class="panel" style="margin-bottom:16px"><div class="row" style="justify-content:space-between"><div><h3>Orzular roʻyxati</h3><p class="note">Hammasini yozing, hatto mashinaning markasigacha. Keyin har biriga ustuvorlik, narx va yil qoʻying.</p></div><button type="button" class="pri" data-act="addDream">Orzu qoʻshish</button></div>
+    ${abcKey()}
+    ${S.dreams.length ? `<div class="scroll"><table class="t stack"><thead><tr><th></th><th>Orzu</th><th>Izoh</th><th>ABC</th><th class="num">Narx</th><th class="num">Yil</th><th></th></tr></thead><tbody>
+    ${S.dreams.map((d, i) => `<tr><td><input type="checkbox" ${d.done ? 'checked' : ''} data-k="dreams.${i}.done" data-bool aria-label="Amalga oshdi"></td><td data-l="Orzu"><input type="text" value="${esc(d.t)}" data-k="dreams.${i}.t" aria-label="Orzu"></td><td data-l="Izoh"><input type="text" value="${esc(d.note)}" data-k="dreams.${i}.note" aria-label="Izoh"></td>
+      <td data-l="ABC">${abcSel(`dreams.${i}.abc`, d.abc)}</td><td class="num" data-l="Narx">${num(`dreams.${i}.cost`, d.cost, 'Narx', 1000000)}</td><td class="num" data-l="Yil"><input type="number" min="${Y0}" max="${Y0 + 30}" step="1" value="${+d.year || Y0 + 1}" data-k="dreams.${i}.year" data-num aria-label="Yil" style="min-width:5.5em"></td>
+      <td style="white-space:nowrap">${gcBtn('dream', i)}<button type="button" class="ghost" data-act="delDream" data-i="${i}" aria-label="Oʻchirish">×</button></td></tr>`).join('')}</tbody></table></div>` : '<p>Hali orzu yoʻq.</p>'}
+    <div id="dreamSum">${dreamSummary()}</div></div>
+  <div class="panel"><div class="row" style="justify-content:space-between"><div><h3>Shu 12 haftaning toshlari</h3><p class="note">Har yillik maqsaddan shu chorakka tushadigan 1–3 ta ish va har hafta takrorlanadigan harakat.</p></div>
+    <div class="row"><span class="pct">${done} / ${p.rocks.length}</span><button type="button" class="pri" data-act="addRock">Tosh qoʻshish</button></div></div>
+    ${p.rocks.length ? `<div class="scroll"><table class="t stack"><thead><tr><th></th><th>Tosh: 12 haftada nima tayyor boʻladi</th><th>Yillik maqsad</th><th>Haftalik harakat</th><th></th></tr></thead><tbody>
+    ${p.rocks.map((r, i) => `<tr><td><input type="checkbox" ${r.done ? 'checked' : ''} data-k="plan.rocks.${i}.done" data-bool aria-label="Bajarildi"></td><td data-l="Tosh"><input type="text" value="${esc(r.t)}" data-k="plan.rocks.${i}.t" aria-label="Tosh"></td>
+      <td data-l="Maqsad"><select data-k="plan.rocks.${i}.goal" aria-label="Yillik maqsad">${gopts(r.goal)}</select></td><td data-l="Harakat"><input type="text" value="${esc(r.lead)}" data-k="plan.rocks.${i}.lead" aria-label="Haftalik harakat"></td>
+      <td><button type="button" class="ghost" data-act="delRock" data-i="${i}" aria-label="Oʻchirish">×</button></td></tr>`).join('')}</tbody></table></div>` : '<p>Hali tosh yoʻq. Avval “Maqsadlar”ni yozing, keyin har biridan shu chorakka bir ish tanlang.</p>'}</div>`;
+}
+
+const dreamCost = h => S.dreams.filter(d => !d.done && +d.year && +d.year <= Y0 + h).reduce((t, d) => t + (+d.cost || 0), 0);
+function dreamSummary() {
+  if (!S.dreams.length) return '';
+  const by = l => S.dreams.filter(d => !d.done && (d.abc || '') === l).reduce((t, d) => t + (+d.cost || 0), 0);
+  return `<table class="t" style="margin-top:12px"><thead><tr><th>Ufq</th><th class="num">Orzular narxi</th><th class="num">Kapital rejasi</th></tr></thead><tbody>
+    ${[1, 3, 5].map(h => { const c = dreamCost(h), cap = +(S.plan.h.find(x => x.y === h) || {}).cap || 0; return `<tr><td>${h} yil, ${Y0 + h} gacha</td><td class="num" style="color:${c > cap ? 'var(--mag)' : 'var(--ok)'}">${short(c)}</td><td class="num">${short(cap)}</td></tr>`; }).join('')}</tbody></table>
+    <p class="note" style="margin-top:6px">A: ${short(by('A'))}; B: ${short(by('B'))}; C: ${short(by('C'))}; D: ${short(by('D'))}. Orzular kapital rejasidan katta boʻlsa: yo rejani oshiring, yo C va D orzularni keyinga suring.</p>`;
+}
+
+/* ---------- Oila va umr ---------- */
+const SEASON = [[25, 'Bahor'], [45, 'Yoz'], [65, 'Kuz'], [200, 'Qish']];
+const season = age => SEASON.findIndex(([m]) => age < m);
+function sinking() {
+  const m = new Date().getMonth();
+  return S.events.filter(e => +e.cost > 0 && +e.year >= Y0).map(e => { const months = Math.max(1, (+e.year - Y0) * 12 + 6 - m); return { ...e, months, per: +e.cost / months }; }).sort((a, b) => a.year - b.year);
+}
+function umrGrid() {
+  const yrs = Array.from({ length: 16 }, (_, i) => Y0 + i);
+  if (!S.family.length) return '<p>Avval oila aʼzolarini qoʻshing.</p>';
+  return `<div class="scroll"><table class="t ug"><thead><tr><th>Ism</th>${yrs.map(y => `<th>${y}</th>`).join('')}</tr></thead><tbody>
+    ${S.family.map(f => `<tr><td><b>${esc(f.name) || '—'}</b></td>${yrs.map(y => { const age = y - (+f.born || y), ev = S.events.filter(e => e.who === f.id && +e.year === y); return `<td class="s${season(age)}${ev.length ? ' ev' : ''}"${ev.length ? ` title="${esc(ev.map(e => e.t).join(', '))}"` : ''}>${+f.born ? age : ''}</td>`; }).join('')}</tr>`).join('')}
+    </tbody></table></div>
+    <div class="key" style="margin-top:8px">${SEASON.map(([m, n], i) => `<span><i class="s${i}"></i>${n}${i < 3 ? `: ${m} yoshgacha` : ''}</span>`).join('')}<span><i style="outline:2px solid var(--mag);outline-offset:-2px"></i>Katta xarajat</span></div>`;
+}
+function evtSummary() {
+  const k = sinking(), tot = k.reduce((t, e) => t + e.per, 0), who = id => (S.family.find(f => f.id === id) || {}).name || 'Oila', sv = budgetNums().sv;
+  if (!k.length) return '<p class="note">Kelajakdagi katta xarajatlarni yozing: maktab, kontrakt, toʻy, umra, davolanish.</p>';
+  return `<div class="figs"><div><b>${fmt(tot)}</b><span>oyiga oldindan ajratish kerak, soʻm</span></div><div><b style="color:${sv >= tot ? 'var(--ok)' : 'var(--mag)'}">${fmt(sv)}</b><span>hozir oyiga jamgʻaryapsiz</span></div></div>
+    <ol class="lst">${k.map(e => `<li><b>${e.year}</b>, ${esc(who(e.who))}: ${esc(e.t) || '—'}. ${short(+e.cost)} → oyiga ${short(e.per)} (${e.months} oy)</li>`).join('')}</ol>
+    <p class="note" style="margin-top:8px">Hisob: xarajat ÷ shu yil oʻrtasigacha qolgan oylar. Bu pul favqulodda fonddan alohida turadi. Narxlar oshib boradi, shuning uchun summani har yili yangilang.</p>`;
+}
+function viewUmr() {
+  const opts = id => `<option value="">Oila</option>${S.family.map(f => `<option value="${esc(f.id)}"${f.id === id ? ' selected' : ''}>${esc(f.name) || '—'}</option>`).join('')}`;
+  return `<h2>Oila va umr</h2><p class="note">Oila aʼzolarining yoshini yil-yil koʻring. Kelayotgan katta xarajatlar oldindan koʻrinsa, ularga hozirdan oz-ozdan jamgʻarasiz va qarzga kirmaysiz.</p>
+  <div class="panel" style="margin:14px 0 16px"><h3>Umr kalendari</h3><div id="umrGrid">${umrGrid()}</div></div>
+  <div class="grid2"><div>
+    <div class="panel" style="margin-bottom:16px"><h3>Oila aʼzolari</h3><div class="scroll"><table class="t stack"><thead><tr><th>Ism</th><th class="num">Tugʻilgan yil</th><th></th></tr></thead><tbody>
+      ${S.family.map((f, i) => `<tr><td data-l="Ism"><input type="text" value="${esc(f.name)}" data-k="family.${i}.name" aria-label="Ism"></td><td class="num" data-l="Tugʻilgan yil"><input type="number" min="1920" max="${Y0}" step="1" value="${+f.born || ''}" data-k="family.${i}.born" data-num aria-label="Tugʻilgan yil" style="min-width:6em"></td><td><button type="button" class="ghost" data-act="delFam" data-i="${i}" aria-label="Oʻchirish">×</button></td></tr>`).join('')}
+      </tbody></table></div><button type="button" data-act="addFam" style="margin-top:8px">Aʼzo qoʻshish</button></div>
+  </div><div class="panel"><h3>Oldindan jamgʻarish</h3><div id="evtSum">${evtSummary()}</div></div></div>
+    <div class="panel" style="margin-top:16px"><h3>Katta xarajatlar</h3><div class="scroll"><table class="t stack"><thead><tr><th class="num">Yil</th><th>Kim</th><th>Nima</th><th class="num">Narx</th><th></th></tr></thead><tbody>
+      ${S.events.map((e, i) => `<tr><td class="num" data-l="Yil"><input type="number" min="${Y0}" max="${Y0 + 40}" step="1" value="${+e.year || Y0 + 1}" data-k="events.${i}.year" data-num aria-label="Yil" style="min-width:5.5em"></td><td data-l="Kim"><select data-k="events.${i}.who" aria-label="Kim">${opts(e.who)}</select></td>
+        <td data-l="Nima"><input type="text" value="${esc(e.t)}" data-k="events.${i}.t" aria-label="Nima"></td><td class="num" data-l="Narx"><input type="number" min="0" step="1000000" inputmode="numeric" value="${+e.cost || 0}" data-k="events.${i}.cost" data-num aria-label="Narx"></td>
+        <td style="white-space:nowrap">${gcBtn('evt', i)}<button type="button" class="ghost" data-act="delEvt" data-i="${i}" aria-label="Oʻchirish">×</button></td></tr>`).join('')}
+      </tbody></table></div><button type="button" data-act="addEvt" style="margin-top:8px">Xarajat qoʻshish</button></div>`;
+}
+
+/* ---------- Moliyaviy erkinlik ---------- */
+const AT = [['f', 'Fond: naqd, omonat'], ['i', 'Investitsiya'], ['p', 'Shaxsiy mulk']];
+const short = n => { const a = Math.abs(n), f = d => (n / d).toFixed(1).replace('.', ','); return a >= 1e9 ? `${f(1e9)} mlrd` : a >= 1e6 ? `${f(1e6)} mln` : fmt(n); };
+function finNums() {
+  const f = S.fin, sum = (a, k) => a.reduce((t, x) => t + (+x[k] || 0), 0), b = budgetNums();
+  const fund = sum(f.assets.filter(x => x.type === 'f'), 'amt'), cap = fund + sum(f.assets.filter(x => x.type === 'i'), 'amt');
+  const exp = Math.max(0, b.fact - b.sv), r = Math.max(0, +f.ret || 0) / 100, wd = (+f.wd || 4) / 100, s = b.sv * 12, fi = exp * 12 / wd;
+  const fv = n => r ? cap * (1 + r) ** n + s * ((1 + r) ** n - 1) / r : cap + s * n;
+  let years = null;
+  if (exp > 0) {
+    if (cap >= fi) years = 0;
+    else if (r > 0 && s + cap * r > 0) years = Math.log((fi * r + s) / (cap * r + s)) / Math.log(1 + r);
+    else if (s > 0) years = (fi - cap) / s;
+  }
+  const rateYears = p => { const need = (100 - p) / wd; return r ? Math.log(1 + need * r / p) / Math.log(1 + r) : need / p; };
+  return { fund, cap, worth: sum(f.assets, 'amt') - sum(f.debts, 'amt'), exp, s, fi, fv, years, rateYears, months: exp ? fund / exp : 0, cover: exp ? (+f.passive || 0) / exp * 100 : 0, rate: b.rate };
+}
+function finSummary() {
+  const n = finNums(), f = S.fin, need = +f.fundM || 6;
+  const lv = [['Barqarorlik', 'Xarajat daromaddan kam, har oy jamgʻarma bor', n.rate > 0], ['Yostiq', '1 oylik xarajatga teng fond', n.months >= 1], ['Himoya', `${need} oylik favqulodda fond`, n.months >= need],
+    ['Yarim mustaqillik', 'Passiv daromad xarajatning yarmini qoplaydi', n.cover >= 50], ['Moliyaviy erkinlik', 'Passiv daromad barcha xarajatni qoplaydi', n.cover >= 100]];
+  const at = lv.findIndex(l => !l[2]), now = at < 0 ? lv.length : at;
+  const ds = f.debts.filter(d => +d.amt > 0), snow = [...ds].sort((a, b) => a.amt - b.amt)[0], aval = [...ds].sort((a, b) => b.rate - a.rate)[0];
+  const hist = [...f.hist].sort((a, b) => a.m.localeCompare(b.m)), hmax = Math.max(1, ...hist.map(x => x.worth));
+  const near = [10, 20, 30, 40, 50, 60, 70].reduce((a, p) => Math.abs(p - n.rate) < Math.abs(a - n.rate) ? p : a, 10);
+  return `<div class="figs"><div><b>${short(n.worth)}</b><span>sof boylik, soʻm</span></div>
+    <div><b style="color:${n.months >= need ? 'var(--ok)' : 'var(--mag)'}">${n.months.toFixed(1).replace('.', ',')} oy</b><span>favqulodda fond, maqsad ${need} oy</span></div>
+    <div><b>${short(n.fi)}</b><span>erkinlik raqami, soʻm</span></div>
+    <div><b>${n.years === null ? '—' : n.years === 0 ? 'Yetdingiz' : `${n.years.toFixed(1).replace('.', ',')} yil`}</b><span>erkinlikkacha, hozirgi surʼatda</span></div></div>
+    ${n.exp ? `<p class="note">“Byudjet”dan olindi: oylik xarajat ${fmt(n.exp)}, oylik jamgʻarma ${fmt(n.s / 12)} soʻm. Erkinlik raqami = yillik xarajat ÷ ${+f.wd || 4}%. Investitsiya uchun kapital hozir ${short(n.cap)} soʻm.</p>` : '<p class="note">Avval “Byudjet”ni toʻldiring: hisob oylik xarajat va jamgʻarmadan olinadi.</p>'}
+    <h3>Bosqichlar</h3><ol class="lad">${lv.map(([t, d], i) => `<li class="${i < now ? 'ok' : i === now ? 'now' : ''}"><span><b>${t}</b>${d}</span></li>`).join('')}</ol>
+    <h3>1, 3, 5 yildan keyin kapital</h3><table class="t"><thead><tr><th>Ufq</th><th class="num">Reja</th><th class="num">Prognoz</th><th class="num">Farq</th><th class="num">Orzular</th></tr></thead><tbody>
+    ${[1, 3, 5].map(y => { const t = +(S.plan.h.find(h => h.y === y) || {}).cap || 0, v = n.fv(y), d = v - t; return `<tr><td>${y} yil</td><td class="num">${short(t)}</td><td class="num">${short(v)}</td><td class="num" style="color:${d >= 0 ? 'var(--ok)' : 'var(--mag)'}">${d >= 0 ? '+' : '−'}${short(Math.abs(d))}</td><td class="num">${short(dreamCost(y))}</td></tr>`; }).join('')}</tbody></table>
+    <p class="note" style="margin-top:6px">Reja va orzular “1-3-5 reja”dan olinadi. Prognoz: hozirgi kapital va oylik jamgʻarma shu surʼatda davom etsa.</p>
+    ${ds.length ? `<h3>Qarzni yopish tartibi</h3><p>Eng kichik qarzdan boshlash: avval “${esc(snow.name)}”. Tez gʻalaba beradi.<br>Eng qimmat qarzdan boshlash: avval “${esc(aval.name)}” (${+aval.rate || 0}%). Kamroq foiz toʻlaysiz.</p><p class="note">Qolgan qarzlarga eng kam toʻlov, boʻshagan pul navbatdagisiga oʻtadi.</p>` : ''}
+    <h3>Jamgʻarma ulushi va erkinlikkacha yillar</h3><table class="t"><thead><tr><th>Jamgʻarma ulushi</th>${[10, 20, 30, 40, 50, 60, 70].map(p => `<th class="num">${p}%</th>`).join('')}</tr></thead><tbody><tr><td>Yil</td>${[10, 20, 30, 40, 50, 60, 70].map(p => `<td class="num"${p === near && n.rate > 0 ? ' style="font-weight:800;color:var(--mag)"' : ''}>${Math.round(n.rateYears(p))}</td>`).join('')}</tr></tbody></table>
+    <p class="note" style="margin-top:6px">Noldan boshlaganda. Sizning ulushingiz: ${n.rate.toFixed(1)}%.</p>
+    ${hist.length ? `<h3>Sof boylik tarixi</h3>${hist.map(x => `<div class="gap"><span>${esc(x.m)}</span><div class="bar"><span style="width:${Math.max(0, x.worth) / hmax * 100}%"></span></div><span class="n">${short(x.worth)}</span></div>`).join('')}` : ''}
+    <p class="note" style="margin-top:14px">Bu taxminiy hisob. Daromadlilik va inflyatsiya oʻzgaradi, natija kafolat emas va investitsiya maslahati hisoblanmaydi.</p>`;
+}
+function viewFin() {
+  const f = S.fin, num = (k, v, l, step = 1000) => `<input type="number" min="0" step="${step}" inputmode="decimal" value="${+v || 0}" data-k="${k}" data-num aria-label="${l}">`;
+  const del = (p, i) => `<button type="button" class="ghost" data-act="delFin" data-p="${p}" data-i="${i}" aria-label="Oʻchirish">×</button>`;
+  return `<h2>Moliyaviy erkinlik</h2><p class="note">Moliyaviy erkinlik: kapitalingiz daromadi xarajatingizni qoplaydigan holat. Bu yerda qayerda turganingiz va qancha qolgani koʻrinadi.</p>
+  <div class="grid2" style="margin-top:14px"><div>
+    <div class="panel" style="margin-bottom:16px"><h3>Aktivlar: menda nima bor</h3><div class="scroll"><table class="t stack"><thead><tr><th>Nomi</th><th>Turi</th><th class="num">Qiymati</th><th></th></tr></thead><tbody>
+      ${f.assets.map((x, i) => `<tr><td data-l="Nomi"><input type="text" value="${esc(x.name)}" data-k="fin.assets.${i}.name" aria-label="Nomi"></td><td data-l="Turi"><select data-k="fin.assets.${i}.type" aria-label="Turi">${AT.map(([v, t]) => `<option value="${v}"${v === x.type ? ' selected' : ''}>${t}</option>`).join('')}</select></td><td class="num" data-l="Qiymati">${num(`fin.assets.${i}.amt`, x.amt, 'Qiymati')}</td><td>${del('assets', i)}</td></tr>`).join('')}
+      </tbody></table></div><button type="button" data-act="addFin" data-p="assets" style="margin-top:8px">Aktiv qoʻshish</button>
+      <p class="note" style="margin-top:8px">Fond favqulodda holat uchun. Investitsiya daromad keltiradi. Shaxsiy mulk (uy, mashina) sof boylikka kiradi, lekin erkinlik hisobiga kirmaydi.</p></div>
+    <div class="panel" style="margin-bottom:16px"><h3>Qarzlar</h3><div class="scroll"><table class="t stack"><thead><tr><th>Nomi</th><th class="num">Qoldiq</th><th class="num">Yillik foiz, %</th><th class="num">Oylik toʻlov</th><th></th></tr></thead><tbody>
+      ${f.debts.map((x, i) => `<tr><td data-l="Nomi"><input type="text" value="${esc(x.name)}" data-k="fin.debts.${i}.name" aria-label="Nomi"></td><td class="num" data-l="Qoldiq">${num(`fin.debts.${i}.amt`, x.amt, 'Qoldiq')}</td><td class="num" data-l="Yillik foiz, %">${num(`fin.debts.${i}.rate`, x.rate, 'Yillik foiz', 0.5)}</td><td class="num" data-l="Oylik toʻlov">${num(`fin.debts.${i}.pay`, x.pay, 'Oylik toʻlov')}</td><td>${del('debts', i)}</td></tr>`).join('')}
+      </tbody></table></div><button type="button" data-act="addFin" data-p="debts" style="margin-top:8px">Qarz qoʻshish</button></div>
+    <div class="panel goal"><h3>Hisob sozlamalari</h3>
+      <div class="two"><div><label for="fp">Passiv daromad, oyiga</label>${num('fin.passive', f.passive, 'Passiv daromad').replace('<input', '<input id="fp"')}</div>
+        <div><label for="fm">Favqulodda fond maqsadi, oy</label>${num('fin.fundM', f.fundM, 'Fond maqsadi', 1).replace('<input', '<input id="fm"')}</div></div>
+      <div class="two"><div><label for="fr">Real daromadlilik, yiliga %</label>${num('fin.ret', f.ret, 'Real daromadlilik', 0.5).replace('<input', '<input id="fr"')}</div>
+        <div><label for="fw">Kapitaldan yiliga yechish, %</label>${num('fin.wd', f.wd, 'Yechish ulushi', 0.5).replace('<input', '<input id="fw"')}</div></div>
+      <p class="note">Real daromadlilik: inflyatsiyadan yuqori qismi. Ehtiyotkor hisob uchun 3–5%. Yechish ulushi 4% boʻlsa, erkinlik raqami yillik xarajatning 25 barobari.</p>
+      <div><button type="button" data-act="snap">Shu oyning sof boyligini yozib qoʻyish</button></div></div>
+  </div><div class="panel" id="finSum">${finSummary()}</div></div>`;
+}
+
+/* ---------- Haftalik tahlil ---------- */
+function viewReview() {
+  const list = [...S.reviews].sort((a, b) => b.date.localeCompare(a.date));
+  return `<div class="grid2"><form class="panel" id="revForm"><h2>Haftalik tahlil</h2><p class="note">Har yakshanba 30 daqiqa. Halol yozing: bu faqat siz uchun.</p>
+      <div class="row" style="flex-wrap:nowrap"><div style="flex:1"><label for="rd">Sana</label><input id="rd" type="date" value="${today()}" required></div>
+      <div style="flex:1"><label for="rs">Haftaga baho: <b id="rsv">7</b> / 10</label><input id="rs" type="range" min="1" max="10" value="7"></div></div>
+      ${QS.map(([k, q]) => `<div style="margin-top:10px"><label for="r_${k}">${q}</label><textarea id="r_${k}"></textarea></div>`).join('')}
+      <button type="submit" class="pri" style="margin-top:12px">Tahlilni saqlash</button></form>
+    <div class="panel"><h3>Oldingi tahlillar</h3>${list.length ? list.map(r => `<div class="rv"><div class="row" style="justify-content:space-between"><b>${esc(r.date)} · baho ${esc(r.score)}/10</b><button type="button" class="ghost" data-act="delRev" data-id="${esc(r.id)}">Oʻchirish</button></div>
+      <dl>${QS.map(([k, q]) => `<dt>${q}</dt><dd>${esc(r[k]) || '—'}</dd>`).join('')}</dl></div>`).join('') : '<p>Hali tahlil yoʻq.</p>'}</div></div>`;
+}
+
+/* ---------- Router ---------- */
+const VIEWS = { gildirak: viewWheel, reja: viewPlan, umr: viewUmr, maqsadlar: viewGoals, erkinlik: viewFin, hafta: viewWeek, odatlar: viewHabits, byudjet: viewBudget, tahlil: viewReview, dastur: null };
+function current() { const h = location.hash.slice(1); return h in VIEWS ? h : 'gildirak'; }
+function render() {
+  const v = current();
+  document.querySelectorAll('#tabs a').forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === `#${v}`));
+  $('#dasturView').hidden = v !== 'dastur';
+  $('#view').hidden = v === 'dastur';
+  $('#sampleNote').hidden = !S.sample || v === 'dastur';
+  if (v === 'dastur') return;
+  $('#view').innerHTML = VIEWS[v]();
+  const s = $('#wheelSvg');
+  ro.disconnect();
+  if (s) ro.observe(s);
+}
+window.addEventListener('hashchange', render);
+
+/* ---------- Events ---------- */
+const view = $('#view');
+view.addEventListener('input', e => {
+  const el = e.target, k = el.dataset.k; if (!k) return;
+  const val = el.dataset.bool !== undefined ? el.checked : el.dataset.num !== undefined ? Number(el.value) : el.value;
+  setPath(k, val); S.sample = false; save();
+  const m = k.match(/^wheel\.(\d)\.(a|b)$/);
+  if (m) { $(`#v${m[2]}${m[1]}`).textContent = val; drawWheel(); }
+  const g = k.match(/^goals\.(\d+)\.progress$/);
+  if (g) { $(`#gp${g[1]}`).textContent = `${val}%`; $(`#gb${g[1]}`).style.width = `${val}%`; }
+  if (k.startsWith('budget.') && k !== 'budget.month') $('#budgetSum').innerHTML = budgetSummary();
+  if (k.startsWith('fin.')) $('#finSum').innerHTML = finSummary();
+  if ((k.startsWith('dreams.') || k.startsWith('plan.h')) && $('#dreamSum')) $('#dreamSum').innerHTML = dreamSummary();
+  if (k.startsWith('family.') || k.startsWith('events.')) { $('#umrGrid').innerHTML = umrGrid(); $('#evtSum').innerHTML = evtSummary(); }
+});
+view.addEventListener('change', e => {
+  const k = e.target.dataset.k || '';
+  if (e.target.dataset.bool !== undefined || k === 'habitMonth') render();
+});
+view.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const { act, i, p } = b.dataset;
+  if (act === 'gcal') { const c = calItem(b.dataset.g, i, p); if (!c.title.replace(/^.*?: /, '').trim()) { $('#status').textContent = 'Avval matnni yozing'; return; } window.open(gcalUrl(c), '_blank', 'noopener'); return; }
+  if (act === 'addGoal') S.goals.push({ id: uid(), area: 'salomatlik', title: '', measure: '', deadline: `${new Date().getFullYear() + 1}-12-31`, why: '', first: '', obst: '', progress: 0 });
+  if (act === 'delGoal') S.goals.splice(+i, 1);
+  if (act === 'delTask') { const ks = p.split('.'); let o = S; ks.forEach(k => { o = o[k]; }); if (p === 'week.top') o[+i] = { t: '', done: false }; else o.splice(+i, 1); }
+  if (act === 'newWeek') { S.week.start = monday(); S.week.top = S.week.top.filter(t => t.t && !t.done).concat([{ t: '', done: false }, { t: '', done: false }, { t: '', done: false }]).slice(0, 3); S.week.days = DAYS.map(() => []); }
+  if (act === 'delHabit') S.habits.splice(+i, 1);
+  if (act === 'mark') {
+    const key = `${S.habitMonth}|${b.dataset.h}`, d = +b.dataset.d, arr = S.marks[key] || [];
+    S.marks[key] = arr.includes(d) ? arr.filter(x => x !== d) : [...arr, d];
+  }
+  if (act === 'addRow') S.budget[p].push(p === 'income' ? { id: uid(), name: '', amt: 0 } : { id: uid(), name: '', plan: 0, fact: 0 });
+  if (act === 'delRow') S.budget[p].splice(+i, 1);
+  if (act === 'delRev') S.reviews = S.reviews.filter(r => r.id !== b.dataset.id);
+  if (act === 'addRock') S.plan.rocks.push({ id: uid(), t: '', goal: '', lead: '', done: false });
+  if (act === 'delRock') S.plan.rocks.splice(+i, 1);
+  if (act === 'addFin') S.fin[p].push(p === 'assets' ? { id: uid(), name: '', type: 'f', amt: 0 } : { id: uid(), name: '', amt: 0, rate: 0, pay: 0 });
+  if (act === 'delFin') S.fin[p].splice(+i, 1);
+  if (act === 'addDream') S.dreams.push({ id: uid(), t: '', note: '', abc: '', cost: 0, year: Y0 + 1, done: false });
+  if (act === 'delDream') S.dreams.splice(+i, 1);
+  if (act === 'addFam') S.family.push({ id: uid(), name: '', born: 0 });
+  if (act === 'delFam') { const id = S.family[+i].id; S.family.splice(+i, 1); S.events.forEach(e => { if (e.who === id) e.who = ''; }); }
+  if (act === 'addEvt') S.events.push({ id: uid(), year: Y0 + 1, who: '', t: '', cost: 0 });
+  if (act === 'delEvt') S.events.splice(+i, 1);
+  if (act === 'abc') { let o = S; p.split('.').forEach(k => { o = o[k]; }); const L = ['', 'A', 'B', 'C', 'D']; o[+i].abc = L[(L.indexOf(o[+i].abc || '') + 1) % L.length]; }
+  if (act === 'snap') { const m = thisMonth(); S.fin.hist = S.fin.hist.filter(x => x.m !== m).concat({ m, worth: finNums().worth }); }
+  save(); render();
+});
+view.addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target;
+  if (f.dataset.add !== undefined) {
+    const inp = f.querySelector('input'); if (!inp.value.trim()) return;
+    S.week.days[+f.dataset.add].push({ t: inp.value.trim(), done: false });
+  }
+  if (f.id === 'addHabit') {
+    const inp = f.querySelector('input'); if (!inp.value.trim()) return;
+    S.habits.push({ id: uid(), name: inp.value.trim() });
+  }
+  if (f.id === 'revForm') {
+    const r = { id: uid(), date: $('#rd').value || today(), score: Number($('#rs').value) };
+    QS.forEach(([k]) => { r[k] = $(`#r_${k}`).value.trim(); });
+    S.reviews.push(r);
+  }
+  save(); render();
+});
+view.addEventListener('input', e => { if (e.target.id === 'rs') $('#rsv').textContent = e.target.value; });
+
+/* ---------- Taqvim ---------- */
+function calItem(g, i, p) {
+  if (g === 'task') {
+    const t = p === 'week.top' ? S.week.top[+i] : S.week.days[+p.split('.')[2]][+i];
+    const date = p === 'week.top' ? S.week.start : addDays(S.week.start, +p.split('.')[2]);
+    return { title: `${p === 'week.top' ? 'Asosiy ish: ' : ''}${t.abc ? `[${t.abc}] ` : ''}${t.t}`, date, details: 'Hayot kompasi: haftalik reja' };
+  }
+  if (g === 'goal') { const x = S.goals[+i]; return { title: `Maqsad muddati: ${x.title}`, date: x.deadline, details: `Oʻlchov: ${x.measure || '—'}` }; }
+  if (g === 'dream') { const x = S.dreams[+i]; return { title: `Orzu: ${x.t}`, date: `${x.year}-12-01`, details: `${x.note ? `${x.note}. ` : ''}Narx: ${fmt(+x.cost || 0)} soʻm` }; }
+  const x = S.events[+i], k = sinking().find(e => e.id === x.id), who = (S.family.find(f => f.id === x.who) || {}).name || 'Oila';
+  return { title: `${who}: ${x.t}`, date: `${x.year}-06-01`, details: `Narx: ${fmt(+x.cost || 0)} soʻm.${k ? ` Oyiga ${fmt(Math.round(k.per))} soʻm oldindan jamgʻariladi.` : ''}` };
+}
+function gcalUrl({ title, date, details }) {
+  const d = (date || today()).replaceAll('-', ''), n = addDays(date || today(), 1).replaceAll('-', '');
+  return `https://calendar.google.com/calendar/render?${new URLSearchParams({ action: 'TEMPLATE', text: title, dates: `${d}/${n}`, details })}`;
+}
+function buildIcs() {
+  const esc2 = v => String(v ?? '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+  const enc = new TextEncoder();
+  const fold = l => { const out = []; let cur = ''; for (const ch of l) { if (enc.encode(cur + ch).length > 73) { out.push(cur); cur = ` ${ch}`; } else cur += ch; } out.push(cur); return out.join('\r\n'); };
+  const stamp = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
+  const ev = [];
+  const add = (uid, title, start, opt = {}) => {
+    const allDay = start.length === 10, ds = start.replace(/[-:]/g, '');
+    const L = ['BEGIN:VEVENT', `UID:${uid}@hayot-kompasi`, `DTSTAMP:${stamp}`, `SUMMARY:${esc2(title)}`];
+    if (allDay) L.push(`DTSTART;VALUE=DATE:${ds}`, `DTEND;VALUE=DATE:${addDays(start, 1).replaceAll('-', '')}`);
+    else L.push(`DTSTART:${ds}`, `DURATION:${opt.dur || 'PT30M'}`);
+    if (opt.rrule) L.push(`RRULE:${opt.rrule}`);
+    if (opt.details) L.push(`DESCRIPTION:${esc2(opt.details)}`);
+    if (opt.alarm) L.push('BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${esc2(title)}`, `TRIGGER:${opt.alarm}`, 'END:VALARM');
+    L.push('END:VEVENT'); ev.push(L.map(fold).join('\r\n'));
+  };
+  const t0 = today(), dow = (new Date().getDay() + 6) % 7;
+  const sunday = addDays(t0, 6 - dow), lastDay = (() => { const d = new Date(); return ymd(new Date(d.getFullYear(), d.getMonth() + 1, 0)); })();
+  const q = new Date(); const qStart = ymd(new Date(q.getFullYear(), Math.floor(q.getMonth() / 3) * 3 + 3, 1));
+  add('rit-hafta', 'Haftalik tahlil va yangi hafta rejasi', `${sunday}T20:00:00`, { rrule: 'FREQ=WEEKLY;BYDAY=SU', details: 'Toshlar boʻyicha ball, 3 ta asosiy ish, ABC.', alarm: '-PT10M' });
+  if (S.habits.length) add('rit-odat', 'Odatlarni belgilash', `${t0}T21:30:00`, { rrule: 'FREQ=DAILY', dur: 'PT10M', details: S.habits.map(h => h.name).filter(Boolean).join(', '), alarm: 'PT0M' });
+  add('rit-oy', 'Byudjetni yopish va sof boylikni yozish', `${lastDay}T19:00:00`, { rrule: 'FREQ=MONTHLY;BYMONTHDAY=-1', dur: 'PT45M', alarm: '-PT30M' });
+  add('rit-chorak', 'Chorak yakuni: yangi 12 haftalik toshlar', `${qStart}T10:00:00`, { rrule: 'FREQ=MONTHLY;INTERVAL=3', dur: 'PT1H', alarm: '-P1D' });
+  S.week.top.forEach((t, i) => { if (t.t && !t.done) { const c = calItem('task', i, 'week.top'); add(`top-${S.week.start}-${i}`, c.title, c.date, { details: c.details }); } });
+  S.week.days.forEach((d, di) => d.forEach((t, i) => { if (t.t && !t.done) { const c = calItem('task', i, `week.days.${di}`); add(`day-${S.week.start}-${di}-${i}`, c.title, c.date, { details: c.details }); } }));
+  S.goals.forEach((g, i) => { if (g.title && g.deadline) { const c = calItem('goal', i); add(`goal-${g.id}`, c.title, c.date, { details: c.details, alarm: '-P7D' }); } });
+  S.events.forEach((e, i) => { if (e.t && +e.year >= Y0) { const c = calItem('evt', i); add(`evt-${e.id}`, c.title, c.date, { details: c.details, alarm: '-P30D' }); } });
+  S.dreams.forEach((d, i) => { if (d.t && !d.done && +d.year >= Y0) { const c = calItem('dream', i); add(`dream-${d.id}`, c.title, c.date, { details: c.details }); } });
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Hayot kompasi//UZ', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:Hayot kompasi', ...ev, 'END:VCALENDAR'].join('\r\n') + '\r\n';
+}
+$('#icsBtn').addEventListener('click', () => {
+  const blob = new Blob([buildIcs()], { type: 'text/calendar' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = `hayot-kompasi-taqvim-${today()}.ics`;
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  $('#status').textContent = 'Taqvim fayli yuklab olindi';
+});
+
+/* ---------- Files and reset ---------- */
+$('#exportBtn').addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = `hayot-kompasi-${today()}.json`;
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  $('#status').textContent = 'Fayl yuklab olindi';
+});
+$('#importFile').addEventListener('change', async e => {
+  const file = e.target.files[0]; if (!file) return;
+  try {
+    const data = JSON.parse(await file.text());
+    if (!data || !Array.isArray(data.wheel) || data.wheel.length !== 8) throw new Error('shape');
+    S = { ...blank(), ...data }; save(); render();
+    $('#status').textContent = 'Fayldan ochildi';
+  } catch (err) { $('#status').textContent = 'Bu fayl Hayot kompasi fayli emas'; }
+  e.target.value = '';
+});
+function twoStep(btn, label, fn) {
+  btn.addEventListener('click', () => {
+    if (btn.dataset.armed) { delete btn.dataset.armed; btn.textContent = label; fn(); return; }
+    btn.dataset.armed = '1'; btn.textContent = 'Ishonchingiz komilmi? Yana bosing';
+    setTimeout(() => { if (btn.dataset.armed) { delete btn.dataset.armed; btn.textContent = label; } }, 4000);
+  });
+}
+twoStep($('#clearBtn'), 'Hammasini tozalash', () => { S = blank(); save(); render(); });
+twoStep($('#sampleBtn'), 'Namunani qaytarish', () => { S = sample(); save(); render(); });
+twoStep($('#bizBtn'), 'Biznes namunasi: ERP va saytlar', () => { S = sampleBiz(); save(); render(); });
+if (location.search.includes('namuna=biznes')) { S = sampleBiz(); render(); }
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
+
+render();
+}
+</script>
+</body>
+</html>
