@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hayot kompasi</title>
+<title>Goal OS</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#bfe3ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#123845" media="(prefers-color-scheme: dark)">
@@ -155,12 +155,88 @@ input[data-money]{text-align:right;font-variant-numeric:tabular-nums}
 .pill b{font-size:18px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
 .pill .bar{width:72px}
 .pill span.t2{font-size:13px;color:var(--mute)}
+/* ---------- goals list ---------- */
+.ring{--p:0;flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:conic-gradient(var(--mag) calc(var(--p)*1%),var(--line) 0)}
+.ring::before{content:"";grid-area:1/1;width:42px;height:42px;border-radius:50%;background:var(--panel)}
+.ring b{grid-area:1/1;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;z-index:1}
+.ring.big{width:84px;height:84px}
+.ring.big::before{width:68px;height:68px}
+.ring.big b{font-size:20px}
+.gsum{display:flex;align-items:center;gap:14px;margin-bottom:12px;padding:12px 14px}
+.gsum>div{display:grid}
+.glist{display:grid;gap:10px}
+.gl{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);min-height:76px}
+.gl:hover{border-color:var(--ink)}
+.gm{flex:1;min-width:0;display:grid;gap:6px}
+.gm>b{font-size:17px;line-height:1.25}
+.gi{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;color:var(--mute);font-weight:600}
+.gi>span{display:inline-flex;align-items:center;gap:6px;min-width:0;max-width:100%}
+.gi .ad{width:10px;height:10px;border-radius:50%;flex:none}
+.gi .calday{width:22px;height:24px;border-radius:5px;color:var(--ink);flex:none}
+.gi .calday small{font-size:7px;padding:1px 0}
+.gi .calday b{font-size:11px}
+.gi svg{width:16px;height:16px;flex:none}
+.gl .chev{color:var(--mute);flex:none}
+.gl .chev svg{width:20px;height:20px}
+.gdh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px}
+.back{display:inline-flex;align-items:center;gap:4px;border:0;background:transparent;font-weight:700;padding:8px 4px;color:var(--ink)}
+.back svg{width:20px;height:20px}
+.gtop{display:flex;gap:16px;align-items:center}
+.gtitle{font-size:18px;font-weight:700}
+.gdet{max-width:720px}
 /* ---------- calendar ---------- */
-.cnav{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.seg4{display:inline-grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
-.seg4 button{min-height:40px;border:0;border-radius:9px;background:transparent;color:var(--mute);font-size:14px;padding:6px 12px}
-.seg4 button[aria-pressed=true]{background:var(--panel);color:var(--ink);box-shadow:0 1px 3px #0002}
-.cnav .step .lbl{cursor:default}
+.ch{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.ch .step{flex:1;border:0;background:transparent;min-height:48px;justify-content:space-between}
+.ch .step .lbl{margin:0;font-size:22px;font-weight:800;min-width:0;flex:1;text-align:left;padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch .step .lbl{order:-1}
+.todayb{min-height:44px;width:44px;padding:0;display:grid;place-items:center;border-radius:10px}
+.todayb span{display:grid;place-items:center;width:26px;height:26px;border:2px solid currentColor;border-radius:6px;font-size:13px;font-weight:800}
+.seg6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;padding:3px;border:1px solid var(--line);border-radius:12px;background:var(--bg);margin-bottom:12px}
+.seg6 button{min-height:38px;border:0;border-radius:9px;background:transparent;color:var(--mute);font-size:14px;padding:4px 2px;white-space:nowrap}
+.seg6 button[aria-pressed=true]{background:var(--panel);color:var(--ink);box-shadow:0 1px 3px #0002}
+.ev{display:block;font-size:12px;line-height:1.25;padding:2px 5px;border-radius:5px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;text-align:left}
+.ev.done{opacity:.55;text-decoration:line-through}
+.ev.task,.blk.task{background:#3a7bbf}
+.ev.note,.blk.note{background:#18897a}
+.ev.goal,.blk.goal{background:#c42a6f}
+.ev.rit,.blk.rit{background:#2f7d4f}
+.ev.rev,.blk.rev{background:#a87812}
+.ev.debt,.blk.debt{background:#6e52b8}
+.kd{display:inline-block;width:8px;height:8px;border-radius:50%;flex:none}
+.kd.task{background:#3a7bbf}.kd.note{background:#18897a}.kd.goal{background:#c42a6f}.kd.rit{background:#2f7d4f}.kd.rev{background:#a87812}.kd.debt{background:#6e52b8}
+.mg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.mg .wd{text-align:center;font-size:13px;font-weight:700;color:var(--mute);padding:2px 0 6px}
+.mg button{min-height:104px;padding:4px 3px;border:0;border-radius:10px;background:var(--panel);display:flex;flex-direction:column;align-items:stretch;gap:2px;color:var(--ink);overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.mg button>b{align-self:center;display:grid;place-items:center;min-width:28px;height:28px;border-radius:14px;font-size:15px;margin-bottom:2px}
+.mg button.out{opacity:.45}
+.mg button.now>b{background:#8ab4f8;color:#0d1c24}
+.mg .more{font-size:11px;color:var(--mute);text-align:center}
+.tg{border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden}
+.tgh,.tga,.tgg{display:grid}
+.tgh{padding:6px 0 2px}
+.dhd{border:0;background:transparent;display:grid;justify-items:center;gap:2px;padding:2px 0;min-height:0;color:var(--ink)}
+.dhd small{font-size:12px;color:var(--mute);font-weight:700}
+.dhd b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font-size:18px}
+.dhd.now small{color:var(--ink)}
+.dhd.now b{background:#8ab4f8;color:#0d1c24}
+.tga{border-bottom:1px solid var(--line);padding:2px 0 4px}
+.tga>div{display:grid;gap:2px;padding:0 2px;align-content:start}
+.tgb{height:min(62vh,640px);overflow-y:auto;overscroll-behavior:contain}
+.tgg{position:relative}
+.hrs{display:grid;grid-auto-rows:var(--h)}
+.hrs span{font-size:11px;color:var(--mute);text-align:right;padding-right:6px;transform:translateY(-7px)}
+.col{position:relative;height:calc(var(--h)*24);border-left:1px solid var(--line);background:repeating-linear-gradient(to bottom,var(--line) 0 1px,transparent 1px var(--h));cursor:pointer}
+.blk{position:absolute;border:0;border-radius:7px;padding:3px 5px;color:#fff;text-align:left;display:grid;align-content:start;overflow:hidden;min-height:0;font-size:12px;line-height:1.2;z-index:1}
+.blk b{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.blk small{opacity:.85}
+.blk.done{opacity:.55}
+.nowl{position:absolute;left:-1px;right:0;height:2px;background:var(--mag);z-index:2;pointer-events:none}
+.nowl::before{content:"";position:absolute;left:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--mag)}
+.fab{position:fixed;right:24px;bottom:28px;width:60px;height:60px;border-radius:18px;border:0;background:var(--ink);color:var(--bg);font-size:30px;line-height:1;box-shadow:0 6px 18px #0004;z-index:30;padding:0}
+#calDlg{border:0;border-radius:18px;padding:0;width:min(440px,calc(100vw - 24px));background:var(--panel);color:var(--ink);box-shadow:0 20px 50px #0006}
+#calDlg::backdrop{background:#0008}
+.dlg{padding:18px;display:grid;gap:4px}
+.dlg h3{margin:0 0 8px}
 .ag{list-style:none;margin:0;padding:0}
 .ag li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);min-height:48px}
 .ag li:last-child{border-bottom:0}
@@ -170,21 +246,6 @@ input[data-money]{text-align:right;font-variant-numeric:tabular-nums}
 .ag .tx small{font-size:12px;color:var(--mute)}
 .ag li.done .tx>span{text-decoration:line-through;color:var(--mute)}
 .ag input[type=checkbox]{flex:none}
-.kd{display:inline-block;width:8px;height:8px;border-radius:50%;flex:none;background:var(--mute)}
-.kd.task,.kd.note{background:var(--sea-d,#2f8fb0)}
-.kd.goal{background:var(--mag)}
-.kd.rit{background:var(--ok)}
-.kd.rev{background:#b98a1d}
-.kd.debt{background:#7a5cc4}
-.mg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
-.mg .wd{text-align:center;font-size:12px;font-weight:700;color:var(--mute);padding:2px 0}
-.mg button{min-height:76px;padding:6px;border:1px solid var(--line);border-radius:10px;background:var(--panel);display:flex;flex-direction:column;align-items:stretch;gap:3px;text-align:left;color:var(--ink);overflow:hidden}
-.mg button.out{opacity:.4}
-.mg button.now{border-color:var(--ok);box-shadow:0 0 0 1px var(--ok)}
-.mg button.now b{color:var(--ok)}
-.mg button b{font-size:15px}
-.mg .chip{font-size:11px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:4px}
-.mg .dots{display:none;gap:3px;flex-wrap:wrap}
 .yg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px}
 .yg button{display:grid;gap:6px;text-align:left;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);min-height:96px;align-content:start}
 .yg button.now{border-color:var(--ok);box-shadow:0 0 0 1px var(--ok)}
@@ -193,14 +254,9 @@ input[data-money]{text-align:right;font-variant-numeric:tabular-nums}
 .yg .dots{display:none;gap:3px;flex-wrap:wrap}
 .yg .dots .kd{width:6px;height:6px}
 .yg .chip{font-size:13px;display:flex;align-items:center;gap:6px;line-height:1.25}
-.wkc .panel{padding:12px}
-.wkc .dh{cursor:pointer}
 .hb{display:flex;flex-wrap:wrap;gap:8px}
 .hb button{min-height:44px;border-radius:12px;padding:6px 12px;font-size:14px;display:inline-flex;align-items:center;gap:6px}
 .hb button[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
-#calAdd{display:flex;gap:8px;margin-top:10px}
-#calAdd input[type=text]{flex:1;min-width:0}
-#calAdd input[type=time]{flex:none;width:6.5em}
 /* ---------- debts ---------- */
 .dlist{display:grid;gap:12px}
 .dc{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg);display:grid;gap:10px}
@@ -326,23 +382,23 @@ input[data-money]{text-align:right;font-variant-numeric:tabular-nums}
   .revtop{flex-wrap:wrap!important}
   .revtop>div{flex:1 1 100%!important}
   .seg2{display:grid;grid-template-columns:1fr 1fr;width:100%}
-  .cnav{width:100%}
-  .cnav .seg4{width:100%}
-  .cnav .step{flex:1 1 auto}
-  .cnav .step .lbl{flex:1;min-width:0;font-size:14px}
-  .mg{gap:3px}
-  .mg button{min-height:52px;padding:4px;align-items:center;border-radius:9px}
-  .mg button b{font-size:14px}
-  .mg .chip{display:none}
-  .mg .dots{display:flex;justify-content:center}
-  .mg .dots .kd{width:6px;height:6px}
+  .ch .step .lbl{font-size:19px}
+  .seg6 button{font-size:13px}
+  .mg{gap:2px}
+  .mg button{min-height:92px;padding:3px 1px;border-radius:8px}
+  .mg button>b{min-width:24px;height:24px;font-size:13px}
+  .mg .ev{font-size:10px;padding:1px 3px;border-radius:4px}
+  .tgb{height:calc(100vh - 330px)}
+  .dhd b{width:30px;height:30px;font-size:16px}
+  .tga .ev{font-size:10px}
+  .blk{font-size:11px;padding:2px 3px}
+  .fab{bottom:calc(84px + env(safe-area-inset-bottom));right:16px;width:56px;height:56px}
   .yg{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
   .yg button{min-height:70px;padding:8px;border-radius:12px;gap:4px}
   .yg h4{flex-direction:column;font-size:14px;gap:2px}
   .yg h4 span{font-size:12px}
   .yg .chip{display:none}
   .yg .dots{display:flex}
-  #calAdd input[type=time]{width:5.6em}
 }
 </style>
 </head>
@@ -352,7 +408,7 @@ input[data-money]{text-align:right;font-variant-numeric:tabular-nums}
     <div class="top">
       <div>
         <img class="logo" src="icon-192.png" alt="">
-        <h1>Hayot kompasi</h1>
+        <h1>Goal OS</h1>
         <p>Hozirgi holatingizdan (A nuqta) maqsadingizga (B nuqta) yoʻl xaritasi.</p>
       </div>
       <div class="files">
@@ -738,22 +794,35 @@ function drawWheel() {
 }
 
 /* ---------- Maqsadlar ---------- */
+let goalOpen = null;
+const AREA_C = { salomatlik: '#2f7d4f', oila: '#c42a6f', moliya: '#a87812', ish: '#3a7bbf', rivojlanish: '#6e52b8', muhit: '#18897a', manaviyat: '#8a5a3c', dam: '#d0632a' };
+const ring = (pct, big = false, id = '') => `<span class="ring${big ? ' big' : ''}"${id ? ` id="${id}"` : ''} style="--p:${+pct || 0}" role="img" aria-label="Bajarilishi ${+pct || 0}%"><b>${+pct || 0}%</b></span>`;
+const daysLeft = d => { if (!/^\d{4}-\d\d-\d\d$/.test(d || '')) return ''; const n = Math.round((new Date(`${d}T12:00:00`) - new Date(`${today()}T12:00:00`)) / 864e5); return n < 0 ? `${-n} kun oʻtdi` : n === 0 ? 'Bugun' : n < 60 ? `${n} kun qoldi` : `${Math.round(n / 30)} oy qoldi`; };
 function viewGoals() {
-  const opts = id => AREAS.map(([v, n]) => `<option value="${v}"${v === id ? ' selected' : ''}>${esc(n)}</option>`).join('');
-  return `<div class="vh"><div><h2>Yillik maqsadlar</h2><p class="note">Har biri aniq, oʻlchanadigan va muddatli boʻlsin. 3–5 ta yetarli.</p></div><button type="button" class="pri" data-act="addGoal">Maqsad qoʻshish</button></div>
-  ${S.goals.length ? '' : '<div class="panel"><p>Hali maqsad yoʻq. “Hayot gʻildiragi”da farqi eng katta sohadan boshlang.</p></div>'}
-  <div class="cards">${S.goals.map((g, i) => `<div class="panel goal">
-    <div class="row" style="justify-content:space-between"><span class="pct" id="gp${i}">${g.progress}%</span><div class="row" style="gap:0">${gcBtn('goal', i)}<button type="button" class="ghost" data-act="delGoal" data-i="${i}">Oʻchirish</button></div></div>
-    <div class="bar"><span id="gb${i}" style="width:${g.progress}%"></span></div>
-    <div><label for="gt${i}">Maqsad</label><input id="gt${i}" type="text" value="${esc(g.title)}" data-k="goals.${i}.title"></div>
+  if (goalOpen !== null && S.goals[goalOpen]) return goalDetail(goalOpen);
+  goalOpen = null;
+  const areaName = id => (AREAS.find(([v]) => v === id) || [, '—', '—'])[2];
+  const avg = S.goals.length ? Math.round(S.goals.reduce((t, g) => t + (+g.progress || 0), 0) / S.goals.length) : 0;
+  return `<div class="vh"><div><h2>Yillik maqsadlar</h2><p class="note">Har biri aniq, oʻlchanadigan va muddatli boʻlsin. 3–5 ta yetarli. Batafsil koʻrish uchun maqsadni bosing.</p></div><button type="button" class="pri" data-act="addGoal">Maqsad qoʻshish</button></div>
+  ${S.goals.length ? `<div class="panel gsum">${ring(avg)}<div><b>Umumiy bajarilish</b><span class="note">${S.goals.length} ta maqsad · ${S.goals.filter(g => +g.progress >= 100).length} tasi bajarildi</span></div></div>` : '<div class="panel"><p>Hali maqsad yoʻq. “Hayot gʻildiragi”da farqi eng katta sohadan boshlang.</p></div>'}
+  <div class="glist">${S.goals.map((g, i) => `<button type="button" class="gl" data-act="goalOpen" data-i="${i}">${ring(g.progress)}
+    <span class="gm"><b>${esc(g.title) || '<i>Nomsiz maqsad</i>'}</b>
+      <span class="gi"><span title="Soha"><i class="ad" style="background:${AREA_C[g.area] || 'var(--mute)'}"></i>${esc(areaName(g.area))}</span>${g.deadline ? `<span title="Muddat">${calFace(g.deadline)}${daysLeft(g.deadline)}</span>` : ''}${g.measure ? `<span title="Oʻlchov">${svg('maqsadlar')}${esc(g.measure)}</span>` : ''}</span></span>
+    <span class="chev" aria-hidden="true">${CHEV('M9 6l6 6-6 6')}</span></button>`).join('')}</div>`;
+}
+function goalDetail(i) {
+  const g = S.goals[i], opts = id => AREAS.map(([v, n]) => `<option value="${v}"${v === id ? ' selected' : ''}>${esc(n)}</option>`).join('');
+  return `<div class="gdh"><button type="button" class="back" data-act="goalBack">${CHEV('M15 6l-6 6 6 6')} Maqsadlar</button><div class="row" style="gap:0">${gcBtn('goal', i)}<button type="button" class="ghost" data-act="delGoal" data-i="${i}">Oʻchirish</button></div></div>
+  <div class="panel goal gdet">
+    <div class="gtop">${ring(g.progress, true, `gring${i}`)}<div style="flex:1;min-width:0"><label for="gt${i}">Maqsad</label><input id="gt${i}" type="text" value="${esc(g.title)}" data-k="goals.${i}.title" class="gtitle" placeholder="Masalan: 3 oylik jamgʻarma">
+      <label for="gr${i}" style="margin-top:8px">Bajarilishi: <span id="gp${i}">${g.progress}%</span></label><input id="gr${i}" type="range" min="0" max="100" step="5" value="${g.progress}" data-k="goals.${i}.progress" data-num><span id="gb${i}" hidden></span></div></div>
     <div class="two"><div><label for="ga${i}">Soha</label><select id="ga${i}" data-k="goals.${i}.area">${opts(g.area)}</select></div>
       <div><label for="gd${i}">Muddat</label><input id="gd${i}" type="date" value="${esc(g.deadline)}" data-k="goals.${i}.deadline"></div></div>
     <div><label for="gm${i}">Oʻlchov: qanday bilaman?</label><input id="gm${i}" type="text" value="${esc(g.measure)}" data-k="goals.${i}.measure"></div>
     <div><label for="gw${i}">Nega muhim?</label><input id="gw${i}" type="text" value="${esc(g.why)}" data-k="goals.${i}.why"></div>
     <div><label for="gf${i}">Birinchi qadam</label><input id="gf${i}" type="text" value="${esc(g.first)}" data-k="goals.${i}.first"></div>
     <div><label for="go${i}">Toʻsiq chiqsa, nima qilaman?</label><input id="go${i}" type="text" value="${esc(g.obst)}" data-k="goals.${i}.obst"></div>
-    <div><label for="gr${i}">Bajarilishi</label><input id="gr${i}" type="range" min="0" max="100" step="5" value="${g.progress}" data-k="goals.${i}.progress" data-num></div>
-  </div>`).join('')}</div>`;
+  </div>`;
 }
 
 /* ---------- Haftalik reja ---------- */
@@ -962,7 +1031,7 @@ function viewFin() {
 }
 
 /* ---------- Taqvim ---------- */
-let calMode = 'oy', calDate = today();
+let calMode = 'oy', calDate = today(), calScroll = null;
 const KIND = { task: 'Haftalik reja', note: 'Eslatma', goal: 'Maqsad muddati', rit: 'Odat', rev: 'Haftalik tahlil', debt: 'Qarz' };
 const lastDay = d => { const [y, m] = d.split('-').map(Number); return new Date(y, m, 0).getDate(); };
 const mondayOf = d => { const x = new Date(`${d}T12:00:00`); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return ymd(x); };
@@ -993,22 +1062,29 @@ function agendaList(items) {
 function calKun(closes) {
   const d = calDate, mk = `${d.slice(0, 7)}`, dn = +d.slice(8);
   const hab = S.habits.length ? `<div class="panel" style="margin-top:16px"><h3>Odatlar</h3><div class="hb">${S.habits.map(h => { const on = (S.marks[`${mk}|${h.id}`] || []).includes(dn); return `<button type="button" data-act="calHabit" data-h="${esc(h.id)}" aria-pressed="${on}">${on ? '✓' : '○'} ${esc(h.name)}</button>`; }).join('')}</div></div>` : '';
-  return `<div class="grid2"><div class="panel"><h3 class="dh">${calFace(d)}<span>${dayName(d)}${d === today() ? '<small>Bugun</small>' : ''}</span></h3>${agendaList(dayItems(d, closes))}
-    <form id="calAdd"><input type="text" placeholder="Yangi ish yoki eslatma" aria-label="Yangi ish"><input type="time" aria-label="Soat"><button type="submit" aria-label="Qoʻshish">+</button></form></div>
+  return `<div class="grid2"><div class="panel"><h3 class="dh">${calFace(d)}<span>${dayName(d)}${d === today() ? '<small>Bugun</small>' : ''}</span></h3>${agendaList(dayItems(d, closes))}</div>
     <div>${hab}<div class="panel" style="margin-top:${hab ? 16 : 0}px"><h3>Belgilar</h3><p class="note">${['task', 'note', 'goal', 'rit', 'debt'].map(k => `${kd(k)} ${KIND[k]}`).join(' &nbsp; ')}</p><p class="note">Bu haftadagi kunga qoʻshilgan ish “Haftalik reja”da ham koʻrinadi.</p></div></div></div>`;
 }
-function calHafta(closes) {
-  const m = mondayOf(calDate);
-  return `<div class="days wkc">${DAYS.map((n, i) => { const d = addDays(m, i), it = dayItems(d, closes), now = d === today();
-    return `<div class="panel${now ? ' today' : ''}"><h3 class="dh" data-act="calGo" data-date="${d}" data-m="kun" role="button" tabindex="0">${calFace(d)}<span>${n}${now ? '<small>Bugun</small>' : ''}</span></h3>${agendaList(it)}</div>`; }).join('')}</div>`;
+const evChip = (x, tm = true) => `<span class="ev ${x.k}${x.done ? ' done' : ''}">${esc(tm && x.time ? `${x.time} ${x.t}` : x.t)}</span>`;
+function timeGrid(n, closes) {
+  const H = 48, start = n === 7 ? mondayOf(calDate) : calDate, days = Array.from({ length: n }, (_, i) => addDays(start, i)), WD = ['Du', 'Se', 'Ch', 'Pa', 'Ju', 'Sh', 'Ya'];
+  const now = new Date(), nowMin = now.getHours() * 60 + now.getMinutes();
+  const cols = days.map(d => { const it = dayItems(d, closes), timed = it.filter(x => x.time), lanes = [];
+    const blocks = timed.map(x => { const [h, m] = x.time.split(':').map(Number), t0 = h * 60 + m; let l = lanes.findIndex(e => e <= t0); if (l < 0) { l = lanes.length; lanes.push(0); } lanes[l] = t0 + 60; return { x, t0, l }; });
+    const L = Math.max(1, lanes.length);
+    return { d, all: it.filter(x => !x.time), html: blocks.map(({ x, t0, l }) => `<button type="button" class="blk ${x.k}${x.done ? ' done' : ''}" style="top:${t0 / 60 * H}px;height:${H - 3}px;left:calc(${l / L * 100}% + 1px);width:calc(${100 / L}% - 3px)" data-act="calGo" data-date="${d}" data-m="jadval"><b>${esc(x.t)}</b><small>${x.time}</small></button>`).join('') }; });
+  const tmpl = `44px repeat(${n},minmax(0,1fr))`;
+  return `<div class="tg" style="--h:${H}px">
+    <div class="tgh" style="grid-template-columns:${tmpl}"><span></span>${days.map(d => `<button type="button" class="dhd${d === today() ? ' now' : ''}" data-act="calGo" data-date="${d}" data-m="jadval"><small>${WD[(new Date(`${d}T12:00:00`).getDay() + 6) % 7]}</small><b>${+d.slice(8)}</b></button>`).join('')}</div>
+    <div class="tga" style="grid-template-columns:${tmpl}"><span></span>${cols.map(c => `<div>${c.all.map(evChip).join('')}</div>`).join('')}</div>
+    <div class="tgb" id="tgb"><div class="tgg" style="grid-template-columns:${tmpl}"><div class="hrs">${Array.from({ length: 24 }, (_, h) => `<span>${h ? `${pad(h)}:00` : ''}</span>`).join('')}</div>
+    ${cols.map(c => `<div class="col" data-act="calSlot" data-date="${c.d}">${c.html}${c.d === today() ? `<i class="nowl" style="top:${nowMin / 60 * H}px"></i>` : ''}</div>`).join('')}</div></div></div>`;
 }
 function calOy(closes) {
   const mk = calDate.slice(0, 7), first = `${mk}-01`, start = mondayOf(first), n = lastDay(first), cells = Math.ceil(((new Date(`${first}T12:00:00`).getDay() + 6) % 7 + n) / 7) * 7;
   const grid = Array.from({ length: cells }, (_, i) => { const d = addDays(start, i), it = dayItems(d, closes), out = d.slice(0, 7) !== mk;
-    return `<button type="button" class="${out ? 'out' : ''}${d === today() ? ' now' : ''}" data-act="calGo" data-date="${d}" data-m="kun" aria-label="${+d.slice(8)} ${OY[+d.slice(5, 7) - 1]}: ${it.length} ta"><b>${+d.slice(8)}</b>${it.slice(0, 3).map(x => `<span class="chip">${kd(x.k)}${esc(x.time ? `${x.time} ${x.t}` : x.t)}</span>`).join('')}${it.length > 3 ? `<span class="chip">+${it.length - 3}</span>` : ''}<span class="dots">${it.slice(0, 4).map(x => kd(x.k)).join('')}</span></button>`; }).join('');
-  const month = Array.from({ length: n }, (_, i) => { const d = `${mk}-${pad(i + 1)}`; return dayItems(d, closes).filter(x => x.k !== 'rit').map(x => ({ ...x, d })); }).flat();
-  return `<div class="panel"><div class="mg">${['Du', 'Se', 'Ch', 'Pa', 'Ju', 'Sh', 'Ya'].map(w => `<span class="wd">${w}</span>`).join('')}${grid}</div></div>
-    <div class="panel" style="margin-top:16px"><h3>${monthLabel(mk)}: muhim sanalar</h3>${month.length ? `<ul class="ag">${month.map(x => `<li><span class="tt">${+x.d.slice(8)}</span>${kd(x.k)}<span class="tx"><span>${esc(x.time ? `${x.time} · ${x.t}` : x.t)}</span><small>${KIND[x.k]}</small></span></li>`).join('')}</ul>` : '<p class="note">Bu oyda yozilgan ish yoʻq.</p>'}</div>`;
+    return `<button type="button" class="${out ? 'out' : ''}${d === today() ? ' now' : ''}" data-act="calGo" data-date="${d}" data-m="jadval" aria-label="${+d.slice(8)} ${OY[+d.slice(5, 7) - 1]}: ${it.length} ta"><b>${+d.slice(8)}</b>${it.slice(0, 3).map(x => evChip(x, false)).join('')}${it.length > 3 ? `<span class="more">+${it.length - 3}</span>` : ''}</button>`; }).join('');
+  return `<div class="mg">${['Du', 'Se', 'Ch', 'Pa', 'Ju', 'Sh', 'Ya'].map(w => `<span class="wd">${w}</span>`).join('')}${grid}</div>`;
 }
 function calYil(closes) {
   const y = +calDate.slice(0, 4);
@@ -1020,15 +1096,23 @@ function calYil(closes) {
   return `<div class="yg">${months}</div>
     <div class="panel" style="margin-top:16px"><h3>${y}-yil: oila va orzular</h3>${yearly.length ? `<ul class="ag">${yearly.map(x => `<li><span class="tx"><span>${esc(x.t)}</span></span><b>${short(+x.c || 0)}</b></li>`).join('')}</ul>` : '<p class="note">Bu yilga reja yoʻq. “Oila va umr” va “Orzular”da yil qoʻying.</p>'}</div>`;
 }
+const CM = [['jadval', 'Roʻyxat'], ['kun', 'Kun'], ['3kun', '3 kun'], ['hafta', 'Hafta'], ['oy', 'Oy'], ['yil', 'Yil']];
 function viewCal() {
   if (!/^\d{4}-\d\d-\d\d$/.test(calDate)) calDate = today();
-  const closes = debtCloses(), d = calDate;
-  const label = calMode === 'kun' ? `${dayName(d)}, ${+d.slice(8)} ${OY[+d.slice(5, 7) - 1].toLowerCase()}` : calMode === 'hafta' ? weekLabel(mondayOf(d)) : calMode === 'oy' ? monthLabel(d.slice(0, 7)) : `${d.slice(0, 4)}-yil`;
-  const body = { kun: calKun, hafta: calHafta, oy: calOy, yil: calYil }[calMode](closes);
-  return `<div class="vh"><div><h2>Taqvim</h2><p class="note">Hamma sana bir joyda: kunlik ishlar, maqsad muddatlari, odatlar, tahlil kunlari va qarz yopilishi.</p></div>
-    <div class="cnav"><div class="seg4" role="group" aria-label="Koʻrinish">${[['kun', 'Kun'], ['hafta', 'Hafta'], ['oy', 'Oy'], ['yil', 'Yil']].map(([k, n]) => `<button type="button" data-act="calMode" data-m="${k}" aria-pressed="${calMode === k}">${n}</button>`).join('')}</div>
-    <div class="step"><button type="button" data-act="calNav" data-d="-1" aria-label="Oldingi">${CHEV('M15 6l-6 6 6 6')}</button><span class="lbl" style="display:grid;place-items:center">${label}</span><button type="button" data-act="calNav" data-d="1" aria-label="Keyingi">${CHEV('M9 6l6 6-6 6')}</button></div>
-    <button type="button" data-act="calToday">Bugun</button></div></div>${body}`;
+  if (!CM.some(([k]) => k === calMode)) calMode = 'oy';
+  const closes = debtCloses(), d = calDate, mon = mondayOf(d);
+  const label = calMode === 'jadval' || calMode === 'kun' ? `${dayName(d)}, ${+d.slice(8)} ${OY[+d.slice(5, 7) - 1].toLowerCase()}` : calMode === '3kun' ? `${+d.slice(8)}–${+addDays(d, 2).slice(8)} ${OY[+addDays(d, 2).slice(5, 7) - 1].toLowerCase()}` : calMode === 'hafta' ? weekLabel(mon) : calMode === 'oy' ? monthLabel(d.slice(0, 7)) : `${d.slice(0, 4)}-yil`;
+  const body = calMode === 'jadval' ? calKun(closes) : calMode === 'kun' ? timeGrid(1, closes) : calMode === '3kun' ? timeGrid(3, closes) : calMode === 'hafta' ? timeGrid(7, closes) : calMode === 'oy' ? calOy(closes) : calYil(closes);
+  if (['kun', '3kun', 'hafta'].includes(calMode)) setTimeout(() => { const el = $('#tgb'); if (!el) return; el.scrollTop = calScroll ?? Math.max(0, (new Date().getHours() - 1) * 48); el.addEventListener('scroll', () => { calScroll = el.scrollTop; }, { passive: true }); });
+  return `<div class="ch"><div class="step"><button type="button" data-act="calNav" data-d="-1" aria-label="Oldingi">${CHEV('M15 6l-6 6 6 6')}</button><h2 class="lbl">${label}</h2><button type="button" data-act="calNav" data-d="1" aria-label="Keyingi">${CHEV('M9 6l6 6-6 6')}</button></div>
+    <button type="button" class="todayb" data-act="calToday" aria-label="Bugunga qaytish" title="Bugun"><span>${+today().slice(8)}</span></button></div>
+    <div class="seg6" role="group" aria-label="Koʻrinish">${CM.map(([k, n]) => `<button type="button" data-act="calMode" data-m="${k}" aria-pressed="${calMode === k}">${n}</button>`).join('')}</div>
+    ${body}
+    <button type="button" class="fab" data-act="calNew" aria-label="Yangi ish qoʻshish">+</button>
+    <dialog id="calDlg" aria-label="Yangi ish"><form id="calAdd" class="dlg"><h3>Yangi ish</h3>
+      <label for="cdT">Nomi</label><input id="cdT" name="t" type="text" required placeholder="Masalan: AI darsi">
+      <div class="fgrid"><div><label for="cdD">Sana</label><input id="cdD" name="date" type="date" value="${esc(d)}"></div><div><label for="cdH">Soat</label><input id="cdH" name="time" type="time"></div></div>
+      <div class="row" style="justify-content:flex-end;margin-top:12px"><button type="button" class="ghost" data-act="calClose">Bekor qilish</button><button type="submit" class="pri">Saqlash</button></div></form></dialog>`;
 }
 
 /* ---------- Qarzlar ---------- */
@@ -1181,7 +1265,7 @@ function render() {
   ro.disconnect();
   if (s) ro.observe(s);
 }
-window.addEventListener('hashchange', () => { closeSheet(); render(); window.scrollTo(0, 0); });
+window.addEventListener('hashchange', () => { closeSheet(); goalOpen = null; render(); window.scrollTo(0, 0); });
 
 /* ---------- Events ---------- */
 const view = $('#view');
@@ -1221,7 +1305,7 @@ view.addEventListener('input', e => {
   const m = k.match(/^wheel\.(\d)\.(a|b)$/);
   if (m) { $(`#v${m[2]}${m[1]}`).textContent = val; drawWheel(); }
   const g = k.match(/^goals\.(\d+)\.progress$/);
-  if (g) { $(`#gp${g[1]}`).textContent = `${val}%`; $(`#gb${g[1]}`).style.width = `${val}%`; }
+  if (g) { $(`#gp${g[1]}`).textContent = `${val}%`; const r = $(`#gring${g[1]}`); if (r) { r.style.setProperty('--p', val); r.querySelector('b').textContent = `${val}%`; } }
   if (k.startsWith('budget.') && k !== 'budget.month') $('#budgetSum').innerHTML = budgetSummary();
   if (k.startsWith('fin.') && $('#finSum')) $('#finSum').innerHTML = finSummary();
   if (k.startsWith('fin.') && $('#debtSum')) $('#debtSum').innerHTML = debtSummary();
@@ -1237,8 +1321,11 @@ view.addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b) return;
   const { act, i, p } = b.dataset;
   if (act === 'gcal') { const c = calItem(b.dataset.g, i, p); if (!c.title.replace(/^.*?: /, '').trim()) { $('#status').textContent = 'Avval matnni yozing'; return; } window.open(gcalUrl(c), '_blank', 'noopener'); return; }
+  if (act === 'goalOpen') { goalOpen = +i; scrollTo(0, 0); }
+  if (act === 'goalBack') goalOpen = null;
+  if (act === 'addGoal') goalOpen = S.goals.length;
   if (act === 'addGoal') S.goals.push({ id: uid(), area: 'salomatlik', title: '', measure: '', deadline: `${new Date().getFullYear() + 1}-12-31`, why: '', first: '', obst: '', progress: 0 });
-  if (act === 'delGoal') S.goals.splice(+i, 1);
+  if (act === 'delGoal') { S.goals.splice(+i, 1); goalOpen = null; }
   if (act === 'delTask') { const ks = p.split('.'); let o = S; ks.forEach(k => { o = o[k]; }); if (p === 'week.top') o[+i] = { t: '', done: false }; else o.splice(+i, 1); }
   if (act === 'newWeek') { S.week.start = monday(); S.week.top = S.week.top.filter(t => t.t && !t.done).concat([{ t: '', done: false }, { t: '', done: false }, { t: '', done: false }]).slice(0, 3); S.week.days = DAYS.map(() => []); }
   if (act === 'delHabit') S.habits.splice(+i, 1);
@@ -1263,10 +1350,15 @@ view.addEventListener('click', e => {
   if (act === 'step') { const t = b.dataset.t, key = b.dataset.k, cur = key.split('.').reduce((o, x) => o[x], S); setPath(key, t === 'w' ? addDays(cur, 7 * +b.dataset.d) : addMonth(cur, +b.dataset.d)); }
   if (act === 'pick') { const inp = b.parentElement.querySelector('input'); try { inp.showPicker(); } catch (err) { inp.focus(); } return; }
   if (act === 'method') S.fin.method = b.dataset.m;
-  if (act === 'calMode') calMode = b.dataset.m;
+  if (act === 'calMode') { calMode = b.dataset.m; calScroll = null; }
   if (act === 'calToday') calDate = today();
   if (act === 'calGo') { calDate = b.dataset.date; calMode = b.dataset.m; }
-  if (act === 'calNav') { const n = +b.dataset.d; calDate = calMode === 'kun' ? addDays(calDate, n) : calMode === 'hafta' ? addDays(calDate, 7 * n) : calMode === 'oy' ? `${addMonth(calDate.slice(0, 7), n)}-01` : `${+calDate.slice(0, 4) + n}-01-01`; }
+  if (act === 'calNav') { const n = +b.dataset.d; calDate = calMode === 'jadval' || calMode === 'kun' ? addDays(calDate, n) : calMode === '3kun' ? addDays(calDate, 3 * n) : calMode === 'hafta' ? addDays(calDate, 7 * n) : calMode === 'oy' ? `${addMonth(calDate.slice(0, 7), n)}-01` : `${+calDate.slice(0, 4) + n}-01-01`; }
+  if (act === 'calNew' || act === 'calSlot') {
+    if (act === 'calSlot') { if (e.target.closest('.blk')) return; const r = b.getBoundingClientRect(), h = Math.min(23, Math.max(0, Math.floor((e.clientY - r.top) / 48))); $('#cdD').value = b.dataset.date; $('#cdH').value = `${pad(h)}:00`; }
+    $('#calDlg').showModal(); $('#cdT').focus(); return;
+  }
+  if (act === 'calClose') { $('#calDlg').close(); return; }
   if (act === 'calHabit') { const key = `${calDate.slice(0, 7)}|${b.dataset.h}`, d = +calDate.slice(8), arr = S.marks[key] || []; S.marks[key] = arr.includes(d) ? arr.filter(x => x !== d) : [...arr, d]; }
   if (act === 'delAgenda') S.agenda.splice(+i, 1);
   if (act === 'delPay') { const x = (S.fin.pays || []).find(z => z.id === b.dataset.id); if (x) { const d = S.fin.debts.find(z => z.id === x.debt); if (d) d.amt = +d.amt + +x.amt; S.fin.pays = S.fin.pays.filter(z => z !== x); } }
@@ -1285,10 +1377,12 @@ view.addEventListener('submit', e => {
     S.habits.push({ id: uid(), name: inp.value.trim() });
   }
   if (f.id === 'calAdd') {
-    const [inp, tm] = f.querySelectorAll('input'), t = inp.value.trim(); if (!t) return;
-    const time = /^\d\d:\d\d$/.test(tm.value) ? tm.value : '', di = Math.round((new Date(`${calDate}T12:00:00`) - new Date(`${S.week.start}T12:00:00`)) / 864e5);
+    const t = f.elements.t.value.trim(); if (!t) return;
+    const date = /^\d{4}-\d\d-\d\d$/.test(f.elements.date.value) ? f.elements.date.value : calDate, tv = f.elements.time.value, time = /^\d\d:\d\d$/.test(tv) ? tv : '';
+    const di = Math.round((new Date(`${date}T12:00:00`) - new Date(`${S.week.start}T12:00:00`)) / 864e5);
     if (di >= 0 && di < 7) S.week.days[di].push({ t, done: false, time });
-    else S.agenda = [...(S.agenda || []), { id: uid(), date: calDate, time, t, done: false }];
+    else S.agenda = [...(S.agenda || []), { id: uid(), date, time, t, done: false }];
+    $('#calDlg').close(); calDate = date;
     S.sample = false;
   }
   if (f.id === 'revForm') {
@@ -1305,9 +1399,9 @@ function calItem(g, i, p) {
   if (g === 'task') {
     const t = p === 'week.top' ? S.week.top[+i] : S.week.days[+p.split('.')[2]][+i];
     const date = p === 'week.top' ? S.week.start : addDays(S.week.start, +p.split('.')[2]);
-    return { title: `${p === 'week.top' ? 'Asosiy ish: ' : ''}${t.abc ? `[${t.abc}] ` : ''}${t.t}`, date, time: t.time, details: 'Hayot kompasi: haftalik reja' };
+    return { title: `${p === 'week.top' ? 'Asosiy ish: ' : ''}${t.abc ? `[${t.abc}] ` : ''}${t.t}`, date, time: t.time, details: 'Goal OS: haftalik reja' };
   }
-  if (g === 'agenda') { const x = S.agenda[+i]; return { title: x.t, date: x.date, time: x.time, details: 'Hayot kompasi: taqvim' }; }
+  if (g === 'agenda') { const x = S.agenda[+i]; return { title: x.t, date: x.date, time: x.time, details: 'Goal OS: taqvim' }; }
   if (g === 'goal') { const x = S.goals[+i]; return { title: `Maqsad muddati: ${x.title}`, date: x.deadline, details: `Oʻlchov: ${x.measure || '—'}` }; }
   if (g === 'dream') { const x = S.dreams[+i]; return { title: `Orzu: ${x.t}`, date: `${x.year}-12-01`, details: `${x.note ? `${x.note}. ` : ''}Narx: ${fmt(+x.cost || 0)} soʻm` }; }
   const x = S.events[+i], k = sinking().find(e => e.id === x.id), who = (S.family.find(f => f.id === x.who) || {}).name || 'Oila';
@@ -1348,12 +1442,12 @@ function buildIcs() {
   S.goals.forEach((g, i) => { if (g.title && g.deadline) { const c = calItem('goal', i); add(`goal-${g.id}`, c.title, c.date, { details: c.details, alarm: '-P7D' }); } });
   S.events.forEach((e, i) => { if (e.t && +e.year >= Y0) { const c = calItem('evt', i); add(`evt-${e.id}`, c.title, c.date, { details: c.details, alarm: '-P30D' }); } });
   S.dreams.forEach((d, i) => { if (d.t && !d.done && +d.year >= Y0) { const c = calItem('dream', i); add(`dream-${d.id}`, c.title, c.date, { details: c.details }); } });
-  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Hayot kompasi//UZ', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:Hayot kompasi', ...ev, 'END:VCALENDAR'].join('\r\n') + '\r\n';
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Goal OS//UZ', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:Goal OS', ...ev, 'END:VCALENDAR'].join('\r\n') + '\r\n';
 }
 $('#icsBtn').addEventListener('click', () => {
   const blob = new Blob([buildIcs()], { type: 'text/calendar' });
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob); a.download = `hayot-kompasi-taqvim-${today()}.ics`;
+  a.href = URL.createObjectURL(blob); a.download = `goal-os-taqvim-${today()}.ics`;
   document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   $('#status').textContent = 'Taqvim fayli yuklab olindi';
@@ -1363,7 +1457,7 @@ $('#icsBtn').addEventListener('click', () => {
 $('#exportBtn').addEventListener('click', () => {
   const blob = new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob); a.download = `hayot-kompasi-${today()}.json`;
+  a.href = URL.createObjectURL(blob); a.download = `goal-os-${today()}.json`;
   document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   $('#status').textContent = 'Fayl yuklab olindi';
@@ -1375,7 +1469,7 @@ $('#importFile').addEventListener('change', async e => {
     if (!data || !Array.isArray(data.wheel) || data.wheel.length !== 8) throw new Error('shape');
     S = { ...blank(), ...clean(data) }; save(); render();
     $('#status').textContent = 'Fayldan ochildi';
-  } catch (err) { $('#status').textContent = 'Bu fayl Hayot kompasi fayli emas'; }
+  } catch (err) { $('#status').textContent = 'Bu fayl Goal OS fayli emas'; }
   e.target.value = '';
 });
 function twoStep(btn, label, fn) {
