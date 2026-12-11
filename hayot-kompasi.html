@@ -355,6 +355,44 @@ input[data-money]{text-align:right;font-variant-numeric:tabular-nums}
 #sheet .grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:4px auto 12px}
 #sheet h3{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:6px 2px 8px}
 .ctx{display:none}
+#book{display:none}
+@media print{
+  @page{size:A4;margin:14mm 12mm}
+  body.bk>*:not(#book){display:none!important}
+  body.bk{background:#fff!important;color:#111!important;padding:0!important;margin:0!important;overflow:visible!important}
+  html:has(body.bk){overflow:visible!important}
+  body.bk #book{display:block;width:auto;box-sizing:border-box;padding:0 2px;font:11pt/1.4 system-ui,-apple-system,sans-serif;color:#111}
+  .bk-c{text-align:center;padding:30mm 0 20mm;break-after:page}
+  .bk-c img{width:28mm;height:28mm;border-radius:6mm}
+  .bk-c h1{font-size:26pt;margin:6mm 0 2mm}
+  .bk-c p{color:#555}
+  .bk-s{margin-bottom:9mm}
+  .bk-s h2,.bk-s h3{break-after:avoid}
+  .bk-s h2{font-size:17pt;margin:0 0 4mm;padding-bottom:2mm;border-bottom:2px solid #13242e;display:flex;gap:3mm;align-items:baseline}
+  .bk-s h2 span{color:#c42a6f}
+  .bk-s h3{font-size:12pt;margin:4mm 0 2mm}
+  .bk-s h3 small,.bk-t small{display:block;font-weight:400;color:#666;font-size:9pt}
+  .bk-t{width:100%;table-layout:auto;box-sizing:border-box;border-collapse:collapse;margin-bottom:3mm;font-size:10pt}
+  .bk-t th,.bk-t td{border:1px solid #bbb;padding:1.6mm 2mm;text-align:left;vertical-align:top}
+  .bk-t th{background:#eef2f4;font-size:9pt}
+  .bk-t tr{break-inside:avoid}
+  .bk-h{font-size:7pt}
+  .bk-h th,.bk-h td{padding:.8mm .4mm;text-align:center}
+  .bk-h td:first-child,.bk-h th:first-child{text-align:left;min-width:28mm}
+  .bk-f{margin-bottom:4mm;break-inside:avoid}
+  .bk-f b{display:block;font-size:10pt;color:#444}
+  .bk-f p{margin:1mm 0 0;padding:2mm 3mm;border:1px solid #ccc;border-radius:2mm;min-height:10mm}
+  .bk-g{border:1px solid #ccc;border-radius:2mm;padding:2mm 3mm;margin-bottom:3mm;break-inside:avoid}
+  .bk-g h3{margin:0 0 1mm}
+  .bk-g dl{margin:0;display:grid;grid-template-columns:36mm 1fr;gap:1mm 3mm;font-size:10pt}
+  .bk-g dt{color:#555}.bk-g dd{margin:0}
+  .bk-days{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+  .bk-days>div{border:1px solid #ccc;border-radius:2mm;padding:2mm 3mm;break-inside:avoid}
+  .bk-days h4{margin:0 0 1mm;font-size:10pt}
+  .bk-days ul{margin:0;padding:0;list-style:none;font-size:10pt}
+  .bk-n{font-size:10pt}
+  .bk-e{color:#999}
+}
 .sbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 6px 6px 14px;margin-bottom:14px;border:1px dashed var(--line);border-radius:12px;font-size:14px;color:var(--mute)}
 .sbar[hidden]{display:none}
 .sbar button{min-height:38px;padding:6px 12px;font-size:14px}
@@ -502,6 +540,7 @@ input[data-money]{text-align:right;font-variant-numeric:tabular-nums}
         <button type="button" id="themeBtn" aria-label="Mavzu"></button>
         <button type="button" id="icsBtn">Taqvimga yuklash</button>
         <button type="button" id="exportBtn">Faylga saqlash</button>
+        <button type="button" id="bookBtn">Daftar (PDF)</button>
         <label class="btn" for="importFile" style="margin:0;display:inline-flex;align-items:center;color:var(--ink);font-size:15px">Fayldan ochish</label>
         <input type="file" id="importFile" accept="application/json,.json" hidden>
         <button type="button" id="menuBtn" class="mOnly" aria-label="Menyu" aria-expanded="false" aria-controls="sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -593,6 +632,7 @@ input[data-money]{text-align:right;font-variant-numeric:tabular-nums}
   </div>
 </main>
 <nav id="bnav" class="mOnly" aria-label="Asosiy boʻlimlar"></nav>
+<div id="book" aria-hidden="true"></div>
 <div id="sheet" hidden>
   <div class="scrim" data-close></div>
   <div class="sb" role="dialog" aria-modal="true" aria-label="Menyu">
@@ -607,6 +647,7 @@ input[data-money]{text-align:right;font-variant-numeric:tabular-nums}
       <button type="button" class="pri" id="installBtn" hidden>Telefonga oʻrnatish</button>
       <button type="button" data-proxy="icsBtn">Taqvimga yuklash (.ics)</button>
       <button type="button" data-proxy="exportBtn">Faylga saqlash</button>
+      <button type="button" data-proxy="bookBtn">Daftar sifatida chop etish (PDF)</button>
       <label for="importFile">Fayldan ochish</label>
     </div>
   </div>
@@ -1654,6 +1695,47 @@ $('#importFile').addEventListener('change', async e => {
     $('#status').textContent = 'Fayldan ochildi';
   } catch (err) { $('#status').textContent = 'Bu fayl Goal OS fayli emas'; }
   e.target.value = '';
+});
+function book() {
+  const v = x => esc(x ?? '') || '<span class="bk-e">—</span>', yes = d => d ? '✓' : '', area = id => AREAS.find(a => a[0] === id)?.[1] || '';
+  const tbl = (head, rows) => rows.length ? `<table class="bk-t"><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>` : '<p class="bk-e">Hali yozilmagan.</p>';
+  const sec = (n, t, body) => `<section class="bk-s"><h2><span>${n}</span>${t}</h2>${body}</section>`;
+  const txt = (l, x) => `<div class="bk-f"><b>${l}</b><p>${v(x).replace(/\n/g, '<br>')}</p></div>`;
+  const Y = new Date().getFullYear(), who = id => S.family.find(f => f.id === id)?.name || '', b = budgetNums(), n = finNums(), po = payoff(+S.fin.extra || 0, S.fin.method);
+  const hm = S.habitMonth, [hy, hmo] = hm.split('-').map(Number), hn = new Date(hy, hmo, 0).getDate();
+  const avg = (S.wheel.reduce((t, w) => t + +w.a, 0) / (S.wheel.length || 1)).toFixed(1);
+  const out = [
+    sec(1, 'Hayot gʻildiragi', tbl(['Soha', 'Hozir (A)', 'Maqsad (B)', 'Izoh'], S.wheel.map(w => [area(w.id), w.a, w.b, esc(w.note || '')])) + `<p class="bk-n">Oʻrtacha holat: <b>${avg}</b> / 10</p>`),
+    sec(2, 'Qadriyatlar va tasavvur', txt('Qadriyatlarim', S.values) + txt('5 yildan keyingi bir kunim', S.vision) + txt('Oʻtmishda meni eng koʻp gʻururlantirgan 5 ish', S.past)),
+    sec(3, 'Besh yil: uch xil yoʻl', ['Hozirgi yoʻl', 'Boshqa yoʻl', 'Orzu yoʻli'].map((l, i) => txt(`${l}${+S.plan.pick === i ? ' ✓ tanlandi' : ''}`, S.plan.scen[i])).join('')),
+    sec(4, 'Orzular roʻyxati', tbl(['Orzu', 'ABC', 'Narxi, soʻm', 'Yil', 'Bajarildi'], S.dreams.map(d => [`${esc(d.t)}${d.note ? `<small>${esc(d.note)}</small>` : ''}`, esc(d.abc || ''), fmt(d.cost), d.year || '', yes(d.done)]))),
+    sec(5, 'Oila va umr', tbl(['Ism', 'Tugʻilgan yil', `${Y}-yilda`, `${Y + 5}-yilda`], S.family.map(f => [esc(f.name), f.born || '', f.born ? Y - f.born : '', f.born ? Y + 5 - f.born : ''])) +
+      '<h3>Katta xarajatlar</h3>' + tbl(['Yil', 'Kim', 'Nima', 'Narxi, soʻm'], [...S.events].sort((a, c) => a.year - c.year).map(e => [e.year, esc(who(e.who)), esc(e.t), fmt(e.cost)]))),
+    sec(6, '1-3-5 zanjiri', tbl(['Yil', 'Natija', 'Oylik daromad', 'Jamgʻarma, %', 'Kapital'], S.plan.h.map(h => [`${h.y} yil`, esc(h.res), fmt(h.inc), h.rate, fmt(h.cap)]))),
+    sec(7, 'Yillik maqsadlar', S.goals.length ? S.goals.map(g => `<div class="bk-g"><h3>${esc(g.title)} <small>${area(g.area)} · ${g.deadline ? dayLabel(g.deadline) : 'muddatsiz'} · ${+g.progress || 0}%</small></h3>
+      <dl><dt>Oʻlchov</dt><dd>${v(g.measure)}</dd><dt>Nega muhim</dt><dd>${v(g.why)}</dd><dt>Birinchi qadam</dt><dd>${v(g.first)}</dd>${g.obst ? `<dt>Toʻsiq va reja</dt><dd>${esc(g.obst)}</dd>` : ''}</dl></div>`).join('') : '<p class="bk-e">Hali yozilmagan.</p>'),
+    sec(8, '12 haftalik toshlar', tbl(['Tosh', 'Maqsad', 'Haftalik harakat', 'Bajarildi'], S.plan.rocks.map(r => [esc(r.t), esc(S.goals.find(g => g.id === r.goal)?.title || ''), esc(r.lead || ''), yes(r.done)]))),
+    sec(9, `Haftalik reja: ${weekLabel(S.week.start)}`, '<h3>Haftaning 3 ta asosiy ishi</h3>' + tbl(['', 'ABC', 'Ish'], S.week.top.filter(t => t.t).map(t => [t.done ? '☑' : '☐', esc(t.abc || ''), esc(t.t)])) +
+      `<div class="bk-days">${DAYS.map((d, i) => `<div><h4>${d}, ${dayLabel(addDays(S.week.start, i))}</h4><ul>${(S.week.days[i] || []).map(t => `<li>${t.done ? '☑' : '☐'} ${t.time ? `<b>${esc(t.time)}</b> ` : ''}${esc(t.t)}</li>`).join('') || '<li class="bk-e">—</li>'}</ul></div>`).join('')}</div>`),
+    sec(10, `Odatlar: ${monthLabel(hm)}`, S.habits.length ? `<table class="bk-t bk-h"><thead><tr><th>Odat</th>${Array.from({ length: hn }, (_, i) => `<th>${i + 1}</th>`).join('')}<th>Jami</th></tr></thead><tbody>${S.habits.map(h => { const m = new Set(S.marks[`${hm}|${h.id}`] || []); return `<tr><td>${esc(h.name)}</td>${Array.from({ length: hn }, (_, i) => `<td>${m.has(i + 1) ? '●' : ''}</td>`).join('')}<td>${m.size}</td></tr>`; }).join('')}</tbody></table>` : '<p class="bk-e">Hali yozilmagan.</p>'),
+    sec(11, `Oylik byudjet: ${monthLabel(S.budget.month)}`, '<h3>Daromad</h3>' + tbl(['Manba', 'Summa, soʻm'], S.budget.income.map(x => [esc(x.name), fmt(x.amt)])) +
+      '<h3>Xarajatlar</h3>' + tbl(['ABC', 'Turkum', 'Reja', 'Haqiqat', 'Farq'], S.budget.exp.map(x => [esc(x.abc || ''), esc(x.name), fmt(x.plan), fmt(x.fact), fmt(+x.plan - +x.fact)])) +
+      `<p class="bk-n">Jamgʻarma ulushi: <b>${Math.round(b.rate)}%</b></p>`),
+    sec(12, 'Sof boylik va qarzlar', '<h3>Aktivlar</h3>' + tbl(['Nomi', 'Turi', 'Qiymati, soʻm'], S.fin.assets.map(x => [esc(x.name), AT.find(a => a[0] === x.type)?.[1] || '', fmt(x.amt)])) +
+      '<h3>Qarzlar</h3>' + tbl(['Nomi', 'Turi', 'Qoldiq', 'Foiz, %', 'Oylik toʻlov'], S.fin.debts.map(d => [esc(d.name), DK.find(k => k[0] === d.kind)?.[1] || '', fmt(d.amt), d.rate, fmt(d.pay)])) +
+      `<p class="bk-n">Sof boylik: <b>${fmt(n.worth)} soʻm</b></p>`),
+    sec(13, 'Qarzlarni yopish rejasi', po.order.length ? `<p class="bk-n">Usul: <b>${S.fin.method === 'aval' ? 'Avval qimmat qarz' : 'Avval kichik qarz'}</b>, qoʻshimcha toʻlov oyiga ${fmt(S.fin.extra)} soʻm. Hammasi yopiladi: <b>${po.months ? inMonths(po.months) : '—'}</b>, foizlar ${fmt(po.interest)} soʻm.</p>` +
+      tbl(['#', 'Qarz', 'Yopiladi'], po.order.map((id, i) => [i + 1, esc(S.fin.debts.find(d => d.id === id)?.name || ''), po.close[id] ? inMonths(po.close[id]) : 'yopilmaydi'])) : '<p class="bk-e">Qarz yoʻq.</p>'),
+    sec(14, 'Moliyaviy erkinlik hisobi', tbl(['Koʻrsatkich', 'Qiymat'], [['Oylik xarajat', `${fmt(n.exp)} soʻm`], ['Favqulodda fond', `${n.months.toFixed(1).replace('.', ',')} oy`], ['Investitsiya kapitali', `${fmt(n.cap)} soʻm`], ['Erkinlik raqami', `${fmt(n.fi)} soʻm`], ['Erkinlikkacha', n.years === null ? '—' : n.years === 0 ? 'Yetdingiz' : `${n.years.toFixed(1).replace('.', ',')} yil`], ['Passiv daromad xarajatni qoplaydi', `${Math.round(n.cover)}%`]])),
+    sec(15, 'Haftalik tahlil', [...S.reviews].sort((a, c) => c.date.localeCompare(a.date)).map(r => `<div class="bk-g"><h3>${dayLabel(r.date)} <small>baho ${r.score} / 10</small></h3><dl>${QS.map(([k, q]) => `<dt>${q}</dt><dd>${v(r[k])}</dd>`).join('')}</dl></div>`).join('') || '<p class="bk-e">Hali yozilmagan.</p>')
+  ];
+  return `<header class="bk-c"><img src="icon-192.png" alt=""><h1>Goal OS daftari</h1><p>${dayLabel(today())} holatiga</p></header>${out.join('')}`;
+}
+$('#bookBtn').addEventListener('click', () => {
+  const el = $('#book'); el.innerHTML = book(); document.body.classList.add('bk');
+  const done = () => { el.innerHTML = ''; document.body.classList.remove('bk'); window.removeEventListener('afterprint', done); };
+  window.addEventListener('afterprint', done);
+  setTimeout(() => window.print(), 50);
 });
 function twoStep(btn, label, fn) {
   btn.addEventListener('click', () => {
