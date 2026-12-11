@@ -189,6 +189,14 @@ input[data-money]{text-align:right;font-variant-numeric:tabular-nums}
 .gtop{display:flex;gap:16px;align-items:center}
 .gtitle{font-size:18px;font-weight:700}
 .gdet{max-width:720px}
+.gchart{width:100%;height:150px;display:block;margin-top:6px}
+.gchart .gl0{stroke:var(--line);stroke-width:1;vector-effect:non-scaling-stroke}
+.gchart .ga{fill:var(--mag);opacity:.12}
+.gchart .gln{fill:none;stroke:var(--mag);stroke-width:2.5;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.gchart .gpt{stroke:var(--mag);stroke-width:9;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.gax{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);font-weight:600}
+.dlt{flex:none;width:3.6em;text-align:right;font-weight:700;color:var(--mute)}
+.dlt.up{color:var(--ok)}.dlt.dn{color:var(--mag)}
 /* ---------- calendar ---------- */
 .ch{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .ch .step{flex:1;border:0;background:transparent;min-height:48px;justify-content:space-between}
@@ -545,6 +553,7 @@ const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const pad = n => String(n).padStart(2, '0');
 const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 const today = () => ymd(new Date());
+const demoHist = p => [0, .35, .7, 1].map((k, i) => ({ date: ymd(new Date(Date.now() - (3 - i) * 30 * 864e5 - (i < 3 ? 5 * 864e5 : 0))), pct: Math.round(p * k / 5) * 5 })).filter((x, i, a) => i === a.length - 1 || x.pct !== a[i + 1].pct);
 const thisMonth = () => today().slice(0, 7);
 const addDays = (s, n) => { const d = new Date(`${s}T12:00:00`); d.setDate(d.getDate() + n); return ymd(d); };
 const CAL_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>';
@@ -575,10 +584,10 @@ function sample() {
     values: 'Oila, halollik, sogʻliq, oʻrganish, mustaqillik',
     vision: '2029-yil. Ertalab 6:30 da turaman, bolalar bilan nonushta qilaman. Ishim oʻzim qurgan jamoa bilan, kechqurun uydaman. Yiliga bir marta oila bilan sayohat qilamiz.',
     goals: [
-      { id: 'g1', area: 'moliya', title: 'Favqulodda jamgʻarma yaratish', measure: '3 oylik xarajatga teng jamgʻarma', deadline: '2027-09-30', why: 'Kutilmagan holatda qarz olmaslik', first: 'Alohida hisob ochish', progress: 25 },
-      { id: 'g2', area: 'salomatlik', title: 'Vaznni 8 kg kamaytirish', measure: 'Har oy oxirida tarozi', deadline: '2027-06-30', why: 'Bolalar bilan faol boʻlish', first: 'Kechki 20:00 dan keyin ovqatlanmaslik', progress: 40 },
-      { id: 'g3', area: 'dam', title: 'Oila bilan 2 ta sayohat', measure: '2 ta sayohat amalga oshdi', deadline: '2027-12-31', why: 'Birga vaqt oʻtkazish', first: 'Bahorgi sayohat sanasini tanlash', progress: 10 },
-      { id: 'g4', area: 'rivojlanish', title: 'Ingliz tilida B2 darajasi', measure: 'IELTS 6.5', deadline: '2027-11-30', why: 'Xalqaro mijozlar bilan ishlash', first: 'Kursga yozilish', progress: 15 }
+      { id: 'g1', area: 'moliya', title: 'Favqulodda jamgʻarma yaratish', measure: '3 oylik xarajatga teng jamgʻarma', deadline: '2027-09-30', why: 'Kutilmagan holatda qarz olmaslik', first: 'Alohida hisob ochish', progress: 25, hist: demoHist(25) },
+      { id: 'g2', area: 'salomatlik', title: 'Vaznni 8 kg kamaytirish', measure: 'Har oy oxirida tarozi', deadline: '2027-06-30', why: 'Bolalar bilan faol boʻlish', first: 'Kechki 20:00 dan keyin ovqatlanmaslik', progress: 40, hist: demoHist(40) },
+      { id: 'g3', area: 'dam', title: 'Oila bilan 2 ta sayohat', measure: '2 ta sayohat amalga oshdi', deadline: '2027-12-31', why: 'Birga vaqt oʻtkazish', first: 'Bahorgi sayohat sanasini tanlash', progress: 10, hist: demoHist(10) },
+      { id: 'g4', area: 'rivojlanish', title: 'Ingliz tilida B2 darajasi', measure: 'IELTS 6.5', deadline: '2027-11-30', why: 'Xalqaro mijozlar bilan ishlash', first: 'Kursga yozilish', progress: 15, hist: demoHist(15) }
     ],
     week: {
       start: monday(),
@@ -650,10 +659,10 @@ function sampleBiz() {
     values: 'Halollik, mijozga real foyda, sifat, oila, doimiy oʻrganish',
     vision: '2029-yil. Ertalab avval bolalarni maktabga olib boraman, keyin ofisga. ERP jamoamda 10 kishi bor, 50 ta korxona tizimimizda ishlaydi. Sotuvni men emas, sotuv boʻlimi qiladi; men mahsulot va yirik mijozlar bilan shugʻullanaman. Oylik obuna daromadi jamoaning barcha xarajatini qoplaydi.',
     goals: [
-      { id: 'g1', area: 'ish', title: 'Yiliga 12 ta yangi ERP mijozi', measure: 'Imzolangan shartnoma va toʻlangan avans', deadline: '2027-12-31', why: 'Barqaror daromad va jamoani kengaytirish', first: 'Ideal mijozlar roʻyxati: 100 ta korxona', obst: 'Demo koʻp, shartnoma kam boʻlsa: joriy etishni bosqichlarga boʻlib narxni kamaytiraman', progress: 25 },
-      { id: 'g2', area: 'ish', title: 'Yiliga 24 ta veb-sayt loyihasi', measure: 'Topshirilgan va toʻliq toʻlangan sayt', deadline: '2027-12-31', why: 'Tez pul oqimi va ERP mijozlariga kirish eshigi', first: '3 ta narx paketi va sayt shablonlarini tayyorlash', obst: 'Loyiha choʻzilsa: tuzatishlar sonini va muddatni shartnomaga yozaman', progress: 30 },
-      { id: 'g3', area: 'moliya', title: 'Oylik obuna daromadi 40 mln soʻm', measure: 'Har oy kelgan qoʻllab-quvvatlash va hosting toʻlovlari', deadline: '2027-12-31', why: 'Yangi sotuv boʻlmasa ham jamoa maoshi kafolatlangan boʻlsin', first: 'Barcha mavjud mijozlarga qoʻllab-quvvatlash tarifini taklif qilish', obst: 'Mijoz rad etsa: 1 oy bepul, keyin tarif', progress: 20 },
-      { id: 'g4', area: 'moliya', title: 'Shaxsiy va biznes pulini ajratish', measure: 'Alohida hisob, oʻzimga har oy belgilangan oylik', deadline: '2027-03-31', why: 'Biznes pulini bilmasdan shaxsiy ishlarga sarflamaslik', first: 'Biznes uchun alohida hisob raqam ochish', obst: 'Naqd pul kelsa: oʻsha kuni hisobga kiritaman', progress: 50 }
+      { id: 'g1', area: 'ish', title: 'Yiliga 12 ta yangi ERP mijozi', measure: 'Imzolangan shartnoma va toʻlangan avans', deadline: '2027-12-31', why: 'Barqaror daromad va jamoani kengaytirish', first: 'Ideal mijozlar roʻyxati: 100 ta korxona', obst: 'Demo koʻp, shartnoma kam boʻlsa: joriy etishni bosqichlarga boʻlib narxni kamaytiraman', progress: 25, hist: demoHist(25) },
+      { id: 'g2', area: 'ish', title: 'Yiliga 24 ta veb-sayt loyihasi', measure: 'Topshirilgan va toʻliq toʻlangan sayt', deadline: '2027-12-31', why: 'Tez pul oqimi va ERP mijozlariga kirish eshigi', first: '3 ta narx paketi va sayt shablonlarini tayyorlash', obst: 'Loyiha choʻzilsa: tuzatishlar sonini va muddatni shartnomaga yozaman', progress: 30, hist: demoHist(30) },
+      { id: 'g3', area: 'moliya', title: 'Oylik obuna daromadi 40 mln soʻm', measure: 'Har oy kelgan qoʻllab-quvvatlash va hosting toʻlovlari', deadline: '2027-12-31', why: 'Yangi sotuv boʻlmasa ham jamoa maoshi kafolatlangan boʻlsin', first: 'Barcha mavjud mijozlarga qoʻllab-quvvatlash tarifini taklif qilish', obst: 'Mijoz rad etsa: 1 oy bepul, keyin tarif', progress: 20, hist: demoHist(20) },
+      { id: 'g4', area: 'moliya', title: 'Shaxsiy va biznes pulini ajratish', measure: 'Alohida hisob, oʻzimga har oy belgilangan oylik', deadline: '2027-03-31', why: 'Biznes pulini bilmasdan shaxsiy ishlarga sarflamaslik', first: 'Biznes uchun alohida hisob raqam ochish', obst: 'Naqd pul kelsa: oʻsha kuni hisobga kiritaman', progress: 50, hist: demoHist(50) }
     ],
     week: {
       start: monday(),
@@ -719,7 +728,7 @@ function blank() {
     fin: { assets: [], debts: [], pays: [], extra: 0, method: 'snow', passive: 0, ret: 5, wd: 4, fundM: 6, hist: [] }, reviews: [], agenda: []
   };
 }
-const NUMK = new Set(['orig', 'extra', 'a', 'b', 'progress', 'y', 'amt', 'plan', 'fact', 'cost', 'year', 'born', 'rate', 'pay', 'ret', 'wd', 'fundM', 'passive', 'inc', 'cap', 'pick', 'worth', 'score']);
+const NUMK = new Set(['pct', 'orig', 'extra', 'a', 'b', 'progress', 'y', 'amt', 'plan', 'fact', 'cost', 'year', 'born', 'rate', 'pay', 'ret', 'wd', 'fundM', 'passive', 'inc', 'cap', 'pick', 'worth', 'score']);
 const IDK = new Set(['id', 'who', 'goal', 'area', 'kind', 'debt', 'method']);
 const DATEK = new Set(['start', 'month', 'deadline', 'm', 'habitMonth', 'date']);
 function clean(v, k) {
@@ -815,6 +824,33 @@ function viewGoals() {
       <span class="gi"><span title="Soha"><i class="ad" style="background:${AREA_C[g.area] || 'var(--mute)'}"></i>${esc(areaName(g.area))}</span>${g.measure ? `<span title="Oʻlchov">${svg('maqsadlar')}${esc(g.measure)}</span>` : ''}</span></span>
     ${g.deadline ? `<span class="gdl" title="Muddat: ${esc(g.deadline)}">${calFace(g.deadline)}<small>${daysLeft(g.deadline)}</small></span>` : ''}<span class="chev" aria-hidden="true">${CHEV('M9 6l6 6-6 6')}</span></button>`).join('')}</div>`;
 }
+function logGoal(i, val) {
+  const g = S.goals[i], h = Array.isArray(g.hist) ? g.hist : [], t = today();
+  g.hist = h.length && h[h.length - 1].date === t ? [...h.slice(0, -1), { date: t, pct: val }] : [...h, { date: t, pct: val }];
+  clearTimeout(logGoal.t); logGoal.t = setTimeout(() => { const el = $('#ghist'); if (el && goalOpen === i) el.innerHTML = goalHist(S.goals[i]); }, 250);
+}
+function goalHist(g) {
+  const h = (Array.isArray(g.hist) ? g.hist : []).filter(x => /^\d{4}-\d\d-\d\d$/.test(x.date)).sort((a, b) => a.date.localeCompare(b.date));
+  if (!h.length) return '<p class="note">Hali tarix yoʻq. Bajarilishni oʻzgartirganingizda har kun yoziladi.</p>';
+  const T = d => new Date(`${d}T12:00:00`).getTime(), t0 = T(h[0].date), t1 = Math.max(T(today()), T(h[h.length - 1].date)), span = Math.max(t1 - t0, 864e5);
+  const W = 600, Hh = 150, px = d => 8 + (T(d) - t0) / span * (W - 16), py = v => Hh - 8 - v / 100 * (Hh - 16);
+  const pts = [...h.map(x => [px(x.date), py(x.pct)]), [px(ymd(new Date(t1))), py(h[h.length - 1].pct)]];
+  const line = pts.map(([x, y], k) => `${k ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' ');
+  const first = h[0], last = h[h.length - 1], days = (T(last.date) - T(first.date)) / 864e5, rate = days > 0 ? (last.pct - first.pct) / days : 0;
+  let fc = '';
+  if (last.pct >= 100) fc = '<b style="color:var(--ok)">Bajarildi!</b>';
+  else if (rate > 0) { const end = ymd(new Date(T(today()) + (100 - last.pct) / rate * 864e5)), late = g.deadline && end > g.deadline;
+    fc = `Shu tezlikda: <b style="color:${late ? 'var(--mag)' : 'var(--ok)'}">${dayLabel(end)}</b> ${g.deadline ? (late ? '— muddatdan kech. Tezlikni oshirish kerak.' : '— muddatga ulguradi.') : ''}`; }
+  else if (h.length > 1 || last.pct > 0) fc = 'Oxirgi oʻzgarishdan beri oʻsish yoʻq.';
+  const rows = h.map((x, k) => ({ ...x, d: k ? x.pct - h[k - 1].pct : x.pct })).reverse();
+  return `<svg class="gchart" viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none" role="img" aria-label="Bajarilish tarixi">
+      ${[0, 50, 100].map(v => `<line x1="0" x2="${W}" y1="${py(v)}" y2="${py(v)}" class="gl0"/>`).join('')}
+      <path d="${line} L${pts[pts.length - 1][0].toFixed(1)} ${py(0)} L${pts[0][0].toFixed(1)} ${py(0)}Z" class="ga"/><path d="${line}" class="gln"/>
+      ${h.map(x => `<path d="M${px(x.date).toFixed(1)} ${py(x.pct).toFixed(1)}h0" class="gpt"/>`).join('')}</svg>
+    <div class="gax"><span>${dayLabel(first.date)}</span><span>Bugun</span></div>
+    ${rate > 0 ? `<p class="note" style="margin-top:8px">Oʻrtacha tezlik: oyiga <b>${(rate * 30).toFixed(1).replace('.', ',')}%</b></p>` : ''}${fc ? `<p style="margin:6px 0 0">${fc}</p>` : ''}
+    <ul class="plist" style="margin-top:10px">${rows.map(x => `<li><span>${dayLabel(x.date)}</span><b>${x.pct}%</b><small class="dlt ${x.d > 0 ? 'up' : x.d < 0 ? 'dn' : ''}">${x.d > 0 ? '+' : ''}${x.d}%</small></li>`).join('')}</ul>`;
+}
 function goalDetail(i) {
   const g = S.goals[i], opts = id => AREAS.map(([v, n]) => `<option value="${v}"${v === id ? ' selected' : ''}>${esc(n)}</option>`).join('');
   return `<div class="gdh"><button type="button" class="back" data-act="goalBack">${CHEV('M15 6l-6 6 6 6')} Maqsadlar</button><div class="row" style="gap:0">${gcBtn('goal', i)}<button type="button" class="ghost" data-act="delGoal" data-i="${i}">Oʻchirish</button></div></div>
@@ -827,7 +863,8 @@ function goalDetail(i) {
     <div><label for="gw${i}">Nega muhim?</label><input id="gw${i}" type="text" value="${esc(g.why)}" data-k="goals.${i}.why"></div>
     <div><label for="gf${i}">Birinchi qadam</label><input id="gf${i}" type="text" value="${esc(g.first)}" data-k="goals.${i}.first"></div>
     <div><label for="go${i}">Toʻsiq chiqsa, nima qilaman?</label><input id="go${i}" type="text" value="${esc(g.obst)}" data-k="goals.${i}.obst"></div>
-  </div>`;
+  </div>
+  <div class="panel gdet" style="margin-top:16px"><h3>Bajarilish tarixi</h3><div id="ghist">${goalHist(g)}</div></div>`;
 }
 
 /* ---------- Haftalik reja ---------- */
@@ -1310,7 +1347,7 @@ view.addEventListener('input', e => {
   const m = k.match(/^wheel\.(\d)\.(a|b)$/);
   if (m) { $(`#v${m[2]}${m[1]}`).textContent = val; drawWheel(); }
   const g = k.match(/^goals\.(\d+)\.progress$/);
-  if (g) { $(`#gp${g[1]}`).textContent = `${val}%`; const r = $(`#gring${g[1]}`); if (r) { r.style.setProperty('--p', val); r.querySelector('b').textContent = `${val}%`; } }
+  if (g) { logGoal(+g[1], val); $(`#gp${g[1]}`).textContent = `${val}%`; const r = $(`#gring${g[1]}`); if (r) { r.style.setProperty('--p', val); r.querySelector('b').textContent = `${val}%`; } }
   if (k.startsWith('budget.') && k !== 'budget.month') $('#budgetSum').innerHTML = budgetSummary();
   if (k.startsWith('fin.') && $('#finSum')) $('#finSum').innerHTML = finSummary();
   if (k.startsWith('fin.') && $('#debtSum')) $('#debtSum').innerHTML = debtSummary();
@@ -1329,7 +1366,7 @@ view.addEventListener('click', e => {
   if (act === 'goalOpen') { goalOpen = +i; scrollTo(0, 0); }
   if (act === 'goalBack') goalOpen = null;
   if (act === 'addGoal') goalOpen = S.goals.length;
-  if (act === 'addGoal') S.goals.push({ id: uid(), area: 'salomatlik', title: '', measure: '', deadline: `${new Date().getFullYear() + 1}-12-31`, why: '', first: '', obst: '', progress: 0 });
+  if (act === 'addGoal') S.goals.push({ id: uid(), area: 'salomatlik', title: '', measure: '', deadline: `${new Date().getFullYear() + 1}-12-31`, why: '', first: '', obst: '', progress: 0, hist: [] });
   if (act === 'delGoal') { S.goals.splice(+i, 1); goalOpen = null; }
   if (act === 'delTask') { const ks = p.split('.'); let o = S; ks.forEach(k => { o = o[k]; }); if (p === 'week.top') o[+i] = { t: '', done: false }; else o.splice(+i, 1); }
   if (act === 'newWeek') { S.week.start = monday(); S.week.top = S.week.top.filter(t => t.t && !t.done).concat([{ t: '', done: false }, { t: '', done: false }, { t: '', done: false }]).slice(0, 3); S.week.days = DAYS.map(() => []); }
