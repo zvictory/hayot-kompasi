@@ -1057,7 +1057,7 @@ function dayItems(date, closes) {
 const kd = k => `<span class="kd ${k}" aria-hidden="true"></span>`;
 function agendaList(items) {
   if (!items.length) return '<p class="note">Bu kunda hech narsa yoʻq.</p>';
-  return `<ul class="ag">${items.map(x => `<li class="${x.done ? 'done' : ''}"><span class="tt${x.time ? '' : ' all'}">${x.time || 'Kun<br>boʻyi'}</span>${x.bool ? `<input type="checkbox" ${x.done ? 'checked' : ''} data-k="${x.bool}" data-bool aria-label="Bajarildi">` : kd(x.k)}<span class="tx"><span>${esc(x.t)}</span><small>${KIND[x.k]}</small></span>${x.gc ? gcBtn(...x.gc) : ''}${x.del !== undefined ? `<button type="button" class="ghost" data-act="delAgenda" data-i="${x.del}" aria-label="Oʻchirish">×</button>` : ''}</li>`).join('')}</ul>`;
+  return `<ul class="ag">${items.map(x => `<li class="${x.done ? 'done' : ''}"><span class="tt${x.time ? '' : ' all'}">${x.time ? esc(x.time) : 'Kun<br>boʻyi'}</span>${x.bool ? `<input type="checkbox" ${x.done ? 'checked' : ''} data-k="${x.bool}" data-bool aria-label="Bajarildi">` : kd(x.k)}<span class="tx"><span>${esc(x.t)}</span><small>${KIND[x.k]}</small></span>${x.gc ? gcBtn(...x.gc) : ''}${x.del !== undefined ? `<button type="button" class="ghost" data-act="delAgenda" data-i="${x.del}" aria-label="Oʻchirish">×</button>` : ''}</li>`).join('')}</ul>`;
 }
 function calKun(closes) {
   const d = calDate, mk = `${d.slice(0, 7)}`, dn = +d.slice(8);
@@ -1072,7 +1072,7 @@ function timeGrid(n, closes) {
   const cols = days.map(d => { const it = dayItems(d, closes), timed = it.filter(x => x.time), lanes = [];
     const blocks = timed.map(x => { const [h, m] = x.time.split(':').map(Number), t0 = h * 60 + m; let l = lanes.findIndex(e => e <= t0); if (l < 0) { l = lanes.length; lanes.push(0); } lanes[l] = t0 + 60; return { x, t0, l }; });
     const L = Math.max(1, lanes.length);
-    return { d, all: it.filter(x => !x.time), html: blocks.map(({ x, t0, l }) => `<button type="button" class="blk ${x.k}${x.done ? ' done' : ''}" style="top:${t0 / 60 * H}px;height:${H - 3}px;left:calc(${l / L * 100}% + 1px);width:calc(${100 / L}% - 3px)" data-act="calGo" data-date="${d}" data-m="jadval"><b>${esc(x.t)}</b><small>${x.time}</small></button>`).join('') }; });
+    return { d, all: it.filter(x => !x.time), html: blocks.map(({ x, t0, l }) => `<button type="button" class="blk ${x.k}${x.done ? ' done' : ''}" style="top:${t0 / 60 * H}px;height:${H - 3}px;left:calc(${l / L * 100}% + 1px);width:calc(${100 / L}% - 3px)" data-act="calGo" data-date="${d}" data-m="jadval"><b>${esc(x.t)}</b><small>${esc(x.time)}</small></button>`).join('') }; });
   const tmpl = `44px repeat(${n},minmax(0,1fr))`;
   return `<div class="tg" style="--h:${H}px">
     <div class="tgh" style="grid-template-columns:${tmpl}"><span></span>${days.map(d => `<button type="button" class="dhd${d === today() ? ' now' : ''}" data-act="calGo" data-date="${d}" data-m="jadval"><small>${WD[(new Date(`${d}T12:00:00`).getDay() + 6) % 7]}</small><b>${+d.slice(8)}</b></button>`).join('')}</div>
